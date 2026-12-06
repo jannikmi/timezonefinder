@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796584362096,
+  "lastUpdate": 1796584365025,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
@@ -19836,72 +19836,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "db9c6f8532d1cd23ebb7c2b0fa4fc56edf538c0d",
-          "message": "Merge pull request #538 from weed33834/docs/use-cases-503\n\ndocs(use-cases): drop pytz as the offset reference, warn about the Etc/GMT±X sign footgun (closes #503)",
-          "timestamp": "2026-08-20T01:29:57+02:00",
-          "tree_id": "1cba5ed8ef96df32b00a8a33d109822bac8760e9",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/db9c6f8532d1cd23ebb7c2b0fa4fc56edf538c0d"
-        },
-        "date": 1787182270789,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "memory::TimezoneFinderL::init_heap",
-            "value": 4.466551780700684,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.3000 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinderL::steady_heap",
-            "value": 4.466714859008789,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.3000 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::init_heap",
-            "value": 4.532465934753418,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.3000 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::steady_heap",
-            "value": 4.541271209716797,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.3000 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::init_heap",
-            "value": 65.69959545135498,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.3000 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
-            "value": 65.70835590362549,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.3000 GHz"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "20ae948fc8d72357e97ed0c01e6128afc550bd83",
           "message": "Merge pull request #537 from jannikmi/roadmap/497-profile-query-time\n\nProfile where per-query time actually goes (#497)",
           "timestamp": "2026-08-20T02:21:37+02:00",
@@ -36320,6 +36254,72 @@ window.BENCHMARK_DATA = {
             "range": "± 0",
             "unit": "MiB",
             "extra": "min of 3 run(s) on Intel(R) Xeon(R) Platinum 8370C CPU @ 2.7924 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "734fcfda0bc6b3b616901ecb6d121336d40ca334",
+          "message": "build(deps): bump filelock from 4.2.1 to 4.3.0 (#813)",
+          "timestamp": "2026-12-06T20:11:54+01:00",
+          "tree_id": "ec385b9535478852755b3c1c368c1e0ee846a3d8",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/734fcfda0bc6b3b616901ecb6d121336d40ca334"
+        },
+        "date": 1796584364313,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "memory::TimezoneFinderL::init_heap",
+            "value": 0.6947727203369141,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.4642 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinderL::steady_heap",
+            "value": 0.694951057434082,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.4642 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::init_heap",
+            "value": 1.961334228515625,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.4642 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::steady_heap",
+            "value": 1.9621429443359375,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.4642 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::init_heap",
+            "value": 32.69698429107666,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.4642 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
+            "value": 32.69779300689697,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.4642 GHz"
           }
         ]
       }
