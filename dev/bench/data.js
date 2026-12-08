@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796584365025,
+  "lastUpdate": 1796733802943,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "20ae948fc8d72357e97ed0c01e6128afc550bd83",
-          "message": "Merge pull request #537 from jannikmi/roadmap/497-profile-query-time\n\nProfile where per-query time actually goes (#497)",
-          "timestamp": "2026-08-20T02:21:37+02:00",
-          "tree_id": "ba0ad600fcde8de14e3b2bf5975bdc32f436ccf2",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/20ae948fc8d72357e97ed0c01e6128afc550bd83"
-        },
-        "date": 1787185366033,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 237243.7139204373,
-            "range": "± 2966",
-            "extra": "min of 76 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.6939 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 728908.0258010358,
-            "range": "± 13533",
-            "extra": "min of 223 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.6939 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 79192.12627533403,
-            "range": "± 451",
-            "extra": "min of 50 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.6939 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -19818,6 +19773,93 @@ window.BENCHMARK_DATA = {
             "range": "± 23694",
             "unit": "lookups/sec",
             "extra": "min of 126 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4772 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ebbfa10cdabcedb6af4d73972b767c673cf299cb",
+          "message": "build(deps): bump https://github.com/asottile/blacken-docs (#814)",
+          "timestamp": "2026-12-08T13:42:36+01:00",
+          "tree_id": "2f443d2c0f153f57e730bd972324a659aed449fa",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/ebbfa10cdabcedb6af4d73972b767c673cf299cb"
+        },
+        "date": 1796733800026,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 819974.5807886657,
+            "range": "± 28996",
+            "unit": "lookups/sec",
+            "extra": "min of 261 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 1026825.6137948498,
+            "range": "± 61216",
+            "unit": "lookups/sec",
+            "extra": "min of 366 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 175067.6864195882,
+            "range": "± 3338",
+            "unit": "lookups/sec",
+            "extra": "min of 66 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 4600112.242740427,
+            "range": "± 224734",
+            "unit": "lookups/sec",
+            "extra": "min of 981 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 33453319.23923185,
+            "range": "± 2577407",
+            "unit": "lookups/sec",
+            "extra": "min of 5728 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 245306.91083534993,
+            "range": "± 6639",
+            "unit": "lookups/sec",
+            "extra": "min of 78 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 4325341.831765372,
+            "range": "± 215119",
+            "unit": "lookups/sec",
+            "extra": "min of 1026 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 24270902.100139562,
+            "range": "± 1634456",
+            "unit": "lookups/sec",
+            "extra": "min of 5197 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 246484.53891229958,
+            "range": "± 8009",
+            "unit": "lookups/sec",
+            "extra": "min of 80 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
           }
         ]
       }
