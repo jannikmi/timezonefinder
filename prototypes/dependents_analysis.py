@@ -52,12 +52,21 @@ order of confidence: the owner login (``owner``), an organisation's display name
 website (``org``), and a user's free-text company field (``user``). Only the first
 is strong evidence - a user writing ``@google`` in their profile made a personal repo.
 
+``--pypi-module MODULE`` adds a second, independent source: py-code.org indexes the imports
+in the latest release of every PyPI project and serves them as static JSON (no key, no
+paging cap), so it reaches published packages that GitHub's capped list cannot, and
+records the file and line of each import and which names - ``TimezoneFinder``,
+``timezone_at`` - are used. It counts imports in releases, not manifest entries or
+repositories, so its total is not comparable with GitHub's and is not joined to the
+repository table; it writes ``pypi_importers.csv`` and a report section of its own.
+
 Nothing here is specific to timezonefinder except the default ``--repo``. Standard
 library only; runs without the ``proto`` group::
 
     uv run python prototypes/dependents_analysis.py            # scrape, enrich, report
     uv run python prototypes/dependents_analysis.py --resume   # continue an interrupted run
     uv run python prototypes/dependents_analysis.py --repo owner/name --top 100
+    uv run python prototypes/dependents_analysis.py --pypi-module timezonefinder
 
 Output lands in ``tmp/dependents/<owner>_<name>/`` (gitignored): ``dependents.csv``
 (one row per dependent, most starred first) and ``report.md``.
@@ -73,6 +82,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import zlib
 from collections import Counter, defaultdict
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -81,6 +91,7 @@ DEFAULT_REPO = "jannikmi/timezonefinder"
 OUT_ROOT = Path(__file__).resolve().parent.parent / "tmp" / "dependents"
 GRAPHQL_URL = "https://api.github.com/graphql"
 USER_AGENT = "timezonefinder-dependents-analysis"
+PYCODE_API = "https://data.py-code.org/api"
 GRAPHQL_BATCH = 25  # 50 repositories per query drew HTTP 499 (server-side timeout)
 EMPTY_PAGE_RETRIES = 3
 ACTIVE_WITHIN = timedelta(days=365)
@@ -502,6 +513,96 @@ def render_report(
     return "\n".join(lines) + "\n"
 
 
+# --------------------------------------------------------------------------- PyPI importers
+
+# py-code.org indexes the imports of the latest release of every PyPI project and
+# serves them as static JSON shards placed by the CRC32 (zlib) of the dotted name -
+# the same lookup its search page performs. A name is looked up at its first segment
+# (``manifest["idx_shards"]`` shards), except "big" top-level names, which are sharded
+# by the full name. A row is ``[project, version, downloads, import_count, ["file:line", ...]]``.
+
+
+def _pycode_json(path: str) -> dict:
+    return json.loads(http(PYCODE_API + path, headers={"Accept": "application/json"}))
+
+
+def fetch_pypi_importers(module: str) -> dict[str, dict]:
+    """Importers of ``module`` and of each dotted name indexed under it: ``{name: {"total", "rows"}}``."""
+    manifest = _pycode_json("/manifest.json")
+    top = module.split(".")[0]
+    crc = lambda name: zlib.crc32(name.encode())  # noqa: E731
+    if top in manifest["big"]:
+        raise SystemExit(f"{top!r} is a 'big' py-code.org name; not supported here")
+    shard = _pycode_json(f"/idx/{crc(top) % manifest['idx_shards']:03x}.json")
+    return {
+        name: entry
+        for name, entry in shard.get(top, {}).items()
+        if name == module or name.startswith(module + ".")
+    }
+
+
+def importer_rows(entries: dict[str, dict], module: str) -> list[dict]:
+    """One row per importing project, most downloaded first; ``symbols`` lists the dotted names it uses."""
+    projects: dict[str, dict] = {}
+    for name, entry in entries.items():
+        for project, version, downloads, count, locations in entry["rows"]:
+            row = projects.setdefault(
+                project,
+                {
+                    "project": project,
+                    "version": version,
+                    "downloads": downloads,
+                    "imports": 0,
+                    "symbols": set(),
+                    "first_location": locations[0] if locations else "",
+                },
+            )
+            if name == module:
+                row["imports"] = count
+                row["first_location"] = locations[0] if locations else ""
+            else:
+                row["symbols"].add(name.removeprefix(module + "."))
+    rows = sorted(projects.values(), key=lambda r: (-r["downloads"], r["project"]))
+    for row in rows:
+        row["symbols"] = " ".join(sorted(row["symbols"]))
+    return rows
+
+
+def render_importers(
+    module: str, entries: dict[str, dict], rows: list[dict], top: int
+) -> str:
+    lines = [
+        "",
+        f"## PyPI projects importing `{module}` ({len(rows)})",
+        "",
+        "From [py-code.org](https://py-code.org/): projects whose **latest release** imports the "
+        "module, with the file and line of the import. This counts imports, not manifest "
+        "entries, and covers published packages only - a different measure from GitHub's "
+        "dependency graph, so the two counts are not comparable and neither replaces the other.",
+        "",
+        "| Name | Projects |",
+        "|---|---:|",
+    ]
+    lines += [
+        f"| `{name}` | {entry['total']} |"
+        for name, entry in sorted(entries.items(), key=lambda kv: -kv[1]["total"])
+    ]
+    lines += [
+        "",
+        f"Most downloaded {min(top, len(rows))}:",
+        "",
+        "| Project | Version | Downloads | Imports | Names used | First import |",
+        "|---|---|---:|---:|---|---|",
+    ]
+    for row in rows[:top]:
+        lines.append(
+            f"| [{_md_escape(row['project'])}](https://pypi.org/project/{row['project']}/) "
+            f"| {row['version']} | {row['downloads']} | {row['imports']} "
+            f"| {_md_escape(row['symbols'])} | `{_md_escape(row['first_location'])}` |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 # --------------------------------------------------------------------------- main
 
 
@@ -542,6 +643,12 @@ def main() -> None:
         default=50,
         help="rows in the most-starred table (default: %(default)s)",
     )
+    parser.add_argument(
+        "--pypi-module",
+        metavar="MODULE",
+        help="also list the PyPI projects importing this module, from py-code.org "
+        "(e.g. timezonefinder); writes pypi_importers.csv and a report section",
+    )
     args = parser.parse_args()
 
     out = args.out or OUT_ROOT / args.repo.replace("/", "_")
@@ -571,6 +678,28 @@ def main() -> None:
     report = render_report(
         args.repo, table, total_listed, args.top, enriched=not args.skip_enrich
     )
+    if args.pypi_module:
+        print(
+            f"fetching importers of {args.pypi_module} from py-code.org",
+            file=sys.stderr,
+        )
+        entries = fetch_pypi_importers(args.pypi_module)
+        importers = importer_rows(entries, args.pypi_module)
+        with (out / "pypi_importers.csv").open("w", newline="") as fh:
+            writer = csv.DictWriter(
+                fh,
+                fieldnames=[
+                    "project",
+                    "version",
+                    "downloads",
+                    "imports",
+                    "symbols",
+                    "first_location",
+                ],
+            )
+            writer.writeheader()
+            writer.writerows(importers)
+        report += render_importers(args.pypi_module, entries, importers, args.top)
     (out / "report.md").write_text(report)
     print(report)
     print(f"wrote {out / 'dependents.csv'} and {out / 'report.md'}", file=sys.stderr)
