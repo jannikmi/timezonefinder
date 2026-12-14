@@ -13,13 +13,17 @@
    :target: https://github.com/pre-commit/pre-commit
    :alt: pre-commit
 
+.. image:: https://img.shields.io/pypi/dm/timezonefinder.svg
+    :alt: monthly PyPI downloads
+    :target: https://pypistats.org/packages/timezonefinder
+
 .. image:: https://pepy.tech/badge/timezonefinder
     :alt: total PyPI downloads
     :target: https://pepy.tech/project/timezonefinder
 
-.. image:: https://img.shields.io/pypi/dm/timezonefinder.svg
-    :alt: monthly PyPI downloads
-    :target: https://pypistats.org/packages/timezonefinder
+.. image:: https://py-code.org/badge/timezonefinder.svg
+    :alt: used by
+    :target: https://py-code.org/search/?q=timezonefinder
 
 .. image:: https://img.shields.io/pypi/v/timezonefinder.svg
     :alt: latest version on PyPI
