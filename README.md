@@ -14,6 +14,7 @@
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
 [![total PyPI downloads](https://pepy.tech/badge/timezonefinder)](https://pepy.tech/project/timezonefinder)
 [![monthly PyPI downloads](https://img.shields.io/pypi/dm/timezonefinder.svg)](https://pypistats.org/packages/timezonefinder)
+[![used by](https://py-code.org/badge/timezonefinder.svg)](https://py-code.org/search/?q=timezonefinder)
 [![latest version on PyPI](https://img.shields.io/pypi/v/timezonefinder.svg)](https://pypi.python.org/pypi/timezonefinder)
 [![latest version on conda-forge](https://img.shields.io/conda/vn/conda-forge/timezonefinder.svg)](https://anaconda.org/conda-forge/timezonefinder)
 [![supported python versions](https://img.shields.io/pypi/pyversions/timezonefinder.svg)](https://pypi.python.org/pypi/timezonefinder)
