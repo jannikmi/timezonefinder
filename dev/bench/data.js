@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796733805025,
+  "lastUpdate": 1797268398863,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "10d6467457600b58cd7ceccc21ba7e428cb15a55",
-          "message": "Merge pull request #540 from jannikmi/skill/improvement-pass\n\nOne improvement-pass skill, and one register behind it",
-          "timestamp": "2026-08-20T23:13:26+02:00",
-          "tree_id": "4a0e87cf90900a632e7ee6583b05aca38b14de24",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/10d6467457600b58cd7ceccc21ba7e428cb15a55"
-        },
-        "date": 1787260476668,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 231368.88195897956,
-            "range": "± 8225",
-            "extra": "min of 75 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.6972 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 733300.833441152,
-            "range": "± 25003",
-            "extra": "min of 225 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.6972 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 77444.80709955732,
-            "range": "± 1004",
-            "extra": "min of 50 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.6972 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -19860,6 +19815,93 @@ window.BENCHMARK_DATA = {
             "range": "± 8009",
             "unit": "lookups/sec",
             "extra": "min of 80 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0586 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c8599a978443215fb4317fde64b4fb8a2615622d",
+          "message": "Add py-code.org usage badge to README (#815)",
+          "timestamp": "2026-12-14T18:12:30+01:00",
+          "tree_id": "92ffe043a984111555f7ed6f1068dbf7c3787f30",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/c8599a978443215fb4317fde64b4fb8a2615622d"
+        },
+        "date": 1797268396805,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 792843.3519132227,
+            "range": "± 23610",
+            "unit": "lookups/sec",
+            "extra": "min of 286 round(s) on AMD EPYC 7763 64-Core Processor @ 3.1634 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 977579.7939721827,
+            "range": "± 37184",
+            "unit": "lookups/sec",
+            "extra": "min of 376 round(s) on AMD EPYC 7763 64-Core Processor @ 3.1634 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 169321.89358494314,
+            "range": "± 3367",
+            "unit": "lookups/sec",
+            "extra": "min of 62 round(s) on AMD EPYC 7763 64-Core Processor @ 3.1634 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 4489063.74287959,
+            "range": "± 176061",
+            "unit": "lookups/sec",
+            "extra": "min of 1019 round(s) on AMD EPYC 7763 64-Core Processor @ 3.1634 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 33875797.77547743,
+            "range": "± 6592870",
+            "unit": "lookups/sec",
+            "extra": "min of 6871 round(s) on AMD EPYC 7763 64-Core Processor @ 3.1634 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 241128.49679723798,
+            "range": "± 3528",
+            "unit": "lookups/sec",
+            "extra": "min of 81 round(s) on AMD EPYC 7763 64-Core Processor @ 3.1634 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 4241241.835611925,
+            "range": "± 333288",
+            "unit": "lookups/sec",
+            "extra": "min of 1103 round(s) on AMD EPYC 7763 64-Core Processor @ 3.1634 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 24226214.70297186,
+            "range": "± 1664708",
+            "unit": "lookups/sec",
+            "extra": "min of 5691 round(s) on AMD EPYC 7763 64-Core Processor @ 3.1634 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 243158.89470853817,
+            "range": "± 8885",
+            "unit": "lookups/sec",
+            "extra": "min of 83 round(s) on AMD EPYC 7763 64-Core Processor @ 3.1634 GHz"
           }
         ]
       }
