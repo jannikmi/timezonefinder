@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797431382265,
+  "lastUpdate": 1797434581437,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "1d2d6eba2688e7fd291f2080deed20718154b400",
-          "message": "Merge pull request #546 from jannikmi/ci/benchmark-comment-reposted\n\nPost the benchmark comparison anew instead of editing it in place",
-          "timestamp": "2026-08-22T11:58:53+02:00",
-          "tree_id": "fa76d10a56b7341b18aa9eb6c2236d62d77b3517",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/1d2d6eba2688e7fd291f2080deed20718154b400"
-        },
-        "date": 1787392807395,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 231247.49327721688,
-            "range": "± 18479",
-            "extra": "min of 65 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.3000 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 748140.1236524901,
-            "range": "± 68711",
-            "extra": "min of 232 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.3000 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 76874.03129109988,
-            "range": "± 3544",
-            "extra": "min of 50 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.3000 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -19986,6 +19941,93 @@ window.BENCHMARK_DATA = {
             "range": "± 5235",
             "unit": "lookups/sec",
             "extra": "min of 81 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2438 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c546d81b416e01e311ba8e483b7528e9b22e993e",
+          "message": "ci: bump urllib3 from 2.7.0 to 2.8.0 (#819)",
+          "timestamp": "2026-12-16T16:22:12+01:00",
+          "tree_id": "959b69c77533a0b472f4afc75dd32a65eece8d8a",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/c546d81b416e01e311ba8e483b7528e9b22e993e"
+        },
+        "date": 1797434578890,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 1677772.401442222,
+            "range": "± 46863",
+            "unit": "lookups/sec",
+            "extra": "min of 432 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4071 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 2057481.083516695,
+            "range": "± 56598",
+            "unit": "lookups/sec",
+            "extra": "min of 714 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4071 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 349408.35382365616,
+            "range": "± 126103",
+            "unit": "lookups/sec",
+            "extra": "min of 119 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4071 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 9257339.219332933,
+            "range": "± 367802",
+            "unit": "lookups/sec",
+            "extra": "min of 1352 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4071 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 71057044.60696052,
+            "range": "± 4244060",
+            "unit": "lookups/sec",
+            "extra": "min of 9435 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4071 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 457338.3784460689,
+            "range": "± 8240",
+            "unit": "lookups/sec",
+            "extra": "min of 131 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4071 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 8712258.496742027,
+            "range": "± 443721",
+            "unit": "lookups/sec",
+            "extra": "min of 1716 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4071 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 51918923.40373214,
+            "range": "± 2967905",
+            "unit": "lookups/sec",
+            "extra": "min of 8237 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4071 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 457813.1583937034,
+            "range": "± 9196",
+            "unit": "lookups/sec",
+            "extra": "min of 128 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4071 GHz"
           }
         ]
       }
