@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797934710518,
+  "lastUpdate": 1797935171029,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "f8b5df9801fd47a6657faf92262e7518cd17d89c",
-          "message": "Merge pull request #547 from jannikmi/skills/maintainer-decisions",
-          "timestamp": "2026-08-22T22:08:28+02:00",
-          "tree_id": "bc817356b62d5a6ec7dd72db555fb208fd225906",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/f8b5df9801fd47a6657faf92262e7518cd17d89c"
-        },
-        "date": 1787429370575,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 232004.8672763973,
-            "range": "± 4859",
-            "extra": "min of 67 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5994 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 755329.9099772867,
-            "range": "± 18671",
-            "extra": "min of 244 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5994 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 79103.2701418585,
-            "range": "± 2479",
-            "extra": "min of 50 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5994 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20070,6 +20025,93 @@ window.BENCHMARK_DATA = {
             "range": "± 5793",
             "unit": "lookups/sec",
             "extra": "min of 104 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8116 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "7cdc62495c8cf0a3d73dd81a75d100dbb26c9a7d",
+          "message": "build(deps): bump https://github.com/astral-sh/ruff-pre-commit (#818)",
+          "timestamp": "2026-12-22T10:24:53Z",
+          "tree_id": "a4f6bdc3ab463c090be871979b1de8b3af7a0391",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/7cdc62495c8cf0a3d73dd81a75d100dbb26c9a7d"
+        },
+        "date": 1797935168310,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 1009960.2277659968,
+            "range": "± 48282",
+            "unit": "lookups/sec",
+            "extra": "min of 311 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 1231795.9042292363,
+            "range": "± 54992",
+            "unit": "lookups/sec",
+            "extra": "min of 435 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 204571.3011995169,
+            "range": "± 4144",
+            "unit": "lookups/sec",
+            "extra": "min of 70 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 5780092.897649074,
+            "range": "± 214810",
+            "unit": "lookups/sec",
+            "extra": "min of 946 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 45327628.094415724,
+            "range": "± 4138558",
+            "unit": "lookups/sec",
+            "extra": "min of 5263 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 272812.20164573553,
+            "range": "± 5863",
+            "unit": "lookups/sec",
+            "extra": "min of 87 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 5490619.825084359,
+            "range": "± 186941",
+            "unit": "lookups/sec",
+            "extra": "min of 1010 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 32793336.396393422,
+            "range": "± 2496691",
+            "unit": "lookups/sec",
+            "extra": "min of 4651 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 274863.5824552425,
+            "range": "± 4534",
+            "unit": "lookups/sec",
+            "extra": "min of 85 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
           }
         ]
       }
