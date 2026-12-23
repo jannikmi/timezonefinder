@@ -137,12 +137,27 @@ jobs:
           - os: ubuntu-latest
             cibw_arch: native
             manylinux_image: quay.io/pypa/manylinux2014_x86_64:2026.10.21-1
+            musllinux_image: quay.io/pypa/musllinux_1_2_x86_64:2026.10.21-1
             manylinux_tag: manylinux2014
             cibw_skip: ""
           # manylinux_2_28 (glibc >= 2.28)
           - os: ubuntu-latest
             cibw_arch: native
             manylinux_image: quay.io/pypa/manylinux_2_28_x86_64:2026.10.21-1
+            musllinux_image: quay.io/pypa/musllinux_1_2_x86_64:2026.10.21-1
+            manylinux_tag: manylinux_2_28
+            cibw_skip: "*-musllinux*"
+          # the same two builds for aarch64, on an ARM runner rather than under emulation
+          - os: ubuntu-24.04-arm
+            cibw_arch: native
+            manylinux_image: quay.io/pypa/manylinux2014_aarch64:2026.10.21-1
+            musllinux_image: quay.io/pypa/musllinux_1_2_aarch64:2026.10.21-1
+            manylinux_tag: manylinux2014
+            cibw_skip: ""
+          - os: ubuntu-24.04-arm
+            cibw_arch: native
+            manylinux_image: quay.io/pypa/manylinux_2_28_aarch64:2026.10.21-1
+            musllinux_image: quay.io/pypa/musllinux_1_2_aarch64:2026.10.21-1
             manylinux_tag: manylinux_2_28
             cibw_skip: "*-musllinux*"
       fail-fast: false
@@ -155,7 +170,7 @@ jobs:
         if: matrix.manylinux_tag == 'manylinux2014'
         env:
           MANYLINUX_IMAGE: ${{ matrix.manylinux_image }}
-          MUSLLINUX_IMAGE: quay.io/pypa/musllinux_1_2_x86_64:2026.10.21-1
+          MUSLLINUX_IMAGE: ${{ matrix.musllinux_image }}
         run: |
           set -eu
           for image in "$MANYLINUX_IMAGE" "$MUSLLINUX_IMAGE"; do
@@ -178,13 +193,17 @@ jobs:
         with:
           output-dir: dist
         env:
-          # All three images are pinned to the same dated build, so a refresh is one
+          # All images are pinned to the same dated build, so a refresh is one
           # date. musllinux is 1_2: pypa stopped building musllinux_1_1 images in
           # October 2024 (Alpine 3.12 is EOL), so that pin could never be refreshed
           # and its blob is cold enough in the registry to fail a pull on its own.
           # https://github.com/pypa/cibuildwheel/blob/v4.2.0/cibuildwheel/resources/pinned_docker_images.cfg
+          # cibuildwheel reads only the pair for the architecture it builds, which
+          # is the runner's, so both pairs take the matrix entry's images
           CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux_image }}
-          CIBW_MUSLLINUX_X86_64_IMAGE: quay.io/pypa/musllinux_1_2_x86_64:2026.10.21-1
+          CIBW_MUSLLINUX_X86_64_IMAGE: ${{ matrix.musllinux_image }}
+          CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux_image }}
+          CIBW_MUSLLINUX_AARCH64_IMAGE: ${{ matrix.musllinux_image }}
           CIBW_BUILD: ${{ env.CIBW_BUILD_VERSIONS }}
           CIBW_ARCHS: ${{ matrix.cibw_arch }}
           CIBW_SKIP: ${{ matrix.cibw_skip }}
@@ -244,11 +263,15 @@ jobs:
         path: "./**/dist/timezonefinder_data-*.whl"
 
   end-to-end-test:
-    runs-on: ubuntu-latest
+    name: end-to-end-test (${{ matrix.os }}, ${{ matrix.uv-python-version }})
+    runs-on: ${{ matrix.os }}
     needs: [make-wheels, make-data-wheel]
     strategy:
         fail-fast: false
         matrix:
+            # one runner per architecture `make-wheels` builds: a wheel only installs,
+            # and is only tested, on its own
+            os: [ubuntu-latest, ubuntu-24.04-arm]
             uv-python-version: ["cp312", "cp313", "cp314", "cp315", "cp315t"]
     steps:
       # `uses: ./...` resolves from the workspace, so the staging action has to be on
@@ -318,9 +341,9 @@ jobs:
       - name: Verify manylinux_2_28 wheel
         run: |
             pip download \
-              --platform manylinux_2_28_x86_64 --python-version 3.14 --implementation cp \
+              --platform "manylinux_2_28_$(uname -m)" --python-version 3.14 --implementation cp \
               --only-binary :all: --no-index --find-links ./dist --no-deps -d /tmp/platform_test timezonefinder
-            ls /tmp/platform_test/timezonefinder*manylinux_2_28*.whl
+            ls /tmp/platform_test/timezonefinder*manylinux_2_28_"$(uname -m)"*.whl
 
   # The one context branch protection requires. Requiring the gate jobs directly does
   # not work: the tox matrix's check names carry their matrix values, so every matrix

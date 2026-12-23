@@ -254,14 +254,15 @@ which is why every wheel goes through ``abi3audit --strict`` in the repair step:
 interpreter no CI job ever ran. ``abi3audit`` checks the abi3 symbol set only and cannot see a rule
 ``abi3t`` adds, so for the abi3t wheel the free-threaded end-to-end leg below is the proof.
 
-**Three libc targets.** manylinux2014, manylinux_2_28 and musllinux are built separately, so an
-Alpine container and an old glibc host both get the compiled path rather than the far slower
-pure-Python fallback. Platforms without a published wheel install from the sdist and compile locally; if that
+**Two architectures, three libc targets.** Linux wheels are published for x86_64 and aarch64, each
+built on a runner of its own architecture. manylinux2014, manylinux_2_28 and musllinux are built
+separately, so an Alpine container and an old glibc host both get the compiled path rather than the
+far slower pure-Python fallback. Platforms without a published wheel install from the sdist and compile locally; if that
 fails, ``fallible_build_ext`` in ``setup.py`` swallows the error and the install still succeeds -
 slower, never broken.
 
-**The end-to-end job is the interesting one.** On each of the four Python versions and on 3.15t, it
-installs the *built wheel* an installer would pick there, and asserts ``clang_extension_loaded``, a
+**The end-to-end job is the interesting one.** On each of the four Python versions and on 3.15t, on
+both architectures, it installs the *built wheel* an installer would pick there, and asserts ``clang_extension_loaded``, a
 known lookup result, and, after that lookup, that a free-threaded interpreter still runs without
 the GIL. A smoke test that only checked ``import timezonefinder`` would pass on a wheel whose
 extension had silently failed to build, which is the one failure this package must not ship
