@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797935173182,
+  "lastUpdate": 1798069648214,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "bd65e3a8def9b79cfaa652bc8d53e87f56dde0b0",
-          "message": "Merge pull request #550 from jannikmi/bench/tzfpy-comparison\n\nMeasure the tzfpy comparison instead of asserting it",
-          "timestamp": "2026-08-23T22:30:35+02:00",
-          "tree_id": "83649ae1d67c370588fd6f300cf84c402ce6846c",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/bd65e3a8def9b79cfaa652bc8d53e87f56dde0b0"
-        },
-        "date": 1787517179740,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 330626.9533440622,
-            "range": "± 3152",
-            "extra": "min of 97 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.9997 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 637415.0931237178,
-            "range": "± 10582",
-            "extra": "min of 233 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.9997 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 61889.800605417804,
-            "range": "± 472",
-            "extra": "min of 50 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 2.9997 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20112,6 +20067,93 @@ window.BENCHMARK_DATA = {
             "range": "± 4534",
             "unit": "lookups/sec",
             "extra": "min of 85 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0336 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "25fffd3b75811c75e4bd2e037466e60ed30401d5",
+          "message": "build: publish Linux aarch64 wheels (#825)",
+          "timestamp": "2026-12-24T00:46:05+01:00",
+          "tree_id": "a0c7d65b5631a7fd392e80abdbc5ae75bad433bf",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/25fffd3b75811c75e4bd2e037466e60ed30401d5"
+        },
+        "date": 1798069645475,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 854342.1770176003,
+            "range": "± 35827",
+            "unit": "lookups/sec",
+            "extra": "min of 268 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.8815 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 1042525.4469984114,
+            "range": "± 18124",
+            "unit": "lookups/sec",
+            "extra": "min of 380 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.8815 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 183864.06062182665,
+            "range": "± 2431",
+            "unit": "lookups/sec",
+            "extra": "min of 69 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.8815 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 4949603.140463736,
+            "range": "± 126567",
+            "unit": "lookups/sec",
+            "extra": "min of 930 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.8815 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 36844897.733556494,
+            "range": "± 2748538",
+            "unit": "lookups/sec",
+            "extra": "min of 6012 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.8815 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 249391.21111411022,
+            "range": "± 3094",
+            "unit": "lookups/sec",
+            "extra": "min of 81 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.8815 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 4646313.336340266,
+            "range": "± 138259",
+            "unit": "lookups/sec",
+            "extra": "min of 994 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.8815 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 26190900.24138453,
+            "range": "± 1639128",
+            "unit": "lookups/sec",
+            "extra": "min of 4545 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.8815 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 248378.0663887404,
+            "range": "± 3426",
+            "unit": "lookups/sec",
+            "extra": "min of 81 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.8815 GHz"
           }
         ]
       }
