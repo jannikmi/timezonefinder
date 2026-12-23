@@ -93,7 +93,7 @@ The [acceleration path comparison](https://timezonefinder.readthedocs.io/en/late
 * [Architecture](https://timezonefinder.readthedocs.io/en/latest/architecture.html) - the lookup pipeline, the acceleration backends, and the ceilings this package deliberately does not exceed
 * [Data Format](https://timezonefinder.readthedocs.io/en/latest/data_format.html) - binary layouts, coordinate scaling and the shortcut index
 * [Testing philosophy](https://timezonefinder.readthedocs.io/en/latest/architecture.html#tests-that-protect-guarantees-not-behaviour) - the tests that exist because a rule needed a failure mode, plus the property-based suite and the version/backend matrix
-* [How it ships](https://timezonefinder.readthedocs.io/en/latest/architecture.html#how-it-ships) - abi3 wheels, three libc targets, and the checks that stop a broken wheel reaching PyPI
+* [How it ships](https://timezonefinder.readthedocs.io/en/latest/architecture.html#how-it-ships) - abi3 wheels for x86_64 and aarch64 Linux, three libc targets, and the checks that stop a broken wheel reaching PyPI
 * [Result stability](https://timezonefinder.readthedocs.io/en/latest/result_stability.html) - which answers a dataset or code update can change, and which it cannot
 * [Alternatives](https://timezonefinder.readthedocs.io/en/latest/alternatives.html) - the trade-offs against [tzfpy](https://github.com/ringsaturn/tzfpy), a faster Rust-based package, and when to choose it instead
 * [Changelog](https://github.com/jannikmi/timezonefinder/blob/master/CHANGELOG.rst)

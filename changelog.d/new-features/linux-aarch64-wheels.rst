@@ -1,0 +1,1 @@
+Wheels are now published for Linux on aarch64 (manylinux2014, manylinux_2_28 and musllinux_1_2), so installing there no longer needs a C compiler to get the compiled point-in-polygon extension. Solves issue #822. Thanks to `johnparkerg <https://github.com/johnparkerg>`__ for the report and the test builds.

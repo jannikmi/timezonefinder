@@ -71,3 +71,19 @@ def test_the_gate_still_runs_when_a_dependency_failed() -> None:
     )
     assert results[GATE_JOB] != "skipped"
     assert results["test"] == "failure"
+
+
+@pytest.mark.unit
+def test_every_wheel_architecture_has_an_end_to_end_leg() -> None:
+    """A wheel is installed and checked only on a runner of its own architecture.
+
+    A runner added to ``make-wheels`` alone would publish wheels no job ever
+    installed, with every check green.
+    """
+    jobs = _jobs()
+    built_on = {
+        entry["os"] for entry in jobs["make-wheels"]["strategy"]["matrix"]["include"]
+    }
+    end_to_end = jobs["end-to-end-test"]
+    assert end_to_end["runs-on"] == "${{ matrix.os }}"
+    assert set(end_to_end["strategy"]["matrix"]["os"]) == built_on
