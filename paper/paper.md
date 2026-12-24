@@ -10,17 +10,15 @@ authors:
   - name: Jannik Kissinger
     orcid: 0000-0002-1819-6975
     affiliation: 1
-  - name: Evgenii Seliverstov
-    affiliation: 2
   - name: Lucas Hemkemeier
     orcid: 0009-0002-6127-717X
     affiliation: 1
+  # The author list is provisional: one further contributor may be added as a
+  # co-author during the review, once their affiliation is confirmed.
 affiliations:
   - name: Independent Researcher
     index: 1
-  - name: Affiliation to be confirmed
-    index: 2
-date: 17 November 2026
+date: 24 December 2026
 bibliography: paper.bib
 ---
 
@@ -90,7 +88,7 @@ These figures are a lower bound. Only three of the publications list the package
 
 # AI usage disclosure
 
-Generative AI was used for the code, tests, documentation and paper text. The tools were Anthropic's Claude Code with Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5 and Claude Sonnet 5.5; OpenAI Codex with GPT-5.6 Terra; and GitHub Copilot. The co-authors also used AI assistants, including Claude Code. The models behind GitHub Copilot and the co-authors' assistants were not recorded. The assistance covered code generation and refactoring, tests, benchmark scripts, documentation, pull-request review, the literature survey, and drafting and revising this paper, which used only Claude Code with Claude Opus 5.5 and Claude Sonnet 5.5. The human authors reviewed, edited and validated all AI-assisted output and made the core design decisions.
+Generative AI was used for the code, tests, documentation and paper text. The tools were Anthropic's Claude Code with Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5 and Claude Sonnet 5.5; OpenAI Codex with GPT-5.6 Terra; and GitHub Copilot. The co-author and another contributor also used AI assistants, including Claude Code. The models behind GitHub Copilot and their assistants were not recorded. The assistance covered code generation and refactoring, tests, benchmark scripts, documentation, pull-request review, the literature survey, and drafting and revising this paper, which used only Claude Code with Claude Opus 5.5 and Claude Sonnet 5.5. The human authors reviewed, edited and validated all AI-assisted output and made the core design decisions.
 
 # Acknowledgements
 
