@@ -102,7 +102,7 @@ difference is in what they do with that dataset's geometry.
      - Imports in about a millisecond, then deserialises its index inside the *first query*
    * - Avg. Lookup Speed
      - Hundreds of thousands of queries/s on one core; :doc:`benchmark_results_timezonefinding` carries the measured figure and names the configuration behind it. For bulk lookups the batch API (``timezone_names_at()``) is faster than a loop from a few dozen points per call (:doc:`benchmark_results_batch_break_even`)
-     - The simplified PyPI build is faster per single query, by a small single-digit factor on a representative query mix and by a larger single-digit one on the ambiguous points that cost this package the most; its batch API (``get_tz_batch()``) is faster than this package's by a small single-digit factor too, except where the shortcut cell already determines the answer; the ``+full`` build is not measured here (:doc:`benchmark_results_vs_tzfpy`)
+     - The simplified PyPI build is faster per single query, by a single-digit factor that is largest on the ambiguous points that cost this package the most; its batch API (``get_tz_batch()``) is faster than this package's by a single-digit factor too, except where the shortcut cell already determines the answer; the ``+full`` build is not measured here (:doc:`benchmark_results_vs_tzfpy`)
    * - Memory Usage
      - Single-digit MiB allocated by default (polygon data stays memory-mapped), an order of magnitude more with ``in_memory=True`` (:doc:`benchmark_results_memory`)
      - Not measured here
