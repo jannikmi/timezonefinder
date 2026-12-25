@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798200369548,
+  "lastUpdate": 1798232774980,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "f2eabbba557b51e206d137ee0a2a040f5f5e6752",
-          "message": "Merge pull request #556 from jannikmi/claude/maintainer-decision-skill-ux-7de26b\n\nSettle each maintainer decision in conversation, not in one form",
-          "timestamp": "2026-08-25T04:41:43+02:00",
-          "tree_id": "650b8b8c5f10246be85592e4d8550cfbdea84033",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/f2eabbba557b51e206d137ee0a2a040f5f5e6752"
-        },
-        "date": 1787625755596,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 296571.72575307667,
-            "range": "± 1693",
-            "extra": "min of 93 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.5961 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 557897.8587206093,
-            "range": "± 3789",
-            "extra": "min of 199 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.5961 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 57200.30455273256,
-            "range": "± 181",
-            "extra": "min of 50 round(s) on AMD EPYC 9V74 80-Core Processor @ 2.5961 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20280,6 +20235,93 @@ window.BENCHMARK_DATA = {
             "range": "± 14544",
             "unit": "lookups/sec",
             "extra": "min of 123 round(s) on AMD EPYC 9V45 96-Core Processor @ 2.5961 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "39b6909d621c924be69a7da2172b17f6bc3c0c66",
+          "message": "ci: bump https://github.com/astral-sh/ruff-pre-commit (#828)",
+          "timestamp": "2026-12-25T21:05:10Z",
+          "tree_id": "2a2367548c81b0b67d2a2bf9a071e77fa6b3954b",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/39b6909d621c924be69a7da2172b17f6bc3c0c66"
+        },
+        "date": 1798232771957,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 1571275.5740818162,
+            "range": "± 50531",
+            "unit": "lookups/sec",
+            "extra": "min of 478 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.2943 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 2013072.0848867567,
+            "range": "± 184336",
+            "unit": "lookups/sec",
+            "extra": "min of 691 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.2943 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 327009.96347027016,
+            "range": "± 9007",
+            "unit": "lookups/sec",
+            "extra": "min of 107 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.2943 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 8459921.965653615,
+            "range": "± 418339",
+            "unit": "lookups/sec",
+            "extra": "min of 1361 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.2943 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 67686476.24079731,
+            "range": "± 5892724",
+            "unit": "lookups/sec",
+            "extra": "min of 9755 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.2943 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 429243.50125318224,
+            "range": "± 12589",
+            "unit": "lookups/sec",
+            "extra": "min of 104 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.2943 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 8139928.629123704,
+            "range": "± 475358",
+            "unit": "lookups/sec",
+            "extra": "min of 1606 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.2943 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 48452429.40594372,
+            "range": "± 2694984",
+            "unit": "lookups/sec",
+            "extra": "min of 7640 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.2943 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 431926.93316697597,
+            "range": "± 24349",
+            "unit": "lookups/sec",
+            "extra": "min of 126 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.2943 GHz"
           }
         ]
       }
