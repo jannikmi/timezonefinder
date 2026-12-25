@@ -1014,15 +1014,16 @@ def test_write_report_writes_exactly_what_render_returned(tmp_path):
 
 
 def test_render_comparison_states_bulk_lookups_beside_the_single_call_rows(tmp_path):
-    """The batched row answers a different question from the single-call table -
-    tzfpy has no batch API - so it gets its own section and headline sentence rather
-    than a column in the one-lookup-against-one-lookup table."""
+    """The batched rows answer a different question from the single-call table, so
+    they get their own section and headline sentence, each package's batch API against
+    the other's, rather than columns in the one-lookup-against-one-lookup table."""
     data = _fake_benchmark_json(
         "benchmarks/test_comparison.py::test_lookup_tzfpy[random]"
     )
     for name, seconds in (
         ("test_lookup_timezonefinder[random]", 3.0),
         ("test_lookup_timezonefinder_batch[random]", 0.5),
+        ("test_lookup_tzfpy_batch[random]", 0.25),
     ):
         data["benchmarks"].append(
             {
@@ -1036,8 +1037,14 @@ def test_render_comparison_states_bulk_lookups_beside_the_single_call_rows(tmp_p
 
     text = output_path.read_text(encoding="utf-8")
     assert "Bulk Lookups" in text
-    assert "For bulk lookups, ``timezone_names_at()``" in text
+    assert "**For bulk lookups, " in text
+    # the other package's own batch call is the reference, not its single-call loop
+    # (1.0 here), which would have read as "2.00x faster"
+    bulk_section = text.split("\nBulk Lookups\n")[1].split("\nFull Statistics\n")[0]
+    assert "tzfpy.get_tz_batch()" in bulk_section
+    assert "2.00x slower" in bulk_section
     # the single-call table still compares single calls only
     section = text.split("\nLookup Throughput\n")[1]
     single_call_table = section.split("\nBulk Lookups\n")[0]
     assert "timezone_names_at() (in-memory)" not in single_call_table
+    assert "get_tz_batch()" not in single_call_table

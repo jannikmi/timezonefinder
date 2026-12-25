@@ -84,7 +84,7 @@ simplification. :doc:`border_accuracy_vs_tzfpy` has the current table, the chart
 
 A hundred metres is a block of houses. Ponta Porã (Brazil) and Pedro Juan Caballero (Paraguay)
 are one town with a street for a border, and their clocks are an hour apart all year. Looking up
-the centre of every building within 150 m of that border, ``tzfpy`` 2.1.2 places 71 of the 1,937 buildings
+the centre of every building within 150 m of that border, ``tzfpy`` 2.2.0 places 71 of the 1,937 buildings
 in the other country's zone: 62 in Brazil as Paraguay and 9 in Paraguay as Brazil. Both
 packages read the same timezone-boundary-builder release (2026f), so the difference is the
 simplification alone.

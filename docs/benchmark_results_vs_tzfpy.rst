@@ -4,11 +4,11 @@ Speed and Startup against tzfpy
 ===============================
 
 
-**~758ns per lookup here against ~279ns for tzfpy 2.1.2** - 2.72x slower, over uniformly random query points answered by both packages in the same process on the same machine. That gap is what full-resolution boundary polygons cost; :doc:`alternatives` is where the trade is argued rather than measured.
+**~978ns per lookup here against ~169ns for tzfpy 2.2.0** - 5.80x slower, over uniformly random query points answered by both packages in the same process on the same machine. That gap is what full-resolution boundary polygons cost; :doc:`alternatives` is where the trade is argued rather than measured.
 
-**For bulk lookups, ``timezone_names_at()`` answers the same 2,500 points in one call at ~141ns per point** - 1.97x faster than a loop of tzfpy calls, which has no batch API. See *Bulk Lookups* below, and :doc:`benchmark_results_batch_break_even` for the batch size from which batching pays.
+**For bulk lookups, ~169ns per point here against ~66.6ns for tzfpy** - 2.53x slower, the same 2,500 points answered by one ``timezone_names_at()`` call and one ``get_tz_batch()`` call. See *Bulk Lookups* below, and :doc:`benchmark_results_batch_break_even` for the batch size from which batching pays here.
 
-*Measured on Linux x86_64, Intel(R) Xeon(R) 6975P-C @ 3.8763 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
+*Measured on Linux x86_64, AMD EPYC 9V74 80-Core Processor @ 3.6913 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
 
 Continuous integration tracks none of the rows on this page. This published table leads with ``Mean`` and belongs to the full on-demand suite, while the trend chart records the ``min`` estimator for the smaller ``benchmark_core`` subset.
 
@@ -70,7 +70,7 @@ Benchmark Configuration
 
 **Batch Size**: 2,500
 
-**Tzfpy Version**: 2.1.2
+**Tzfpy Version**: 2.2.0
 
 Both packages answer the **same committed query points** (see benchmarks/conftest.py) in the same process, so the ratios below are a measurement rather than two figures from two machines set side by side. Each is called through its own API - ``timezone_at(lng=, lat=)`` and ``get_tz(lng, lat)`` - with no adapter frame on either side, which at these per-query times would itself be worth tens of percent.
 
@@ -99,25 +99,25 @@ Every figure in this section is the **min** over the measured rounds, not the me
      - TimezoneFinderL.timezone_at()
      - vs tzfpy.get_tz()
    * - random points
-     - 279ns
-     - 758ns
-     - 652ns
-     - 2.72x slower
+     - 169ns
+     - 978ns
+     - 853ns
+     - 5.80x slower
    * - on-land points
-     - 335ns
-     - 958ns
-     - 719ns
-     - 2.86x slower
+     - 202ns
+     - 1.27µs
+     - 916ns
+     - 6.30x slower
    * - unique-shortcut points
-     - 251ns
-     - 625ns
-     - 625ns
-     - 2.48x slower
+     - 148ns
+     - 800ns
+     - 789ns
+     - 5.41x slower
    * - ambiguous-shortcut points
-     - 930ns
-     - 3.67µs
-     - 1.31µs
-     - 3.95x slower
+     - 644ns
+     - 4.40µs
+     - 1.71µs
+     - 6.84x slower
 
 
 
@@ -126,33 +126,33 @@ Bulk Lookups
 ~~~~~~~~~~~~
 
 
-The same 2,500 points, answered by one ``timezone_names_at()`` call per pass instead of a ``timezone_at()`` loop - this package's API for answering many points at once. tzfpy has no batch API (its ``get_tzs()`` returns every zone at a single point), so its column is the same ``get_tz()`` loop as above. The coordinates are passed as ready ``float64`` arrays; converting Python lists costs extra. Batching pays only above a few dozen points per call and depends on the batch size: :doc:`benchmark_results_batch_break_even`.
+The same 2,500 points, answered by one call per pass instead of a loop: each package's own API for answering many points at once, ``timezone_names_at()`` here and ``get_tz_batch()`` in tzfpy. Both return a list of zone names and are passed the same ready ``float64`` arrays; converting Python lists costs extra. Batching pays here only above a few dozen points per call and depends on the batch size: :doc:`benchmark_results_batch_break_even`.
 
 
 .. list-table::
    :header-rows: 1
-   :widths: 22 12 51 15
+   :widths: 18 23 42 17
 
    * - Query points
-     - tzfpy.get_tz()
+     - tzfpy.get_tz_batch(), per point
      - TimezoneFinder.timezone_names_at() (in-memory), per point
-     - vs tzfpy.get_tz()
+     - vs tzfpy.get_tz_batch()
    * - random points
-     - 279ns
-     - 141ns
-     - 1.97x faster
+     - 66.6ns
+     - 169ns
+     - 2.53x slower
    * - on-land points
-     - 335ns
-     - 308ns
-     - 1.09x faster
+     - 86.8ns
+     - 359ns
+     - 4.14x slower
    * - unique-shortcut points
-     - 251ns
-     - 23.1ns
-     - 10.9x faster
+     - 54.9ns
+     - 28.9ns
+     - 1.90x faster
    * - ambiguous-shortcut points
-     - 930ns
-     - 2.90µs
-     - 3.12x slower
+     - 545ns
+     - 3.18µs
+     - 5.85x slower
 
 
 
@@ -182,41 +182,41 @@ TimezoneFinder.timezone_at() (in-memory)
      - Time/Query (min)
      - Throughput (min)
    * - ambiguous-shortcut points
-     - 9.29ms
-     - 9.28ms
-     - 59.8µs
-     - 9.18ms
-     - 9.68ms
+     - 11.4ms
+     - 11.3ms
+     - 313µs
+     - 11.0ms
+     - 13.5ms
      - 100
-     - 3.67µs
-     - 272k/s
+     - 4.40µs
+     - 227k/s
    * - on-land points
-     - 2.48ms
-     - 2.48ms
-     - 24.7µs
-     - 2.39ms
-     - 2.60ms
+     - 3.24ms
+     - 3.23ms
+     - 38.4µs
+     - 3.18ms
+     - 3.49ms
      - 100
-     - 958ns
-     - 1.04M/s
+     - 1.27µs
+     - 785k/s
    * - random points
-     - 1.92ms
-     - 1.92ms
-     - 13.7µs
-     - 1.90ms
-     - 1.98ms
+     - 2.52ms
+     - 2.49ms
+     - 176µs
+     - 2.45ms
+     - 3.99ms
      - 100
-     - 758ns
-     - 1.32M/s
+     - 978ns
+     - 1.02M/s
    * - unique-shortcut points
-     - 1.59ms
-     - 1.59ms
-     - 13.0µs
-     - 1.56ms
-     - 1.63ms
+     - 2.05ms
+     - 2.03ms
+     - 142µs
+     - 2.00ms
+     - 3.05ms
      - 100
-     - 625ns
-     - 1.60M/s
+     - 800ns
+     - 1.25M/s
 
 
 
@@ -240,41 +240,41 @@ TimezoneFinder.timezone_names_at() (in-memory)
      - Time/Query (min)
      - Throughput (min)
    * - ambiguous-shortcut points
-     - 7.35ms
-     - 7.34ms
-     - 43.8µs
-     - 7.26ms
-     - 7.54ms
+     - 8.19ms
+     - 8.18ms
+     - 150µs
+     - 7.96ms
+     - 8.71ms
      - 100
-     - 2.90µs
-     - 345k/s
+     - 3.18µs
+     - 314k/s
    * - on-land points
-     - 806µs
-     - 803µs
-     - 18.0µs
-     - 771µs
-     - 892µs
+     - 922µs
+     - 917µs
+     - 19.2µs
+     - 898µs
+     - 1.02ms
      - 100
-     - 308ns
-     - 3.24M/s
+     - 359ns
+     - 2.78M/s
    * - random points
-     - 373µs
-     - 373µs
-     - 10.8µs
-     - 353µs
-     - 423µs
+     - 437µs
+     - 435µs
+     - 11.7µs
+     - 422µs
+     - 514µs
      - 100
-     - 141ns
-     - 7.08M/s
+     - 169ns
+     - 5.93M/s
    * - unique-shortcut points
-     - 61.0µs
-     - 58.8µs
-     - 4.58µs
-     - 57.7µs
-     - 82.0µs
+     - 74.9µs
+     - 73.4µs
+     - 4.57µs
+     - 72.3µs
+     - 99.1µs
      - 100
-     - 23.1ns
-     - 43.4M/s
+     - 28.9ns
+     - 34.6M/s
 
 
 
@@ -298,41 +298,41 @@ TimezoneFinderL.timezone_at()
      - Time/Query (min)
      - Throughput (min)
    * - ambiguous-shortcut points
-     - 3.33ms
-     - 3.32ms
-     - 77.0µs
-     - 3.28ms
-     - 4.00ms
+     - 4.34ms
+     - 4.33ms
+     - 84.2µs
+     - 4.28ms
+     - 5.03ms
      - 100
-     - 1.31µs
-     - 763k/s
+     - 1.71µs
+     - 585k/s
    * - on-land points
-     - 1.84ms
-     - 1.84ms
-     - 21.2µs
-     - 1.80ms
-     - 1.93ms
+     - 2.33ms
+     - 2.31ms
+     - 56.4µs
+     - 2.29ms
+     - 2.80ms
      - 100
-     - 719ns
-     - 1.39M/s
+     - 916ns
+     - 1.09M/s
    * - random points
-     - 1.65ms
-     - 1.65ms
-     - 13.1µs
-     - 1.63ms
-     - 1.72ms
+     - 2.28ms
+     - 2.30ms
+     - 82.3µs
+     - 2.13ms
+     - 2.67ms
      - 100
-     - 652ns
-     - 1.53M/s
+     - 853ns
+     - 1.17M/s
    * - unique-shortcut points
-     - 1.59ms
-     - 1.58ms
-     - 21.9µs
-     - 1.56ms
-     - 1.69ms
+     - 2.00ms
+     - 1.99ms
+     - 28.9µs
+     - 1.97ms
+     - 2.18ms
      - 100
-     - 625ns
-     - 1.60M/s
+     - 789ns
+     - 1.27M/s
 
 
 
@@ -356,41 +356,99 @@ tzfpy.get_tz()
      - Time/Query (min)
      - Throughput (min)
    * - ambiguous-shortcut points
-     - 2.36ms
-     - 2.35ms
-     - 38.2µs
-     - 2.33ms
-     - 2.70ms
+     - 1.67ms
+     - 1.64ms
+     - 123µs
+     - 1.61ms
+     - 2.62ms
      - 100
-     - 930ns
-     - 1.07M/s
+     - 644ns
+     - 1.55M/s
    * - on-land points
-     - 868µs
-     - 867µs
-     - 14.0µs
-     - 838µs
-     - 960µs
+     - 535µs
+     - 528µs
+     - 21.5µs
+     - 506µs
+     - 637µs
      - 100
-     - 335ns
-     - 2.98M/s
+     - 202ns
+     - 4.95M/s
    * - random points
-     - 732µs
-     - 721µs
-     - 43.1µs
-     - 697µs
-     - 983µs
+     - 454µs
+     - 441µs
+     - 33.5µs
+     - 422µs
+     - 555µs
      - 100
-     - 279ns
-     - 3.59M/s
+     - 169ns
+     - 5.93M/s
    * - unique-shortcut points
-     - 644µs
-     - 644µs
-     - 10.6µs
-     - 629µs
-     - 702µs
+     - 398µs
+     - 387µs
+     - 32.7µs
+     - 370µs
+     - 571µs
      - 100
-     - 251ns
-     - 3.98M/s
+     - 148ns
+     - 6.76M/s
+
+
+
+
+tzfpy.get_tz_batch()
+^^^^^^^^^^^^^^^^^^^^
+
+
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 6 6 6 6 6 6 17 17
+
+   * - Configuration
+     - Mean
+     - Median
+     - StdDev
+     - Min
+     - Max
+     - Rounds
+     - Time/Query (min)
+     - Throughput (min)
+   * - ambiguous-shortcut points
+     - 1.43ms
+     - 1.39ms
+     - 123µs
+     - 1.36ms
+     - 2.00ms
+     - 100
+     - 545ns
+     - 1.84M/s
+   * - on-land points
+     - 237µs
+     - 226µs
+     - 29.7µs
+     - 217µs
+     - 370µs
+     - 100
+     - 86.8ns
+     - 11.5M/s
+   * - random points
+     - 177µs
+     - 171µs
+     - 16.5µs
+     - 167µs
+     - 261µs
+     - 100
+     - 66.6ns
+     - 15.0M/s
+   * - unique-shortcut points
+     - 143µs
+     - 140µs
+     - 10.3µs
+     - 137µs
+     - 211µs
+     - 100
+     - 54.9ns
+     - 18.2M/s
 
 
 
@@ -416,51 +474,51 @@ Every row includes interpreter startup, which the baseline row measures on its o
      - Max
      - Rounds
    * - bare interpreter (baseline)
-     - 17.8ms
-     - 17.7ms
-     - 383µs
-     - 17.5ms
-     - 19.2ms
+     - 22.5ms
+     - 22.4ms
+     - 531µs
+     - 21.6ms
+     - 24.5ms
      - 20
    * - timezonefinder, file-based
-     - 127ms
-     - 126ms
-     - 2.14ms
-     - 125ms
-     - 135ms
+     - 159ms
+     - 158ms
+     - 1.50ms
+     - 157ms
+     - 162ms
      - 20
    * - timezonefinder, in-memory
-     - 134ms
-     - 133ms
-     - 2.58ms
-     - 131ms
-     - 141ms
+     - 167ms
+     - 167ms
+     - 2.09ms
+     - 164ms
+     - 172ms
      - 20
    * - TimezoneFinderL
-     - 117ms
-     - 116ms
-     - 2.63ms
-     - 116ms
-     - 127ms
+     - 141ms
+     - 141ms
+     - 1.86ms
+     - 138ms
+     - 145ms
      - 20
    * - tzfpy
-     - 58.9ms
-     - 58.6ms
-     - 948µs
-     - 57.4ms
-     - 61.7ms
+     - 61.9ms
+     - 62.0ms
+     - 311µs
+     - 61.1ms
+     - 62.4ms
      - 20
 
 
 Net of that baseline:
 
-* **tzfpy**: 39.9ms to a first answer
+* **tzfpy**: 39.6ms to a first answer
 
-* **TimezoneFinderL**: 98.2ms to a first answer
+* **TimezoneFinderL**: 116ms to a first answer
 
-* **timezonefinder, file-based**: 108ms to a first answer
+* **timezonefinder, file-based**: 135ms to a first answer
 
-* **timezonefinder, in-memory**: 113ms to a first answer
+* **timezonefinder, in-memory**: 142ms to a first answer
 
 
 
