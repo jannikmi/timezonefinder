@@ -161,6 +161,16 @@ def _run_tzfpy(get_tz, points) -> None:
         get_tz(lng, lat)
 
 
+def _coordinate_arrays(points) -> tuple[np.ndarray, np.ndarray]:
+    """The points as contiguous float64 arrays, which both batch APIs take as they are.
+
+    Built before the clock starts, so neither side pays for a conversion.
+    """
+    lngs = np.ascontiguousarray([lng for lng, _ in points], dtype=np.float64)
+    lats = np.ascontiguousarray([lat for _, lat in points], dtype=np.float64)
+    return lngs, lats
+
+
 @pytest.mark.benchmark(min_rounds=LOOKUP_MIN_ROUNDS)
 @pytest.mark.parametrize("points_fixture_name", POINT_FIXTURES)
 def test_lookup_timezonefinder(benchmark, request, points_fixture_name):
@@ -183,13 +193,8 @@ def test_lookup_timezonefinderl(benchmark, request, points_fixture_name):
 @pytest.mark.parametrize("points_fixture_name", POINT_FIXTURES)
 def test_lookup_timezonefinder_batch(benchmark, request, points_fixture_name):
     # the bulk row: the same points answered by one batched call, which is this
-    # package's own API for the job "answer N points" - tzfpy has none (its `get_tzs`
-    # returns every zone at *one* point), so the page states this beside the
-    # single-call rows rather than in place of them. The arrays are built before the
-    # clock starts, in the contiguous float64 form the batch API takes without copying.
-    points = request.getfixturevalue(points_fixture_name)
-    lngs = np.ascontiguousarray([lng for lng, _ in points], dtype=np.float64)
-    lats = np.ascontiguousarray([lat for _, lat in points], dtype=np.float64)
+    # package's own API for the job "answer N points", read against tzfpy's own below
+    lngs, lats = _coordinate_arrays(request.getfixturevalue(points_fixture_name))
     finder = TimezoneFinder(in_memory=IN_MEMORY)
     benchmark(finder.timezone_names_at, lngs=lngs, lats=lats)
 
@@ -199,6 +204,15 @@ def test_lookup_timezonefinder_batch(benchmark, request, points_fixture_name):
 def test_lookup_tzfpy(benchmark, request, tzfpy, points_fixture_name):
     points = request.getfixturevalue(points_fixture_name)
     benchmark(_run_tzfpy, tzfpy.get_tz, points)
+
+
+@pytest.mark.benchmark(min_rounds=LOOKUP_MIN_ROUNDS)
+@pytest.mark.parametrize("points_fixture_name", POINT_FIXTURES)
+def test_lookup_tzfpy_batch(benchmark, request, tzfpy, points_fixture_name):
+    # the other half of the bulk row: `get_tz_batch` takes the same float64 buffers
+    # and, like `timezone_names_at`, returns a list of zone names
+    lngs, lats = _coordinate_arrays(request.getfixturevalue(points_fixture_name))
+    benchmark(tzfpy.get_tz_batch, lngs, lats)
 
 
 @pytest.mark.benchmark

@@ -10,17 +10,15 @@ authors:
   - name: Jannik Kissinger
     orcid: 0000-0002-1819-6975
     affiliation: 1
-  - name: Evgenii Seliverstov
-    affiliation: 2
   - name: Lucas Hemkemeier
     orcid: 0009-0002-6127-717X
     affiliation: 1
+  # The author list is provisional: one further contributor may be added as a
+  # co-author during the review, once their affiliation is confirmed.
 affiliations:
   - name: Independent Researcher
     index: 1
-  - name: Affiliation to be confirmed
-    index: 2
-date: 17 November 2026
+date: 24 December 2026
 bibliography: paper.bib
 ---
 
@@ -54,7 +52,7 @@ Research data often records *when* and *where* something happened as a UTC times
 
 **Dedicated lookup libraries** answer the question from the timezone-boundary-builder data: 26 libraries in 15 programming languages [@tzbb_libs]. In Python, `pytzwhere` [@pytzwhere] reads the outdated `tz_world` dataset [@tz_world], which has no ocean zones, and has had no release since 2017. `tzfpy` [@tzfpy], a binding of the Rust crate `tzf-rs` [@tzfrs] first released in 2022, is today the main alternative to `timezonefinder`.
 
-**Comparison with `tzfpy`.** The two packages read the same timezone-boundary-builder releases but make opposite trade-offs. The build of `tzfpy` on PyPI ships simplified polygons, so its wheels are about a tenth of the size (about 3 MB, against about 33 MB for `timezonefinder` with its data) and a single lookup is faster by a small single-digit factor. Measured on the same boundary release (`tzfpy` 2.1.2, timezone-boundary-builder 2026f), uniformly random points never receive different answers, but near borders the packages often disagree, up to about 100 m from the border (\autoref{fig:agreement}), in line with the maximum displacement of about 111 m that the maintainer of `tzfpy` states for the simplification [@tzfpy]. In the twin towns of Ponta Porã (Brazil) and Pedro Juan Caballero (Paraguay), whose border is a street and whose clocks differ by an hour, `tzfpy` places [71 of the 1,937 buildings](https://timezonefinder.readthedocs.io/en/latest/why_no_simplification.html#the-error-is-concentrated-not-averaged) within 150 m of that street in the other zone. An experimental `tzfpy` variant with unsimplified polygons, distributed outside PyPI, was not measured. The documentation gives the [border-accuracy](https://timezonefinder.readthedocs.io/en/latest/border_accuracy_vs_tzfpy.html) and [speed](https://timezonefinder.readthedocs.io/en/latest/benchmark_results_vs_tzfpy.html) reports and [the use cases](https://timezonefinder.readthedocs.io/en/latest/alternatives.html) for which `tzfpy` is the better choice.
+**Comparison with `tzfpy`.** The two packages read the same timezone-boundary-builder releases but make opposite trade-offs. The build of `tzfpy` on PyPI ships simplified polygons, so its wheels are about a tenth of the size (about 3 MB, against about 33 MB for `timezonefinder` with its data) and lookups, single or in bulk, are mostly faster by a single-digit factor. Measured on the same boundary release (`tzfpy` 2.2.0, timezone-boundary-builder 2026f), uniformly random points never receive different answers, but near borders the packages often disagree, up to about 100 m from the border (\autoref{fig:agreement}), in line with the maximum displacement of about 111 m that the maintainer of `tzfpy` states for the simplification [@tzfpy]. In the twin towns of Ponta Porã (Brazil) and Pedro Juan Caballero (Paraguay), whose border is a street and whose clocks differ by an hour, `tzfpy` places [71 of the 1,937 buildings](https://timezonefinder.readthedocs.io/en/latest/why_no_simplification.html#the-error-is-concentrated-not-averaged) within 150 m of that street in the other zone. An experimental `tzfpy` variant with unsimplified polygons, distributed outside PyPI, was not measured. The documentation gives the [border-accuracy](https://timezonefinder.readthedocs.io/en/latest/border_accuracy_vs_tzfpy.html) and [speed](https://timezonefinder.readthedocs.io/en/latest/benchmark_results_vs_tzfpy.html) reports and [the use cases](https://timezonefinder.readthedocs.io/en/latest/alternatives.html) for which `tzfpy` is the better choice.
 
 ![Share of sampled border locations at which `tzfpy` and `timezonefinder` answer differently on at least one side of the border, by distance from it; 20,000 locations per distance.\label{fig:agreement}](tzfpy_agreement_by_distance.pdf)
 
@@ -84,13 +82,13 @@ A literature search across full-text indexes found 40 publications from 2018 onw
 
 The publications span atmospheric science and fire weather [@guevara2019hermes; @bowdalo2024ghost; @patel2023lightning; @worsnop2021fire], ionospheric physics [@dinsmore2021griti; @chakraborty2026pynasonde], ocean remote sensing [@macchi2025milky], solar and building energy [@agyeiagyemang2026solar; @omoyele2026ethos; @john2021thermostat], public health [@romero2022runners], transport safety [@vellimana2023walking; @carey2027darkness], economics [@bahar2023innovation; @ramirez2023essays], scientometrics [@manchin2025collaboration], social science [@dellanegra2026reddit] and spectrum measurement [@sanders2026cbrs]. Every described use maps coordinates to a zone to convert timestamps to local time, to place the sun or twilight in local time, or to take time differences between places.
 
-Research software depends on `timezonefinder` too, so its users rely on the answers indirectly: among others HERMESv3 [@guevara2019hermes], ETHOS.TISED [@omoyele2026ethos], pynasonde [@chakraborty2026pynasonde] and the tooling of a NIST technical note [@sanders2026cbrs]. GitHub's [dependency graph](https://github.com/jannikmi/timezonefinder/network/dependents) listed about 5,000 repositories and 260 published packages that depend on `timezonefinder` on 18 November 2026, among them projects of CERN, Sandia National Laboratories, the US National Laboratory of the Rockies (formerly NREL), the US EPA, NOAA and NASA JPL ([list](https://github.com/jannikmi/timezonefinder#used-by)).
+Research software depends on `timezonefinder` too, so its users rely on the answers indirectly: among others HERMESv3 [@guevara2019hermes], ETHOS.TISED [@omoyele2026ethos], pynasonde [@chakraborty2026pynasonde] and the tooling of a NIST technical note [@sanders2026cbrs]. GitHub's [dependency graph](https://github.com/jannikmi/timezonefinder/network/dependents) listed about 5,000 repositories and 270 published packages that depend on `timezonefinder` on 25 December 2026, among them projects of CERN, Sandia National Laboratories, the US National Laboratory of the Rockies (formerly NREL), the US EPA, NOAA and NASA JPL ([list](https://github.com/jannikmi/timezonefinder#used-by)).
 
 These figures are a lower bound. Only three of the publications list the package in their references, so citation databases miss nearly all of them. The project provides a Zenodo DOI [@tzf_zenodo] and a citation file, and this paper adds a peer-reviewed reference.
 
 # AI usage disclosure
 
-Generative AI was used for the code, tests, documentation and paper text. The tools were Anthropic's Claude Code with Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5 and Claude Sonnet 5.5; OpenAI Codex with GPT-5.6 Terra; and GitHub Copilot. The co-authors also used AI assistants, including Claude Code. The models behind GitHub Copilot and the co-authors' assistants were not recorded. The assistance covered code generation and refactoring, tests, benchmark scripts, documentation, pull-request review, the literature survey, and drafting and revising this paper, which used only Claude Code with Claude Opus 5.5 and Claude Sonnet 5.5. The human authors reviewed, edited and validated all AI-assisted output and made the core design decisions.
+Generative AI was used for the code, tests, documentation and paper text. The tools were Anthropic's Claude Code (Opus 5, 5.5 and 5.6; Sonnet 5 and 5.5), OpenAI Codex (GPT-5.6 Terra) and GitHub Copilot. The co-author and another contributor also used AI assistants, including Claude Code. The models behind GitHub Copilot and their assistants were not recorded. The assistance covered code generation and refactoring, tests, benchmark scripts, documentation, pull-request review, the literature survey, and drafting and revising this paper, which used only Claude Code (Opus 5.5 and 5.6, Sonnet 5.5). The human authors reviewed, edited and validated all AI-assisted output and made the core design decisions.
 
 # Acknowledgements
 

@@ -11,19 +11,19 @@ simplifies them (:doc:`data_report` carries the counts). Its spatial index, inte
 acceleration backends exist to make that full-resolution geometry affordable.
 
 `tzfpy <https://github.com/ringsaturn/tzfpy>`__ makes the opposite trade in its PyPI build: it ships
-simplified polygons, so it is smaller and faster per single lookup, at the cost of accuracy near
-borders. Its maintainer, also a contributor here (:doc:`5_contributing`), publishes an experimental
+simplified polygons, so it is smaller and faster, for single lookups and for most bulk ones, at the
+cost of accuracy near borders. Its maintainer, also a contributor here (:doc:`5_contributing`), publishes an experimental
 ``+full`` variant with the unsimplified dataset, served from the project's own package index rather
 than PyPI. Everything measured on this page is the PyPI build; :doc:`benchmark_results_vs_tzfpy`
 measures both packages on the same points, in the same process, on the same machine.
 
 - **Choose the PyPI build of** ``tzfpy`` if an occasional wrong answer within a few hundred metres
-  of a border costs nothing *and* you look up one point per call - coarse geofencing, or a lookup
-  per request or event in a service.
-- **Choose** ``timezonefinder`` if border accuracy matters, or if you look up many points at once -
-  classifying a dataset, a batch job, an analytics aggregation. ``timezone_names_at()`` answers a
-  whole array in one call and outpaces a loop of ``tzfpy`` calls on a representative point mix; it
-  is about even on land-only points and slower on border-heavy ones.
+  of a border costs nothing and lookup speed decides - coarse geofencing, a lookup per request or
+  event in a service, or a bulk job over a dataset. Its ``get_tz_batch()`` answers a whole array in
+  one call and is faster than ``timezone_names_at()`` on a representative point mix, on land-only
+  points and on border-heavy ones.
+- **Choose** ``timezonefinder`` if border accuracy matters, for single points and for whole datasets
+  alike, or if you need what only its API offers, listed below.
 - If border accuracy matters and an experimental wheel from a separate package index is acceptable,
   also evaluate ``tzfpy +full``; this project has not measured it.
 
@@ -45,7 +45,7 @@ technical reason for a new user to pick it.
 - Its data is a separately versioned PyPI distribution. Applications can update or pin the boundary
   release independently of the lookup code instead of receiving data only inside a native-extension
   release.
-- Its public API covers NumPy batch lookup, integer zone-ID results, land-only lookup that can
+- Its public API covers integer zone-ID results, also for whole arrays, land-only lookup that can
   distinguish land zones from the ``Etc/GMT`` ocean zones, distinct fast/certain/all-match query
   semantics, geometry as coordinate arrays, and ``zoneinfo``/UTC-offset/localisation helpers.
   ``tzfpy +full`` keeps the smaller ``tzfpy`` API; "same API" does not mean the two projects are
@@ -101,8 +101,8 @@ difference is in what they do with that dataset's geometry.
      - Imports NumPy, then reads its index when a finder is constructed (:doc:`benchmark_results_initialization`)
      - Imports in about a millisecond, then deserialises its index inside the *first query*
    * - Avg. Lookup Speed
-     - Hundreds of thousands of queries/s on one core; :doc:`benchmark_results_timezonefinding` carries the measured figure and names the configuration behind it. For bulk lookups the batch API (``timezone_names_at()``) is faster than a loop of ``tzfpy`` calls on a representative query mix, since ``tzfpy`` has no batch API; it pays from a few dozen points per call (:doc:`benchmark_results_batch_break_even`)
-     - The simplified PyPI build is faster per single query, by a small single-digit factor on a representative query mix and by a larger single-digit one on the ambiguous points that cost this package the most; looping it over many points is slower than this package's batch API except on ambiguous points; the ``+full`` build is not measured here (:doc:`benchmark_results_vs_tzfpy`)
+     - Hundreds of thousands of queries/s on one core; :doc:`benchmark_results_timezonefinding` carries the measured figure and names the configuration behind it. For bulk lookups the batch API (``timezone_names_at()``) is faster than a loop from a few dozen points per call (:doc:`benchmark_results_batch_break_even`)
+     - The simplified PyPI build is faster per single query, by a single-digit factor that is largest on the ambiguous points that cost this package the most; its batch API (``get_tz_batch()``) is faster than this package's by a single-digit factor too, except where the shortcut cell already determines the answer; the ``+full`` build is not measured here (:doc:`benchmark_results_vs_tzfpy`)
    * - Memory Usage
      - Single-digit MiB allocated by default (polygon data stays memory-mapped), an order of magnitude more with ``in_memory=True`` (:doc:`benchmark_results_memory`)
      - Not measured here
@@ -115,8 +115,8 @@ difference is in what they do with that dataset's geometry.
    * - Additional Features
      - Batch and integer-ID lookup, land-only and certainty variants, coordinate-array geometry,
        and time conversion helpers
-     - Returns every matching zone and GeoJSON representations of the shapes and the timezone's
-       indexes
+     - Batch lookup, every matching zone, and GeoJSON representations of the shapes and the
+       timezone's indexes
    * - Maintainership
      - Single repository
      - Downstream of several repositories (tzf, tzf-rel, tzf-rs) across Go, Rust and Python
@@ -131,8 +131,8 @@ difference is in what they do with that dataset's geometry.
    runners alone (:doc:`benchmarking_methodology`), so two numbers from two machines say nothing
    about two libraries.
 
-   What it shows: ``tzfpy`` is the faster one per lookup, on every point class and by a single-digit
-   factor throughout. The gap is smallest where a coordinate's shortcut cell already determines the answer
+   What it shows: ``tzfpy`` is the faster one per single lookup, on every point class and by a
+   single-digit factor throughout. The gap is smallest where a coordinate's shortcut cell already determines the answer
    and widest where this package has to fall through to a full point-in-polygon test - the shape you
    would predict from the design difference, and the price of the accuracy this package is for.
 
@@ -142,12 +142,11 @@ difference is in what they do with that dataset's geometry.
    simplified-polygon design. Read the ratio off the generated page rather than from memory - it is
    the row this project's own changes move most.
 
-   What it also shows, and what this page previously got wrong: **neither package starts instantly.**
-   ``tzfpy`` imports in about a millisecond, but it deserialises its index lazily inside the first
-   query, and that costs about as much as this package spends importing NumPy and reading its
-   own index. Measured all the way to a first answer, the two land close enough together that
-   startup is not a reason to choose either - which is why the decision table below no longer
-   lists it.
+   What it also shows: **neither package starts instantly.** ``tzfpy`` imports in about a
+   millisecond, but it deserialises its index lazily inside the first query. This package spends
+   its startup importing NumPy and reading its own index. Measured all the way to a first answer,
+   ``tzfpy`` takes a few tens of milliseconds and this package around a tenth of a second. That
+   happens once per process, so it matters only for short-lived ones.
 
    What that harness deliberately does not settle is ``tzfpy``'s memory footprint, which is not
    measured here at all, so the figures linked above describe this package only. It also has not
@@ -162,9 +161,7 @@ When to choose which package
 ----------------------------
 
 Only criteria that currently differ are listed. Dataset coverage and access to geometry exist in
-both projects, so neither is a reason to pick one. Measuring the PyPI builds together also removed
-startup from this list: they reach a first answer in about the same time
-(:doc:`benchmark_results_vs_tzfpy`). The ``+full`` rows below describe its distribution contract;
+both projects, so neither is a reason to pick one. The ``+full`` rows below describe its distribution contract;
 its performance and memory have not been measured by this project's harness.
 
 .. list-table::
@@ -177,7 +174,7 @@ its performance and memory have not been measured by this project's harness.
      - ``timezonefinder``
    * - Full precision when an experimental, separately indexed wheel is acceptable
      - Also evaluate ``tzfpy +full``; no winner is measured here
-   * - NumPy batch and integer-ID APIs, land-only lookup, or built-in time conversion
+   * - Integer-ID APIs, land-only lookup, or built-in time conversion
      - ``timezonefinder``
    * - Boundary data versioned independently of lookup code
      - ``timezonefinder``
@@ -186,8 +183,10 @@ its performance and memory have not been measured by this project's harness.
    * - Lookup throughput, one point per call
      - ``tzfpy`` PyPI build (``+full`` not measured here)
    * - Lookup throughput, many points per call (bulk or batch workloads)
-     - ``timezonefinder`` via ``timezone_names_at()`` on a representative point mix; about even
-       on land-only points and slower on border-heavy ones (:doc:`benchmark_results_vs_tzfpy`)
+     - ``tzfpy`` PyPI build via ``get_tz_batch()``; ``timezone_names_at()`` is faster only where
+       the shortcut cell already determines the answer (:doc:`benchmark_results_vs_tzfpy`)
+   * - Shortest time to a first answer, for short-lived processes
+     - ``tzfpy`` PyPI build (:doc:`benchmark_results_vs_tzfpy`)
    * - Minimal distribution size
      - ``tzfpy`` PyPI build
 

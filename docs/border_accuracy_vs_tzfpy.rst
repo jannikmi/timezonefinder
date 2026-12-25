@@ -25,8 +25,8 @@ How often this package and the PyPI build of `tzfpy <https://github.com/ringsatu
 
 .. note::
 
-   Boundary release 2026f on both sides, ``tzfpy`` 2.1.2 (the PyPI build, with simplified
-   polygons), 20,000 paired border locations and 20,000 individual points per distance, 2026-11-19.
+   Boundary release 2026f on both sides, ``tzfpy`` 2.2.0 (the PyPI build, with simplified
+   polygons), 20,000 paired border locations and 20,000 individual points per distance, 2026-12-24.
 
    **Primary: border locations affected.** A location counts once when either of its two verified
    probes has an attributable disagreement. Its ceiling is 100 %, even when simplification moves a
@@ -44,57 +44,57 @@ How often this package and the PyPI build of `tzfpy <https://github.com/ringsatu
         - Both sides
         - Not attributed
       * - 1 cm
-        - 71.9 %
-        - 90.0 %
-        - 68.8 %
-        - 3.08 %
+        - 72.0 %
+        - 90.1 %
+        - 68.9 %
+        - 3.09 %
         - 14
       * - 5 cm
         - 69.1 %
-        - 91.2 %
+        - 91.3 %
         - 69.1 %
         - 0
         - 0
       * - 10 cm
-        - 66.6 %
-        - 87.2 %
-        - 66.6 %
+        - 66.8 %
+        - 87.3 %
+        - 66.8 %
         - 0
         - 0
       * - 50 cm
-        - 53.8 %
-        - 71.0 %
-        - 53.8 %
+        - 54.3 %
+        - 71.6 %
+        - 54.3 %
         - 0
         - 0
       * - 1 m
-        - 52.3 %
-        - 68.6 %
-        - 52.3 %
+        - 52.7 %
+        - 69.1 %
+        - 52.7 %
         - 0
         - 0
       * - 5 m
-        - 43.2 %
-        - 56.7 %
-        - 43.2 %
-        - 0.005 %
+        - 43.5 %
+        - 57.1 %
+        - 43.5 %
+        - 0
         - 0
       * - 10 m
-        - 36.4 %
-        - 47.8 %
-        - 36.4 %
+        - 36.7 %
+        - 48.2 %
+        - 36.7 %
         - 0
         - 0
       * - 50 m
-        - 8.70 %
-        - 11.5 %
-        - 8.70 %
+        - 8.78 %
+        - 11.6 %
+        - 8.78 %
         - 0
         - 0
       * - 100 m
-        - 0.27 %
-        - 0.36 %
-        - 0.27 %
+        - 0.28 %
+        - 0.37 %
+        - 0.28 %
         - 0
         - 0
       * - 500 m
@@ -111,15 +111,15 @@ How often this package and the PyPI build of `tzfpy <https://github.com/ringsatu
         - 0
 
    **The near-border effect is now stated on a 0-100 % scale.** At 5 cm the packages differ on at
-   least one side of 91.2 % of sampled land-zone border locations; two thirds remain affected at a
+   least one side of 91.3 % of sampled land-zone border locations; two thirds remain affected at a
    metre and almost half at ten metres. Almost every affected location differs on one side, which
    is the expected signature of a displaced boundary. The 1 cm row is retained for completeness,
-   but sits just below this package's stored coordinate step and is not the clean headline: 3.08 %
+   but sits just below this package's stored coordinate step and is not the clean headline: 3.09 %
    differ on both sides and 14 pairs cannot be attributed there; by 5 cm both figures fall to
    zero.
 
    **The knee is between 10 m and 100 m, and past it the curve stops.** One in nine land-zone
-   border locations is still affected at fifty metres and about one in 280 at a hundred. Beyond that,
+   border locations is still affected at fifty metres and about one in 270 at a hundred. Beyond that,
    across 40,000 paired locations, **not one disagreement is attributable to** ``tzfpy``. That is
    the ~111 m maximum displacement its maintainer states for the simplification, holding as stated.
 
@@ -154,32 +154,32 @@ How often this package and the PyPI build of `tzfpy <https://github.com/ringsatu
         - Border of a land zone
         - Not attributed
       * - 1 cm
-        - 36.8 %
-        - 46.3 %
+        - 36.9 %
+        - 46.5 %
         - 10
       * - 5 cm
-        - 34.6 %
-        - 45.7 %
+        - 34.7 %
+        - 45.8 %
         - 0
       * - 10 cm
-        - 32.6 %
-        - 43.0 %
+        - 32.7 %
+        - 43.2 %
         - 0
       * - 50 cm
-        - 26.4 %
-        - 34.9 %
+        - 26.6 %
+        - 35.2 %
         - 0
       * - 1 m
-        - 25.3 %
-        - 33.5 %
+        - 25.5 %
+        - 33.8 %
         - 0
       * - 5 m
-        - 21.1 %
-        - 27.8 %
+        - 21.3 %
+        - 28.0 %
         - 0
       * - 10 m
-        - 17.9 %
-        - 23.5 %
+        - 18.1 %
+        - 23.8 %
         - 0
       * - 50 m
         - 4.2 %
@@ -225,7 +225,7 @@ The 28 KiB ``docs/tzfpy_agreement.json`` also records every count and named spar
 measured source for the SVG and lets the chart be regenerated without repeating the external sweep.
 Each coordinate was re-queried against both packages afterwards and its distance to the nearest
 border re-measured; the ``border`` column is that measurement, not the distance the point was drawn
-at. Boundary release 2026f on both sides, ``tzfpy`` 2.1.2.
+at. Boundary release 2026f on both sides, ``tzfpy`` 2.2.0.
 
 **Attributable to** ``tzfpy`` — all 16, and all drawn at 100 m. Beyond that there are none::
 

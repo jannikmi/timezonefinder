@@ -33,8 +33,8 @@ POINT_CLASSES = ("random", "on_land", "unique_shortcut", "ambiguous_shortcut")
 
 # the cross-package suite (benchmarks/test_comparison.py). Listed by
 # comprehension rather than by hand because it is the one suite whose ids are
-# a full product - four implementations over the same four point classes -
-# and spelling out sixteen near-identical strings hides a typo instead of
+# a full product - five implementations over the same four point classes -
+# and spelling out twenty near-identical strings hides a typo instead of
 # catching one.
 EXPECTED_COMPARISON_NAMES = {
     f"benchmarks/test_comparison.py::test_lookup_{implementation}[{point_class}]"
@@ -43,6 +43,7 @@ EXPECTED_COMPARISON_NAMES = {
         "timezonefinder_batch",
         "timezonefinderl",
         "tzfpy",
+        "tzfpy_batch",
     )
     for point_class in POINT_CLASSES
 } | {

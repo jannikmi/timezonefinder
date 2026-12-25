@@ -111,8 +111,8 @@
             ]
           ]
         ],
-        "overlap_policy": 52,
-        "substantive": 7351,
+        "overlap_policy": 48,
+        "substantive": 7370,
         "total": 20000
       },
       "distance_m": 0.01,
@@ -187,24 +187,24 @@
             ]
           ]
         ],
-        "overlap_policy": 49,
-        "substantive": 6944,
+        "overlap_policy": 41,
+        "substantive": 6962,
         "total": 14988
       },
       "paired_border_locations": {
         "all_borders": {
-          "affected_both_sides": 617,
-          "affected_one_side": 13753,
+          "affected_both_sides": 618,
+          "affected_one_side": 13772,
           "not_attributed": 14,
-          "overlap_policy": 50,
+          "overlap_policy": 48,
           "total": 20000
         },
         "drawn": 38543,
         "land_borders": {
-          "affected_both_sides": 613,
-          "affected_one_side": 13029,
+          "affected_both_sides": 614,
+          "affected_one_side": 13048,
           "not_attributed": 10,
-          "overlap_policy": 50,
+          "overlap_policy": 42,
           "total": 15155
         }
       }
@@ -239,8 +239,8 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 46,
-        "substantive": 6918,
+        "overlap_policy": 39,
+        "substantive": 6937,
         "total": 20000
       },
       "distance_m": 0.05,
@@ -274,24 +274,24 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 42,
-        "substantive": 6886,
+        "overlap_policy": 37,
+        "substantive": 6903,
         "total": 15075
       },
       "paired_border_locations": {
         "all_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 13809,
+          "affected_one_side": 13825,
           "not_attributed": 0,
-          "overlap_policy": 55,
+          "overlap_policy": 54,
           "total": 20000
         },
         "drawn": 38702,
         "land_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 13797,
+          "affected_one_side": 13813,
           "not_attributed": 0,
-          "overlap_policy": 55,
+          "overlap_policy": 44,
           "total": 15133
         }
       }
@@ -326,8 +326,8 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 58,
-        "substantive": 6527,
+        "overlap_policy": 62,
+        "substantive": 6549,
         "total": 20000
       },
       "distance_m": 0.1,
@@ -361,24 +361,24 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 58,
-        "substantive": 6498,
+        "overlap_policy": 55,
+        "substantive": 6520,
         "total": 15105
       },
       "paired_border_locations": {
         "all_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 13321,
+          "affected_one_side": 13351,
           "not_attributed": 0,
-          "overlap_policy": 66,
+          "overlap_policy": 56,
           "total": 20000
         },
         "drawn": 38625,
         "land_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 13318,
+          "affected_one_side": 13348,
           "not_attributed": 0,
-          "overlap_policy": 66,
+          "overlap_policy": 46,
           "total": 15282
         }
       }
@@ -413,8 +413,8 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 62,
-        "substantive": 5282,
+        "overlap_policy": 50,
+        "substantive": 5321,
         "total": 20000
       },
       "distance_m": 0.5,
@@ -448,24 +448,24 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 61,
-        "substantive": 5276,
+        "overlap_policy": 48,
+        "substantive": 5315,
         "total": 15114
       },
       "paired_border_locations": {
         "all_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 10769,
+          "affected_one_side": 10855,
           "not_attributed": 0,
-          "overlap_policy": 157,
+          "overlap_policy": 76,
           "total": 20000
         },
         "drawn": 38577,
         "land_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 10763,
+          "affected_one_side": 10849,
           "not_attributed": 0,
-          "overlap_policy": 157,
+          "overlap_policy": 73,
           "total": 15161
         }
       }
@@ -500,8 +500,8 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 83,
-        "substantive": 5054,
+        "overlap_policy": 60,
+        "substantive": 5101,
         "total": 20000
       },
       "distance_m": 1.0,
@@ -535,24 +535,24 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 83,
-        "substantive": 5050,
+        "overlap_policy": 60,
+        "substantive": 5097,
         "total": 15071
       },
       "paired_border_locations": {
         "all_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 10454,
+          "affected_one_side": 10536,
           "not_attributed": 0,
-          "overlap_policy": 145,
+          "overlap_policy": 73,
           "total": 20000
         },
         "drawn": 38198,
         "land_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 10451,
+          "affected_one_side": 10533,
           "not_attributed": 0,
-          "overlap_policy": 145,
+          "overlap_policy": 72,
           "total": 15242
         }
       }
@@ -569,26 +569,26 @@
             ]
           ],
           [
-            -7.6558632384942635,
-            62.38695213494538,
-            "Etc/GMT+1",
-            [
-              "Atlantic/Faroe"
-            ]
-          ],
-          [
             -85.38979052802857,
             33.91866662400838,
             "America/New_York",
             [
               "America/Chicago"
             ]
+          ],
+          [
+            -76.89248095042686,
+            76.76400640550847,
+            "America/Iqaluit",
+            [
+              "Etc/GMT+5"
+            ]
           ]
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 77,
-        "substantive": 4222,
+        "overlap_policy": 61,
+        "substantive": 4253,
         "total": 20000
       },
       "distance_m": 5.0,
@@ -604,42 +604,42 @@
             ]
           ],
           [
-            -7.6558632384942635,
-            62.38695213494538,
-            "Etc/GMT+1",
-            [
-              "Atlantic/Faroe"
-            ]
-          ],
-          [
             -85.38979052802857,
             33.91866662400838,
             "America/New_York",
             [
               "America/Chicago"
             ]
+          ],
+          [
+            -76.89248095042686,
+            76.76400640550847,
+            "America/Iqaluit",
+            [
+              "Etc/GMT+5"
+            ]
           ]
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 77,
-        "substantive": 4216,
+        "overlap_policy": 61,
+        "substantive": 4247,
         "total": 15178
       },
       "paired_border_locations": {
         "all_borders": {
-          "affected_both_sides": 1,
-          "affected_one_side": 8636,
+          "affected_both_sides": 0,
+          "affected_one_side": 8698,
           "not_attributed": 0,
-          "overlap_policy": 143,
+          "overlap_policy": 82,
           "total": 20000
         },
         "drawn": 38531,
         "land_borders": {
-          "affected_both_sides": 1,
-          "affected_one_side": 8632,
+          "affected_both_sides": 0,
+          "affected_one_side": 8694,
           "not_attributed": 0,
-          "overlap_policy": 143,
+          "overlap_policy": 82,
           "total": 15224
         }
       }
@@ -674,8 +674,8 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 58,
-        "substantive": 3574,
+        "overlap_policy": 43,
+        "substantive": 3616,
         "total": 20000
       },
       "distance_m": 10.0,
@@ -709,24 +709,24 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 58,
-        "substantive": 3569,
+        "overlap_policy": 43,
+        "substantive": 3611,
         "total": 15185
       },
       "paired_border_locations": {
         "all_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 7272,
+          "affected_one_side": 7332,
           "not_attributed": 0,
-          "overlap_policy": 145,
+          "overlap_policy": 93,
           "total": 20000
         },
         "drawn": 38518,
         "land_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 7266,
+          "affected_one_side": 7326,
           "not_attributed": 0,
-          "overlap_policy": 145,
+          "overlap_policy": 93,
           "total": 15203
         }
       }
@@ -761,8 +761,8 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 73,
-        "substantive": 842,
+        "overlap_policy": 69,
+        "substantive": 847,
         "total": 20000
       },
       "distance_m": 50.0,
@@ -796,24 +796,24 @@
         ],
         "not_attributed": 0,
         "not_attributed_examples": [],
-        "overlap_policy": 73,
-        "substantive": 841,
+        "overlap_policy": 69,
+        "substantive": 846,
         "total": 15046
       },
       "paired_border_locations": {
         "all_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 1740,
+          "affected_one_side": 1756,
           "not_attributed": 0,
-          "overlap_policy": 148,
+          "overlap_policy": 138,
           "total": 20000
         },
         "drawn": 39589,
         "land_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 1736,
+          "affected_one_side": 1752,
           "not_attributed": 0,
-          "overlap_policy": 148,
+          "overlap_policy": 138,
           "total": 15109
         }
       }
@@ -1098,7 +1098,7 @@
       "paired_border_locations": {
         "all_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 54,
+          "affected_one_side": 55,
           "not_attributed": 0,
           "overlap_policy": 148,
           "total": 20000
@@ -1106,7 +1106,7 @@
         "drawn": 40576,
         "land_borders": {
           "affected_both_sides": 0,
-          "affected_one_side": 54,
+          "affected_one_side": 55,
           "not_attributed": 0,
           "overlap_policy": 148,
           "total": 14928
@@ -1264,5 +1264,5 @@
     }
   },
   "data_version": "2026f",
-  "tzfpy_version": "2.1.2"
+  "tzfpy_version": "2.2.0"
 }

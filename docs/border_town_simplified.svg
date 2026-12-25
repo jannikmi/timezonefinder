@@ -4575,7 +4575,7 @@ L 449.28 282.24
   </g>
   <g id="text_5">
    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(432 72.110437)">within 150 m of the border get a zone one hour</text>
-   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(432 85.207859)">off from tzfpy 2.1.2, which simplifies its polygons:</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(432 85.207859)">off from tzfpy 2.2.0, which simplifies its polygons:</text>
    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(432 98.305281)">62 in Brazil as Paraguay</text>
    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(432 111.402703)">9 in Paraguay as Brazil.</text>
    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(432 124.500125)"/>
@@ -4587,7 +4587,7 @@ L 449.28 282.24
    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="457.92" y="260.669406" transform="rotate(-0 457.92 260.669406)">the border as published (timezonefinder)</text>
   </g>
   <g id="text_7">
-   <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="457.92" y="284.861406" transform="rotate(-0 457.92 284.861406)">the border tzfpy 2.1.2 ships</text>
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="457.92" y="284.861406" transform="rotate(-0 457.92 284.861406)">the border tzfpy 2.2.0 ships</text>
   </g>
   <g id="text_8">
    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="457.92" y="309.053406" transform="rotate(-0 457.92 309.053406)">building tzfpy puts in the other zone</text>
