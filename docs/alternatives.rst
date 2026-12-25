@@ -142,12 +142,11 @@ difference is in what they do with that dataset's geometry.
    simplified-polygon design. Read the ratio off the generated page rather than from memory - it is
    the row this project's own changes move most.
 
-   What it also shows, and what this page previously got wrong: **neither package starts instantly.**
-   ``tzfpy`` imports in about a millisecond, but it deserialises its index lazily inside the first
-   query, and that costs about as much as this package spends importing NumPy and reading its
-   own index. Measured all the way to a first answer, the two land close enough together that
-   startup is not a reason to choose either - which is why the decision table below no longer
-   lists it.
+   What it also shows: **neither package starts instantly.** ``tzfpy`` imports in about a
+   millisecond, but it deserialises its index lazily inside the first query. This package spends
+   its startup importing NumPy and reading its own index. Measured all the way to a first answer,
+   ``tzfpy`` takes a few tens of milliseconds and this package around a tenth of a second. That
+   happens once per process, so it matters only for short-lived ones.
 
    What that harness deliberately does not settle is ``tzfpy``'s memory footprint, which is not
    measured here at all, so the figures linked above describe this package only. It also has not
@@ -162,9 +161,7 @@ When to choose which package
 ----------------------------
 
 Only criteria that currently differ are listed. Dataset coverage and access to geometry exist in
-both projects, so neither is a reason to pick one. Measuring the PyPI builds together also removed
-startup from this list: they reach a first answer in about the same time
-(:doc:`benchmark_results_vs_tzfpy`). The ``+full`` rows below describe its distribution contract;
+both projects, so neither is a reason to pick one. The ``+full`` rows below describe its distribution contract;
 its performance and memory have not been measured by this project's harness.
 
 .. list-table::
@@ -188,6 +185,8 @@ its performance and memory have not been measured by this project's harness.
    * - Lookup throughput, many points per call (bulk or batch workloads)
      - ``tzfpy`` PyPI build via ``get_tz_batch()``; ``timezone_names_at()`` is faster only where
        the shortcut cell already determines the answer (:doc:`benchmark_results_vs_tzfpy`)
+   * - Shortest time to a first answer, for short-lived processes
+     - ``tzfpy`` PyPI build (:doc:`benchmark_results_vs_tzfpy`)
    * - Minimal distribution size
      - ``tzfpy`` PyPI build
 
