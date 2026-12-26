@@ -91,7 +91,7 @@ These figures are a lower bound. Only three of the publications list the package
 
 # AI usage disclosure
 
-Generative AI was used for the code, tests, documentation and paper text. The tools were Anthropic's Claude Code (Opus 5, 5.5 and 5.6; Sonnet 5 and 5.5), OpenAI Codex (GPT-5.6 Terra) and GitHub Copilot. The co-author and another contributor also used AI assistants, including Claude Code. The models behind GitHub Copilot and their assistants were not recorded. The assistance covered code generation and refactoring, tests, benchmark scripts, documentation, pull-request review, the literature survey, and drafting and revising this paper, which used only Claude Code (Opus 5.5 and 5.6, Sonnet 5.5). The human authors reviewed, edited and validated all AI-assisted output and made the core design decisions.
+Generative AI was used for the code, tests, documentation and paper text. The tools were Anthropic's Claude Code (Opus 5, 5.5 and 5.6; Sonnet 5 and 5.5), OpenAI Codex (GPT-5.6 Terra) and GitHub Copilot. The co-author and another contributor also used AI assistants, including Claude Code. The models behind GitHub Copilot and their assistants were not recorded. The assistance covered code generation and refactoring, tests, benchmark scripts, documentation, pull-request review, the literature survey, and drafting and revising this paper, for which only Claude Code was used. The human authors reviewed, edited and validated all AI-assisted output and made the core design decisions.
 
 # Acknowledgements
 
