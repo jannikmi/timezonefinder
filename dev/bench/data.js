@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798248919243,
+  "lastUpdate": 1798250034479,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "8e5589f87c81acc59873706313b9b5c380136b62",
-          "message": "Merge pull request #557 from jannikmi/improve/bug-3-hole-edge-crossing\n\nJudge a hole by the whole cell, not by its corners",
-          "timestamp": "2026-08-25T10:26:48+02:00",
-          "tree_id": "8520dc757788fa3abbfaa9cdd12b5703a36cde12",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/8e5589f87c81acc59873706313b9b5c380136b62"
-        },
-        "date": 1787646451121,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 305052.2633840029,
-            "range": "± 3503",
-            "extra": "min of 94 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2446 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 600154.2156262248,
-            "range": "± 12040",
-            "extra": "min of 220 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2446 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 58284.64739022765,
-            "range": "± 508",
-            "extra": "min of 50 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2446 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20364,6 +20319,93 @@ window.BENCHMARK_DATA = {
             "range": "± 6578",
             "unit": "lookups/sec",
             "extra": "min of 104 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8745 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f8900324a58894936c8bf487cfbda70724b09ac8",
+          "message": "paper: corresponding author, affiliation countries and a shorter AI disclosure (#829)",
+          "timestamp": "2026-12-26T01:52:43Z",
+          "tree_id": "6a2e24a2b31f3d226b7da0525d334ed491356357",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/f8900324a58894936c8bf487cfbda70724b09ac8"
+        },
+        "date": 1798250030606,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 820946.3475476181,
+            "range": "± 81597",
+            "unit": "lookups/sec",
+            "extra": "min of 268 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2641 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 1006147.1566660239,
+            "range": "± 17441",
+            "unit": "lookups/sec",
+            "extra": "min of 360 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2641 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 175085.04756210136,
+            "range": "± 7633",
+            "unit": "lookups/sec",
+            "extra": "min of 66 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2641 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 4593992.160967588,
+            "range": "± 230076",
+            "unit": "lookups/sec",
+            "extra": "min of 959 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2641 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 33620678.06380719,
+            "range": "± 2530439",
+            "unit": "lookups/sec",
+            "extra": "min of 6501 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2641 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 246182.9578569486,
+            "range": "± 2978",
+            "unit": "lookups/sec",
+            "extra": "min of 81 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2641 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 4317304.620510679,
+            "range": "± 169442",
+            "unit": "lookups/sec",
+            "extra": "min of 1061 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2641 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 24081530.429619674,
+            "range": "± 1587501",
+            "unit": "lookups/sec",
+            "extra": "min of 5735 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2641 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 245475.32516387707,
+            "range": "± 2857",
+            "unit": "lookups/sec",
+            "extra": "min of 83 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2641 GHz"
           }
         ]
       }
