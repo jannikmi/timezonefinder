@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798253168783,
+  "lastUpdate": 1798253170863,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
@@ -20466,72 +20466,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "681a64b5a46c5b49ee8ce3efaf3ffe64ce4fb090",
-          "message": "Merge pull request #558 from jannikmi/improve/bug-3-antimeridian-cells\n\nJudge a cell at the antimeridian in a frame that does not tear it",
-          "timestamp": "2026-08-25T15:40:25+02:00",
-          "tree_id": "f5d099a0ead473040b055d4e4c5005d64306bc55",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/681a64b5a46c5b49ee8ce3efaf3ffe64ce4fb090"
-        },
-        "date": 1787665286836,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "memory::TimezoneFinderL::init_heap",
-            "value": 1.0078039169311523,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.5512 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinderL::steady_heap",
-            "value": 1.0079822540283203,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.5512 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::init_heap",
-            "value": 1.075998306274414,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.5512 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::steady_heap",
-            "value": 1.0847301483154297,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.5512 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::init_heap",
-            "value": 62.086721420288086,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.5512 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
-            "value": 62.09545421600342,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V45 96-Core Processor @ 4.5512 GHz"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "1797a0d23e20ca8366d12f3647838a4c7e9122cc",
           "message": "Refactor contributor memory into a modular Markdown tree (#559)\n\n* Refactor contributor memory into modular tree\n\n* Use semantic line breaks in contributor memory\n\n* Clarify overlapping contributor routes\n\n* Compact improvement passes into coverage map\n\n* Compress routine contributor guidance\n\n* Add contributor-memory anti-bloat rules",
           "timestamp": "2026-08-29T10:58:11+02:00",
@@ -36950,6 +36884,72 @@ window.BENCHMARK_DATA = {
             "range": "± 0",
             "unit": "MiB",
             "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2442 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "252e22ec7272323fddbeff82761cab37cd279ce6",
+          "message": "paper: name Claude Haiku 4.5 in the AI usage disclosure (#831)\n\nClaude-Session: https://claude.ai/code/session_01XJqV786mWcGKWaTLhKVmZJ\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T02:44:57Z",
+          "tree_id": "8e46ade919d7a015ea7aa83abddc3ab902e50c5e",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/252e22ec7272323fddbeff82761cab37cd279ce6"
+        },
+        "date": 1798253170423,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "memory::TimezoneFinderL::init_heap",
+            "value": 0.6947727203369141,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0018 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinderL::steady_heap",
+            "value": 0.694951057434082,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0018 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::init_heap",
+            "value": 1.9614534378051758,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0018 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::steady_heap",
+            "value": 1.9622621536254883,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0018 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::init_heap",
+            "value": 32.696913719177246,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0018 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
+            "value": 32.697632789611816,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0018 GHz"
           }
         ]
       }
