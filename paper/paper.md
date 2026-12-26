@@ -9,15 +9,18 @@ tags:
 authors:
   - name: Jannik Kissinger
     orcid: 0000-0002-1819-6975
+    corresponding: true
     affiliation: 1
   - name: Lucas Hemkemeier
     orcid: 0009-0002-6127-717X
-    affiliation: 1
+    affiliation: 2
   # The author list is provisional: one further contributor may be added as a
   # co-author during the review, once their affiliation is confirmed.
 affiliations:
-  - name: Independent Researcher
+  - name: Independent Researcher, Germany
     index: 1
+  - name: Independent Researcher, Brazil
+    index: 2
 date: 24 December 2026
 bibliography: paper.bib
 ---
