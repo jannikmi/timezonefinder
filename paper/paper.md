@@ -1,5 +1,5 @@
 ---
-title: 'timezonefinder: Offline time zone lookup for geographic coordinates'
+title: 'timezonefinder: A Python package for offline time zone lookup from geographic coordinates'
 tags:
   - Python
   - time zones
