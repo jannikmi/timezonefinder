@@ -21,7 +21,7 @@ affiliations:
     index: 1
   - name: Independent Researcher, Brazil
     index: 2
-date: 24 December 2026
+date: 26 December 2026
 bibliography: paper.bib
 ---
 
