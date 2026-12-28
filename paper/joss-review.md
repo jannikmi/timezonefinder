@@ -93,6 +93,7 @@ The first author made the large majority of the commits. The co-authors' contrib
 
 ## Checked before submission
 
+- **Statements rechecked after the submission** (2026-12-28): two were corrected. The packages do differ on uniformly random points where zones overlap (27 of 10,000 in `docs/tzfpy_agreement.json`, none from the simplification), so the paper no longer says they never do. The full test suite binds the C extension wherever it is installed, and the Numba and plain-Python paths are covered by tests that compare their answers with it, so the paper no longer says that the suite runs against each configuration. The sentence on the weekly data workflow leaves out that an update can be held for review, which the maintainer accepts.
 - **Fresh clone** (2026-12-25, Linux x86_64): `make install`, `make bootstrap`, `make test` (2,637 passed, 1 skipped) and `make docs` succeed as documented. `pip install timezonefinder` in an empty environment answers a lookup.
 - **Compiled PDF** (2026-12-25, the JOSS image `openjournals/inara`): 7 pages, every citation resolves. Two reference-list errors were fixed: the split institution name of the NIST note, and literal braces in a thesis type.
 

@@ -1,0 +1,1 @@
+The *Alternatives* and *Why no simplification* pages no longer say that this package and ``tzfpy`` never disagree on uniformly drawn points: they do where timezones overlap, because each package resolves an overlap by its own rule. The simplification itself still shows only near borders.
