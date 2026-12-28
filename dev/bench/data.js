@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798449498730,
+  "lastUpdate": 1798449501224,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
@@ -20508,72 +20508,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "1797a0d23e20ca8366d12f3647838a4c7e9122cc",
-          "message": "Refactor contributor memory into a modular Markdown tree (#559)\n\n* Refactor contributor memory into modular tree\n\n* Use semantic line breaks in contributor memory\n\n* Clarify overlapping contributor routes\n\n* Compact improvement passes into coverage map\n\n* Compress routine contributor guidance\n\n* Add contributor-memory anti-bloat rules",
-          "timestamp": "2026-08-29T10:58:11+02:00",
-          "tree_id": "2c3b59ed670b6e4df92ebc118f8611d656b3cfae",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/1797a0d23e20ca8366d12f3647838a4c7e9122cc"
-        },
-        "date": 1787993950201,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "memory::TimezoneFinderL::init_heap",
-            "value": 1.0078039169311523,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.2016 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinderL::steady_heap",
-            "value": 1.0079822540283203,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.2016 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::init_heap",
-            "value": 1.0763492584228516,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.2016 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::steady_heap",
-            "value": 1.0851659774780273,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.2016 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::init_heap",
-            "value": 62.086551666259766,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.2016 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
-            "value": 62.09528160095215,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.2016 GHz"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "23eb2343ca685aa938854e20ed74cf124e2653ba",
           "message": "Document exact-boundary lookup semantics (#560)\n\n* Document exact-boundary lookup semantics (BUG-5)\n\n* Retire the shipped BUG-5 register item",
           "timestamp": "2026-08-29T23:29:39+02:00",
@@ -36992,6 +36926,72 @@ window.BENCHMARK_DATA = {
             "range": "± 0",
             "unit": "MiB",
             "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0018 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d1a89a3eb1d1fa999ec352c5bff984417b51b353",
+          "message": "paper: state the source of the release count and correct the start date (#832)\n\nClaude-Session: https://claude.ai/code/session_01XJqV786mWcGKWaTLhKVmZJ\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T09:17:04Z",
+          "tree_id": "51a6eb59ae1e03319e89c1fc6b0ad2036655096c",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/d1a89a3eb1d1fa999ec352c5bff984417b51b353"
+        },
+        "date": 1798449500637,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "memory::TimezoneFinderL::init_heap",
+            "value": 0.6947164535522461,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2377 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinderL::steady_heap",
+            "value": 0.6948947906494141,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2377 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::init_heap",
+            "value": 1.961277961730957,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2377 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::steady_heap",
+            "value": 1.9620580673217773,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2377 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::init_heap",
+            "value": 32.69745635986328,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2377 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
+            "value": 32.69813823699951,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2377 GHz"
           }
         ]
       }
