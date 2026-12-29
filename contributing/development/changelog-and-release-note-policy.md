@@ -20,4 +20,4 @@ Everything else gets **no fragment**: CI, tests, refactors, developer and releas
 
 ## Filing it
 
-Add a fragment as [`changelog.d/README.md`](../../changelog.d/README.md) describes, never a direct edit of `CHANGELOG.rst`. Released sections follow the same rules; when editing one, keep its heading and date, and what someone upgrading across versions needs: breaking changes, migration steps, dropped Python versions, raised dependency minimums and data-format changes.
+Add a fragment as [`changelog.d/README.md`](../../changelog.d/README.md) describes, never a direct edit of `CHANGELOG.rst`.
