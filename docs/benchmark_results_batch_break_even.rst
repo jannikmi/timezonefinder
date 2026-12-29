@@ -4,11 +4,11 @@ When Batched Lookups Pay
 ========================
 
 
-**uniformly random points: batching starts paying between 20 and 50 points per call** for ``timezone_names_at()``, and stops improving beyond ~10,000 (7.78x the scalar loop, faster).
+**uniformly random points: batching starts paying between 20 and 50 points per call** for ``timezone_names_at()``, and stops improving beyond ~50,000 (6.33x the scalar loop, faster).
 
-**unique-shortcut points: batching starts paying between 20 and 50 points per call** for ``timezone_names_at()``, and stops improving beyond ~50,000 (58.3x the scalar loop, faster).
+**unique-shortcut points: batching starts paying between 20 and 50 points per call** for ``timezone_names_at()``, and stops improving beyond ~50,000 (40.5x the scalar loop, faster).
 
-*Measured on Linux x86_64, AMD EPYC 9V74 80-Core Processor @ 2.5961 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.*
+*Measured on Linux x86_64, Intel(R) Xeon(R) 6973P-C @ 3.6000 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.*
 
 ``timezone_names_at()`` spreads its fixed cost per call over the whole batch, so it beats a ``timezone_at()`` loop only above some batch size, and stops getting faster per point at a larger one. Both depend on the machine and on how clustered the coordinates are - points sharing a shortcut cell are answered together, so a clustered stream pays off sooner than the uniformly random points measured here. Run ``scripts/measure_batch_break_even.py --points your.csv`` (columns ``lng,lat``) to measure your own. How the sweep is taken: :doc:`benchmarking_methodology`.
 
@@ -40,80 +40,80 @@ Batch size against speed-up, uniformly random points
      - Rounds won
      - Verdict
    * - 10
-     - 1.35µs
-     - 3.26µs
-     - 0.41x
+     - 956ns
+     - 2.73µs
+     - 0.35x
      - 0 of 61
      - slower
    * - 20
-     - 1.27µs
-     - 1.87µs
-     - 0.68x
+     - 880ns
+     - 1.54µs
+     - 0.57x
      - 0 of 61
      - slower
    * - 50
-     - 1.28µs
-     - 921ns
-     - 1.39x
-     - 61 of 61
+     - 846ns
+     - 753ns
+     - 1.12x
+     - 60 of 61
      - faster
    * - 100
-     - 1.29µs
-     - 582ns
-     - 2.22x
+     - 851ns
+     - 471ns
+     - 1.81x
      - 61 of 61
      - faster
    * - 127
-     - 1.24µs
-     - 496ns
-     - 2.50x
+     - 842ns
+     - 408ns
+     - 2.06x
      - 61 of 61
      - faster
    * - 128
-     - 1.28µs
-     - 471ns
-     - 2.72x
+     - 846ns
+     - 387ns
+     - 2.19x
      - 61 of 61
      - faster
    * - 500
-     - 1.28µs
-     - 251ns
-     - 5.10x
+     - 837ns
+     - 208ns
+     - 4.03x
      - 61 of 61
      - faster
    * - 1,000
-     - 1.23µs
-     - 207ns
-     - 5.95x
+     - 837ns
+     - 177ns
+     - 4.74x
      - 61 of 61
      - faster
    * - 5,000
-     - 1.27µs
-     - 175ns
-     - 7.24x
+     - 839ns
+     - 143ns
+     - 5.86x
      - 61 of 61
      - faster
    * - 10,000
-     - 1.26µs
-     - 162ns
-     - 7.78x
+     - 832ns
+     - 141ns
+     - 5.91x
      - 61 of 61
      - faster
    * - 50,000
-     - 1.27µs
-     - 160ns
-     - 7.93x
+     - 835ns
+     - 132ns
+     - 6.33x
      - 61 of 61
      - faster
    * - 100,000
-     - 1.26µs
-     - 155ns
-     - 8.12x
+     - 832ns
+     - 127ns
+     - 6.56x
      - 61 of 61
      - faster
 
 
-Check: the loop's per-point time, which should not depend on the batch size, varied **9.4 %** across batch sizes from 10 up (limit 15 %).
+Check: the loop's per-point time, which should not depend on the batch size, varied **15.0 %** across batch sizes from 10 up (limit 15 %).
 
 
 
@@ -133,80 +133,80 @@ Batch size against speed-up, unique-shortcut points
      - Rounds won
      - Verdict
    * - 10
-     - 1.11µs
-     - 2.82µs
-     - 0.39x
+     - 730ns
+     - 2.35µs
+     - 0.31x
      - 0 of 61
      - slower
    * - 20
-     - 1.07µs
-     - 1.55µs
-     - 0.69x
+     - 716ns
+     - 1.29µs
+     - 0.55x
      - 0 of 61
      - slower
    * - 50
-     - 1.08µs
-     - 681ns
-     - 1.58x
+     - 702ns
+     - 562ns
+     - 1.25x
      - 61 of 61
      - faster
    * - 100
-     - 1.08µs
-     - 368ns
-     - 2.93x
+     - 700ns
+     - 308ns
+     - 2.27x
      - 61 of 61
      - faster
    * - 127
-     - 1.07µs
-     - 302ns
-     - 3.55x
+     - 696ns
+     - 253ns
+     - 2.75x
      - 61 of 61
      - faster
    * - 128
-     - 990ns
-     - 269ns
-     - 3.69x
+     - 698ns
+     - 223ns
+     - 3.13x
      - 61 of 61
      - faster
    * - 500
-     - 973ns
-     - 82.7ns
-     - 11.8x
+     - 695ns
+     - 67.6ns
+     - 10.3x
      - 61 of 61
      - faster
    * - 1,000
-     - 1.00µs
-     - 52.1ns
-     - 19.2x
+     - 691ns
+     - 42.7ns
+     - 16.2x
      - 61 of 61
      - faster
    * - 5,000
-     - 1.00µs
-     - 24.3ns
-     - 41.2x
+     - 690ns
+     - 19.7ns
+     - 35.0x
      - 61 of 61
      - faster
    * - 10,000
-     - 1.00µs
-     - 20.8ns
-     - 48.3x
+     - 692ns
+     - 18.1ns
+     - 38.2x
      - 61 of 61
      - faster
    * - 50,000
-     - 1.04µs
-     - 17.8ns
-     - 58.3x
+     - 693ns
+     - 17.1ns
+     - 40.5x
      - 61 of 61
      - faster
    * - 100,000
-     - 967ns
+     - 692ns
      - 17.2ns
-     - 56.3x
+     - 40.3x
      - 61 of 61
      - faster
 
 
-Check: the loop's per-point time, which should not depend on the batch size, varied **15.0 %** across batch sizes from 10 up (limit 15 %).
+Check: the loop's per-point time, which should not depend on the batch size, varied **5.9 %** across batch sizes from 10 up (limit 15 %).
 
 This page measures name-returning lookups. ``scripts/measure_batch_break_even.py --api ids`` compares ``timezone_ids_at()`` against a ``timezone_id_at()`` loop instead.
 

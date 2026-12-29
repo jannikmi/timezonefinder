@@ -4,13 +4,13 @@ Point-in-Polygon Algorithm Performance Benchmark
 ================================================
 
 
-**~509ns per check on a small polygon, ~914ns on the largest** (1.79x) - the kernel a lookup reaches, which skips the parts of a ring a horizontal ray cannot cross and is therefore nearly flat in polygon size.
+**~408ns per check on a small polygon, ~1.10µs on the largest** (2.70x) - the kernel a lookup reaches, which skips the parts of a ring a horizontal ray cannot cross and is therefore nearly flat in polygon size.
 
-The same check over an unindexed coordinate array is ~31.2µs on the largest polygon (34.1x the packed cost) - which is what the stratification below is for, and what the latitude block index removed.
+The same check over an unindexed coordinate array is ~79.9µs on the largest polygon (72.3x the packed cost) - which is what the stratification below is for, and what the latitude block index removed.
 
 This page describes one point-in-polygon implementation. The other two are measured against it in :doc:`benchmark_results_acceleration_paths` - which is where the ranking between them is stated, since it is a measurement that moves and a claim repeated in prose would not.
 
-*Measured on Linux x86_64, AMD EPYC 9V74 80-Core Processor @ 3.6977 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
+*Measured on Linux x86_64, Intel(R) Xeon(R) 6973P-C @ 4.0991 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
 
 Continuous integration tracks none of the rows on this page. This published table leads with ``Mean`` and belongs to the full on-demand suite, while the trend chart records the ``min`` estimator for the smaller ``benchmark_core`` subset.
 
@@ -106,29 +106,29 @@ bare kernel (C/clang)
      - Rounds
      - Throughput
    * - large polygons
-     - 78.0ms
-     - 77.8ms
-     - 372µs
-     - 77.6ms
-     - 79.0ms
+     - 200ms
+     - 200ms
+     - 2.01ms
+     - 195ms
+     - 203ms
      - 15
-     - 32.1k/s
+     - 12.5k/s
    * - medium polygons
-     - 9.76ms
-     - 9.69ms
-     - 179µs
-     - 9.53ms
-     - 10.1ms
+     - 7.25ms
+     - 6.56ms
+     - 2.01ms
+     - 6.46ms
+     - 14.0ms
      - 15
-     - 256k/s
+     - 345k/s
    * - small polygons
-     - 3.41ms
-     - 3.27ms
-     - 340µs
-     - 3.19ms
-     - 4.52ms
+     - 2.59ms
+     - 2.56ms
+     - 103µs
+     - 2.50ms
+     - 2.92ms
      - 15
-     - 734k/s
+     - 964k/s
 
 
 
@@ -151,29 +151,29 @@ packed kernel (C/clang)
      - Rounds
      - Throughput
    * - large polygons
-     - 2.28ms
-     - 2.28ms
-     - 44.1µs
-     - 2.23ms
-     - 2.37ms
+     - 2.76ms
+     - 2.75ms
+     - 21.1µs
+     - 2.74ms
+     - 2.81ms
      - 15
-     - 1.09M/s
+     - 906k/s
    * - medium polygons
-     - 1.38ms
-     - 1.38ms
-     - 9.14µs
-     - 1.37ms
-     - 1.40ms
+     - 1.14ms
+     - 1.14ms
+     - 11.8µs
+     - 1.13ms
+     - 1.17ms
      - 15
-     - 1.81M/s
+     - 2.19M/s
    * - small polygons
-     - 1.27ms
-     - 1.27ms
-     - 12.0µs
-     - 1.26ms
-     - 1.31ms
+     - 1.02ms
+     - 1.02ms
+     - 6.06µs
+     - 1.01ms
+     - 1.03ms
      - 15
-     - 1.96M/s
+     - 2.45M/s
 
 
 
@@ -196,29 +196,29 @@ bare kernel (pure Python)
      - Rounds
      - Throughput
    * - large polygons
-     - 14.3s
-     - 14.3s
-     - 41.9ms
-     - 14.3s
-     - 14.4s
+     - 12.4s
+     - 12.4s
+     - 53.3ms
+     - 12.3s
+     - 12.4s
      - 5
-     - 174/s
+     - 202/s
    * - medium polygons
-     - 935ms
-     - 934ms
-     - 5.24ms
-     - 928ms
-     - 948ms
+     - 831ms
+     - 832ms
+     - 37.7ms
+     - 780ms
+     - 895ms
      - 15
-     - 2.67k/s
+     - 3.01k/s
    * - small polygons
-     - 32.9ms
-     - 33.0ms
-     - 149µs
-     - 32.7ms
-     - 33.2ms
+     - 25.2ms
+     - 25.0ms
+     - 966µs
+     - 24.8ms
+     - 28.6ms
      - 15
-     - 75.9k/s
+     - 99.0k/s
 
 
 
@@ -241,29 +241,29 @@ packed kernel (pure Python)
      - Rounds
      - Throughput
    * - large polygons
-     - 365ms
-     - 367ms
-     - 4.37ms
-     - 359ms
-     - 371ms
+     - 299ms
+     - 290ms
+     - 18.2ms
+     - 283ms
+     - 330ms
      - 15
-     - 6.85k/s
+     - 8.36k/s
    * - medium polygons
-     - 133ms
-     - 132ms
-     - 2.52ms
-     - 131ms
-     - 141ms
+     - 98.4ms
+     - 98.2ms
+     - 1.11ms
+     - 97.4ms
+     - 102ms
      - 15
-     - 18.8k/s
+     - 25.4k/s
    * - small polygons
-     - 5.61ms
-     - 5.61ms
-     - 27.6µs
-     - 5.57ms
-     - 5.66ms
+     - 4.17ms
+     - 4.16ms
+     - 27.0µs
+     - 4.14ms
+     - 4.24ms
      - 15
-     - 446k/s
+     - 599k/s
 
 
 
@@ -274,18 +274,18 @@ Performance Summary
 
 **What the stored index and payload buy**, per polygon-size stratum - the same C predicate over the same pairs, reading the packed collection against reading a plain coordinate array with nothing in front of it:
 
-* Small polygons: **packed kernel (C/clang)** is 168% faster (2.68x) than **bare kernel (C/clang)** (1.27ms vs 3.41ms)
+* Small polygons: **packed kernel (C/clang)** is 154% faster (2.54x) than **bare kernel (C/clang)** (1.02ms vs 2.59ms)
 
-* Medium polygons: **packed kernel (C/clang)** is 607% faster (7.07x) than **bare kernel (C/clang)** (1.38ms vs 9.76ms)
+* Medium polygons: **packed kernel (C/clang)** is 535% faster (6.35x) than **bare kernel (C/clang)** (1.14ms vs 7.25ms)
 
-* Large polygons: **packed kernel (C/clang)** is 3313% faster (34.1x) than **bare kernel (C/clang)** (2.28ms vs 78.0ms)
+* Large polygons: **packed kernel (C/clang)** is 7132% faster (72.3x) than **bare kernel (C/clang)** (2.76ms vs 200ms)
 
 **The C extension against pure Python**, on the kernel a lookup reaches. Which of the two interpreted implementations these rows describe is decided by the measuring environment, not by the benchmark - see :doc:`benchmark_results_acceleration_paths`, which measures all three against each other:
 
-* Small polygons: **packed kernel (C/clang)** is 341% faster (4.41x) than **packed kernel (pure Python)** (1.27ms vs 5.61ms)
+* Small polygons: **packed kernel (C/clang)** is 309% faster (4.09x) than **packed kernel (pure Python)** (1.02ms vs 4.17ms)
 
-* Medium polygons: **packed kernel (C/clang)** is 9516% faster (96.2x) than **packed kernel (pure Python)** (1.38ms vs 133ms)
+* Medium polygons: **packed kernel (C/clang)** is 8521% faster (86.2x) than **packed kernel (pure Python)** (1.14ms vs 98.4ms)
 
-* Large polygons: **packed kernel (C/clang)** is 15870% faster (160x) than **packed kernel (pure Python)** (2.28ms vs 365ms)
+* Large polygons: **packed kernel (C/clang)** is 10739% faster (108x) than **packed kernel (pure Python)** (2.76ms vs 299ms)
 
-* Overall: fastest is **packed kernel (C/clang) - small polygons** (1.27ms), slowest is **packed kernel (pure Python) - large polygons** (365ms) - 28545% faster (286x)
+* Overall: fastest is **packed kernel (C/clang) - small polygons** (1.02ms), slowest is **packed kernel (pure Python) - large polygons** (299ms) - 29216% faster (293x)

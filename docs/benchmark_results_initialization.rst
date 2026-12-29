@@ -4,9 +4,9 @@ TimezoneFinder Initialization Performance Benchmark
 ===================================================
 
 
-**~13.9ms** to construct a ``TimezoneFinder`` in the default file-based mode, **~264µs** for ``TimezoneFinderL``. This is paid once per process - build one instance and reuse it rather than constructing per lookup.
+**~6.46ms** to construct a ``TimezoneFinder`` in the default file-based mode, **~225µs** for ``TimezoneFinderL``. This is paid once per process - build one instance and reuse it rather than constructing per lookup.
 
-*Measured on Linux x86_64, AMD EPYC 9V74 80-Core Processor @ 3.6977 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
+*Measured on Linux x86_64, Intel(R) Xeon(R) 6973P-C @ 4.0991 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
 
 Continuous integration tracks none of the rows on this page. This published table leads with ``Mean`` and belongs to the full on-demand suite, while the trend chart records the ``min`` estimator for the smaller ``benchmark_core`` subset.
 
@@ -93,25 +93,25 @@ Initialization
      - Max
      - Rounds
    * - TimezoneFinder, file-based
-     - 13.9ms
-     - 13.8ms
-     - 139µs
-     - 13.5ms
-     - 14.3ms
+     - 6.46ms
+     - 6.43ms
+     - 98.2µs
+     - 6.36ms
+     - 6.75ms
      - 30
    * - TimezoneFinder, in-memory
-     - 6.45ms
-     - 5.46ms
-     - 4.65ms
-     - 5.05ms
-     - 30.4ms
+     - 5.58ms
+     - 4.53ms
+     - 3.69ms
+     - 4.26ms
+     - 23.2ms
      - 30
    * - TimezoneFinderL
-     - 264µs
-     - 254µs
-     - 32.6µs
-     - 236µs
-     - 402µs
+     - 225µs
+     - 211µs
+     - 28.1µs
+     - 202µs
+     - 307µs
      - 30
 
 
@@ -121,6 +121,6 @@ Performance Summary
 ~~~~~~~~~~~~~~~~~~~
 
 
-* TimezoneFinder: **in-memory** is 115% faster (2.15x) than **file-based** (6.45ms vs 13.9ms)
+* TimezoneFinder: **in-memory** is 16% faster (1.16x) than **file-based** (5.58ms vs 6.46ms)
 
-* Overall: fastest is **Initialization - TimezoneFinderL** (264µs), slowest is **Initialization - TimezoneFinder, file-based** (13.9ms) - 5155% faster (52.6x)
+* Overall: fastest is **Initialization - TimezoneFinderL** (225µs), slowest is **Initialization - TimezoneFinder, file-based** (6.46ms) - 2773% faster (28.7x)
