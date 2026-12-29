@@ -7,36 +7,18 @@ Changelog
 
 Changed:
 
-* Wheels are now published for Linux on aarch64 (manylinux2014, manylinux_2_28 and musllinux_1_2), so installing there no longer needs a C compiler to get the compiled point-in-polygon extension. Solves issue #822. Thanks to `johnparkerg <https://github.com/johnparkerg>`__ for the report and the test builds.
-* The source distribution no longer carries ``tests/``, ``DATA_VERSION`` or ``DATA_SOURCE``. The test suite runs from a repository checkout only (it needs ``scripts/``, the bootstrapped dataset and the CI configuration), so the copy in the sdist could not be collected, and the two data files describe the ``timezonefinder-data`` build rather than this package.
+* Prebuilt wheels for Linux on aarch64, so installing there no longer needs a C compiler (issue #822). Thanks to `johnparkerg <https://github.com/johnparkerg>`__ for the report and test builds.
+* The source distribution no longer includes the tests. Run them from a repository checkout.
 
 Bug fixes:
 
-* ``py.typed`` is now included in the sdist and in a wheel built from it with any setuptools the build allows. Before, it was only added by setuptools 69 and later, so a build with an older setuptools produced a package that type checkers treated as untyped.
+* Type checkers no longer treat the package as untyped when it is built from source with setuptools older than 69.
 
 Documentation:
 
-* Added a code of conduct (Contributor Covenant 2.1) in ``CODE_OF_CONDUCT.md``, linked from the contribution guidelines, stating the behaviour expected in the project and how to report a violation.
-* The measured border disagreement between this package and ``tzfpy``'s simplified polygons has its own page, `Border Accuracy against tzfpy <https://timezonefinder.readthedocs.io/en/latest/border_accuracy_vs_tzfpy.html>`__, listed under *Performance*, and the tzfpy speed comparison no longer calls accuracy unscored: it points there for where the two packages differ.
-* The page on why the package does not simplify polygons shows the same border beside the simplified one ``tzfpy`` ships, and marks the buildings it answers with the other country's zone, an hour off: 71 of the 1,937 within 150 m of the border. The measurement is recorded with both packages' versions in ``docs/border_town_simplified.json``.
-* The *Citing* section of the README and the About page gives a ready-to-paste BibTeX entry with the Zenodo DOI and asks authors to state the ``timezonefinder`` and ``timezonefinder-data`` versions they used, and the PyPI project links carry the DOI.
-* The data format page and the architecture page no longer say overlapping zones are unsupported: ``timezone_at()`` answers the smaller zone in an overlap, and ``timezones_at()`` returns every containing zone with that answer first.
-* The README and documentation banner draws the timezone border along Avenida Internacional between Ponta Porã (Brazil) and Pedro Juan Caballero (Paraguay) from the packaged data, every stored vertex kept, with one lookup on each side of the street an hour apart. It is drawn by ``make hero-banner`` from the data and a committed OpenStreetMap excerpt.
-* The README now says that the boundary coordinates are memory-mapped by default, that free-threaded Python keeps the GIL disabled, and that ``CONTRIBUTING.md`` routes human and AI contributors to the files a task needs. The result-stability page describes the check every new dataset passes before release, and where a data update's moved answers can be read.
-* The About page gains a *Statement of need* for research use - turning UTC timestamps recorded with coordinates into local time offline and reproducibly, with examples from published research - and the use cases gain *Localizing timestamps in a dataset*, a batch lookup that reports the data version alongside its results, run end to end by ``examples/localize_dataset.py``. The ``offset_at()`` docstring warns that converting a stored timestamp needs that timestamp passed as ``when``, since the default applies today's daylight-saving state.
-* The `Architecture <https://timezonefinder.readthedocs.io/en/latest/architecture.html>`__ page shows the shortcut index as a figure: the cells around Strasbourg where France and Germany meet on the Rhine, and three lookups through them, one answered from the table alone and two settled by a single polygon test. It is drawn from the packaged data by ``make shortcut-index-figure``. Its rivers come from Natural Earth, credited on the About page.
-* The README is shorter and links the matching docs pages: a leaner Quick Guide, *How it works* (also on the docs start page) in plain words, a *Citing* section, and a *Used by* section (also on the About page) that no longer claims to be the most downloaded package.
-* The comparison against ``tzfpy`` is re-measured with ``tzfpy`` 2.2.0 on boundary release 2026f: both `Border Accuracy against tzfpy <https://timezonefinder.readthedocs.io/en/latest/border_accuracy_vs_tzfpy.html>`__ and `Speed and Startup against tzfpy <https://timezonefinder.readthedocs.io/en/latest/benchmark_results_vs_tzfpy.html>`__ now report the current release. The bulk comparison is between the two packages' batch APIs, since ``tzfpy`` 2.2 added ``get_tz_batch()``, and `Alternatives <https://timezonefinder.readthedocs.io/en/latest/alternatives.html>`__ weighs the packages accordingly.
-* The *Alternatives* and *Why no simplification* pages no longer say that this package and ``tzfpy`` never disagree on uniformly drawn points: they do where timezones overlap, because each package resolves an overlap by its own rule. The simplification itself still shows only near borders.
-* The *Used by* section names city2graph, a library for turning geospatial data into graphs for urban analytics and GeoAI, and two more research dependents: the Barcelona Supercomputing Center's HERMESv3 emission model and Forschungszentrum Jülich's ETHOS.TISED.
-* ``timezonefinder`` has a Zenodo DOI, `10.5281/zenodo.23579731 <https://doi.org/10.5281/zenodo.23579731>`__, which names every release and resolves to the latest; ``CITATION.cff``, the README and the About page give it, and the README carries a DOI badge.
-
-Internal:
-
-* Dependabot proposes weekly updates to the Python dependencies, GitHub Actions and pre-commit hooks, as one grouped pull request per ecosystem. Its Python updates work again: its configuration pointed at ``pyproject.toml`` as a directory instead of at the repository root.
-* A ``Paper draft`` workflow compiles the JOSS paper draft in ``paper/paper.md`` to PDF whenever ``paper/`` changes and uploads it as a run artifact.
-* GitHub's release source archives, which Zenodo archives as each version, leave out configuration for editors, coding agents and GitHub's repository features, and the consumed ``changelog.d/`` folder, through ``export-ignore`` in ``.gitattributes``; code, tests, scripts, benchmarks, docs, contributor docs and the CI workflows stay.
-* The repository records scientific publications that reference timezonefinder in ``paper/references.bib``, with one note per publication and a summary of the findings under ``paper/references/``; ``paper/`` ships in no distribution.
+* New page: `Border Accuracy against tzfpy <https://timezonefinder.readthedocs.io/en/latest/border_accuracy_vs_tzfpy.html>`__.
+* New example: `localizing timestamps in a dataset <https://timezonefinder.readthedocs.io/en/latest/2_use_cases.html#localizing-timestamps-in-a-dataset>`__.
+* ``timezonefinder`` can now be cited by its Zenodo DOI, `10.5281/zenodo.23579731 <https://doi.org/10.5281/zenodo.23579731>`__.
 
 
 9.2.0 (2026-10-22)
