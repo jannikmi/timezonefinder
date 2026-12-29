@@ -4,11 +4,11 @@ Speed and Startup against tzfpy
 ===============================
 
 
-**~978ns per lookup here against ~169ns for tzfpy 2.2.0** - 5.80x slower, over uniformly random query points answered by both packages in the same process on the same machine. That gap is what full-resolution boundary polygons cost; :doc:`alternatives` is where the trade is argued rather than measured.
+**~726ns per lookup here against ~172ns for tzfpy 2.2.0** - 4.22x slower, over uniformly random query points answered by both packages in the same process on the same machine. That gap is what full-resolution boundary polygons cost; :doc:`alternatives` is where the trade is argued rather than measured.
 
-**For bulk lookups, ~169ns per point here against ~66.6ns for tzfpy** - 2.53x slower, the same 2,500 points answered by one ``timezone_names_at()`` call and one ``get_tz_batch()`` call. See *Bulk Lookups* below, and :doc:`benchmark_results_batch_break_even` for the batch size from which batching pays here.
+**For bulk lookups, ~141ns per point here against ~68.3ns for tzfpy** - 2.06x slower, the same 2,500 points answered by one ``timezone_names_at()`` call and one ``get_tz_batch()`` call. See *Bulk Lookups* below, and :doc:`benchmark_results_batch_break_even` for the batch size from which batching pays here.
 
-*Measured on Linux x86_64, AMD EPYC 9V74 80-Core Processor @ 3.6913 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
+*Measured on Linux x86_64, Intel(R) Xeon(R) 6973P-C @ 4.0991 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
 
 Continuous integration tracks none of the rows on this page. This published table leads with ``Mean`` and belongs to the full on-demand suite, while the trend chart records the ``min`` estimator for the smaller ``benchmark_core`` subset.
 
@@ -99,25 +99,25 @@ Every figure in this section is the **min** over the measured rounds, not the me
      - TimezoneFinderL.timezone_at()
      - vs tzfpy.get_tz()
    * - random points
-     - 169ns
-     - 978ns
-     - 853ns
-     - 5.80x slower
+     - 172ns
+     - 726ns
+     - 622ns
+     - 4.22x slower
    * - on-land points
-     - 202ns
-     - 1.27µs
-     - 916ns
-     - 6.30x slower
+     - 189ns
+     - 928ns
+     - 697ns
+     - 4.92x slower
    * - unique-shortcut points
-     - 148ns
-     - 800ns
-     - 789ns
-     - 5.41x slower
+     - 132ns
+     - 600ns
+     - 598ns
+     - 4.56x slower
    * - ambiguous-shortcut points
-     - 644ns
-     - 4.40µs
-     - 1.71µs
-     - 6.84x slower
+     - 666ns
+     - 3.48µs
+     - 1.24µs
+     - 5.22x slower
 
 
 
@@ -138,21 +138,21 @@ The same 2,500 points, answered by one call per pass instead of a loop: each pac
      - TimezoneFinder.timezone_names_at() (in-memory), per point
      - vs tzfpy.get_tz_batch()
    * - random points
-     - 66.6ns
-     - 169ns
-     - 2.53x slower
+     - 68.3ns
+     - 141ns
+     - 2.06x slower
    * - on-land points
-     - 86.8ns
-     - 359ns
-     - 4.14x slower
+     - 103ns
+     - 298ns
+     - 2.89x slower
    * - unique-shortcut points
-     - 54.9ns
-     - 28.9ns
-     - 1.90x faster
+     - 52.9ns
+     - 25.0ns
+     - 2.11x faster
    * - ambiguous-shortcut points
-     - 545ns
-     - 3.18µs
-     - 5.85x slower
+     - 591ns
+     - 2.76µs
+     - 4.66x slower
 
 
 
@@ -182,41 +182,41 @@ TimezoneFinder.timezone_at() (in-memory)
      - Time/Query (min)
      - Throughput (min)
    * - ambiguous-shortcut points
-     - 11.4ms
-     - 11.3ms
-     - 313µs
-     - 11.0ms
-     - 13.5ms
+     - 9.02ms
+     - 8.88ms
+     - 506µs
+     - 8.69ms
+     - 12.9ms
      - 100
-     - 4.40µs
-     - 227k/s
+     - 3.48µs
+     - 288k/s
    * - on-land points
-     - 3.24ms
-     - 3.23ms
-     - 38.4µs
-     - 3.18ms
-     - 3.49ms
+     - 2.37ms
+     - 2.36ms
+     - 34.3µs
+     - 2.32ms
+     - 2.53ms
      - 100
-     - 1.27µs
-     - 785k/s
+     - 928ns
+     - 1.08M/s
    * - random points
-     - 2.52ms
-     - 2.49ms
-     - 176µs
-     - 2.45ms
-     - 3.99ms
-     - 100
-     - 978ns
-     - 1.02M/s
-   * - unique-shortcut points
-     - 2.05ms
-     - 2.03ms
-     - 142µs
-     - 2.00ms
+     - 1.89ms
+     - 1.85ms
+     - 148µs
+     - 1.82ms
      - 3.05ms
      - 100
-     - 800ns
-     - 1.25M/s
+     - 726ns
+     - 1.38M/s
+   * - unique-shortcut points
+     - 1.56ms
+     - 1.53ms
+     - 65.3µs
+     - 1.50ms
+     - 1.86ms
+     - 100
+     - 600ns
+     - 1.67M/s
 
 
 
@@ -240,41 +240,41 @@ TimezoneFinder.timezone_names_at() (in-memory)
      - Time/Query (min)
      - Throughput (min)
    * - ambiguous-shortcut points
-     - 8.19ms
-     - 8.18ms
-     - 150µs
-     - 7.96ms
-     - 8.71ms
+     - 7.45ms
+     - 7.16ms
+     - 564µs
+     - 6.89ms
+     - 9.01ms
      - 100
-     - 3.18µs
-     - 314k/s
+     - 2.76µs
+     - 363k/s
    * - on-land points
-     - 922µs
-     - 917µs
-     - 19.2µs
-     - 898µs
-     - 1.02ms
+     - 778µs
+     - 774µs
+     - 25.4µs
+     - 745µs
+     - 906µs
      - 100
-     - 359ns
-     - 2.78M/s
+     - 298ns
+     - 3.36M/s
    * - random points
-     - 437µs
-     - 435µs
-     - 11.7µs
-     - 422µs
-     - 514µs
+     - 368µs
+     - 366µs
+     - 14.4µs
+     - 352µs
+     - 445µs
      - 100
-     - 169ns
-     - 5.93M/s
+     - 141ns
+     - 7.11M/s
    * - unique-shortcut points
-     - 74.9µs
-     - 73.4µs
-     - 4.57µs
-     - 72.3µs
-     - 99.1µs
+     - 64.9µs
+     - 63.4µs
+     - 4.68µs
+     - 62.6µs
+     - 92.0µs
      - 100
-     - 28.9ns
-     - 34.6M/s
+     - 25.0ns
+     - 40.0M/s
 
 
 
@@ -298,41 +298,41 @@ TimezoneFinderL.timezone_at()
      - Time/Query (min)
      - Throughput (min)
    * - ambiguous-shortcut points
-     - 4.34ms
-     - 4.33ms
-     - 84.2µs
-     - 4.28ms
-     - 5.03ms
+     - 3.14ms
+     - 3.13ms
+     - 35.9µs
+     - 3.09ms
+     - 3.38ms
      - 100
-     - 1.71µs
-     - 585k/s
+     - 1.24µs
+     - 808k/s
    * - on-land points
-     - 2.33ms
-     - 2.31ms
-     - 56.4µs
-     - 2.29ms
-     - 2.80ms
-     - 100
-     - 916ns
-     - 1.09M/s
-   * - random points
-     - 2.28ms
-     - 2.30ms
-     - 82.3µs
-     - 2.13ms
-     - 2.67ms
-     - 100
-     - 853ns
-     - 1.17M/s
-   * - unique-shortcut points
-     - 2.00ms
-     - 1.99ms
-     - 28.9µs
+     - 1.80ms
+     - 1.80ms
+     - 32.5µs
+     - 1.74ms
      - 1.97ms
-     - 2.18ms
      - 100
-     - 789ns
-     - 1.27M/s
+     - 697ns
+     - 1.43M/s
+   * - random points
+     - 1.59ms
+     - 1.58ms
+     - 53.6µs
+     - 1.56ms
+     - 1.95ms
+     - 100
+     - 622ns
+     - 1.61M/s
+   * - unique-shortcut points
+     - 1.53ms
+     - 1.52ms
+     - 16.2µs
+     - 1.50ms
+     - 1.60ms
+     - 100
+     - 598ns
+     - 1.67M/s
 
 
 
@@ -356,41 +356,41 @@ tzfpy.get_tz()
      - Time/Query (min)
      - Throughput (min)
    * - ambiguous-shortcut points
+     - 1.71ms
+     - 1.70ms
+     - 62.9µs
      - 1.67ms
-     - 1.64ms
-     - 123µs
-     - 1.61ms
-     - 2.62ms
+     - 2.17ms
      - 100
-     - 644ns
-     - 1.55M/s
+     - 666ns
+     - 1.50M/s
    * - on-land points
-     - 535µs
-     - 528µs
-     - 21.5µs
-     - 506µs
-     - 637µs
+     - 530µs
+     - 546µs
+     - 40.5µs
+     - 472µs
+     - 621µs
      - 100
-     - 202ns
-     - 4.95M/s
+     - 189ns
+     - 5.30M/s
    * - random points
-     - 454µs
-     - 441µs
-     - 33.5µs
-     - 422µs
-     - 555µs
+     - 457µs
+     - 449µs
+     - 24.7µs
+     - 431µs
+     - 595µs
      - 100
-     - 169ns
-     - 5.93M/s
+     - 172ns
+     - 5.80M/s
    * - unique-shortcut points
-     - 398µs
-     - 387µs
-     - 32.7µs
-     - 370µs
-     - 571µs
+     - 341µs
+     - 338µs
+     - 9.73µs
+     - 329µs
+     - 389µs
      - 100
-     - 148ns
-     - 6.76M/s
+     - 132ns
+     - 7.60M/s
 
 
 
@@ -414,41 +414,41 @@ tzfpy.get_tz_batch()
      - Time/Query (min)
      - Throughput (min)
    * - ambiguous-shortcut points
-     - 1.43ms
-     - 1.39ms
-     - 123µs
-     - 1.36ms
-     - 2.00ms
+     - 1.51ms
+     - 1.50ms
+     - 61.4µs
+     - 1.48ms
+     - 1.93ms
      - 100
-     - 545ns
-     - 1.84M/s
+     - 591ns
+     - 1.69M/s
    * - on-land points
-     - 237µs
-     - 226µs
-     - 29.7µs
-     - 217µs
-     - 370µs
+     - 274µs
+     - 269µs
+     - 17.0µs
+     - 258µs
+     - 407µs
      - 100
-     - 86.8ns
-     - 11.5M/s
+     - 103ns
+     - 9.68M/s
    * - random points
-     - 177µs
+     - 181µs
+     - 176µs
+     - 13.0µs
      - 171µs
-     - 16.5µs
-     - 167µs
-     - 261µs
+     - 270µs
      - 100
-     - 66.6ns
-     - 15.0M/s
+     - 68.3ns
+     - 14.6M/s
    * - unique-shortcut points
-     - 143µs
      - 140µs
-     - 10.3µs
      - 137µs
-     - 211µs
+     - 9.11µs
+     - 132µs
+     - 188µs
      - 100
-     - 54.9ns
-     - 18.2M/s
+     - 52.9ns
+     - 18.9M/s
 
 
 
@@ -474,51 +474,51 @@ Every row includes interpreter startup, which the baseline row measures on its o
      - Max
      - Rounds
    * - bare interpreter (baseline)
-     - 22.5ms
-     - 22.4ms
-     - 531µs
-     - 21.6ms
-     - 24.5ms
+     - 17.2ms
+     - 17.1ms
+     - 417µs
+     - 16.9ms
+     - 18.9ms
      - 20
    * - timezonefinder, file-based
-     - 159ms
-     - 158ms
-     - 1.50ms
-     - 157ms
-     - 162ms
+     - 129ms
+     - 127ms
+     - 5.60ms
+     - 125ms
+     - 143ms
      - 20
    * - timezonefinder, in-memory
-     - 167ms
-     - 167ms
-     - 2.09ms
-     - 164ms
-     - 172ms
+     - 142ms
+     - 141ms
+     - 5.91ms
+     - 136ms
+     - 153ms
      - 20
    * - TimezoneFinderL
-     - 141ms
-     - 141ms
-     - 1.86ms
-     - 138ms
-     - 145ms
+     - 120ms
+     - 117ms
+     - 6.70ms
+     - 113ms
+     - 133ms
      - 20
    * - tzfpy
-     - 61.9ms
-     - 62.0ms
-     - 311µs
-     - 61.1ms
-     - 62.4ms
+     - 52.2ms
+     - 52.0ms
+     - 847µs
+     - 51.0ms
+     - 53.9ms
      - 20
 
 
 Net of that baseline:
 
-* **tzfpy**: 39.6ms to a first answer
+* **tzfpy**: 34.1ms to a first answer
 
-* **TimezoneFinderL**: 116ms to a first answer
+* **TimezoneFinderL**: 96.4ms to a first answer
 
-* **timezonefinder, file-based**: 135ms to a first answer
+* **timezonefinder, file-based**: 108ms to a first answer
 
-* **timezonefinder, in-memory**: 142ms to a first answer
+* **timezonefinder, in-memory**: 119ms to a first answer
 
 
 

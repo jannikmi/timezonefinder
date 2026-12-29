@@ -2,6 +2,25 @@
 Changelog
 =========
 
+9.3.0 (2026-12-29)
+------------------
+
+Changed:
+
+* Prebuilt wheels for Linux on aarch64, so installing there no longer needs a C compiler (issue #822). Thanks to `johnparkerg <https://github.com/johnparkerg>`__ for the report and test builds.
+* The source distribution no longer includes the tests. Run them from a repository checkout.
+
+Bug fixes:
+
+* Type checkers no longer treat the package as untyped when it is built from source with setuptools older than 69.
+
+Documentation:
+
+* New page: `Border Accuracy against tzfpy <https://timezonefinder.readthedocs.io/en/latest/border_accuracy_vs_tzfpy.html>`__.
+* New example: `localizing timestamps in a dataset <https://timezonefinder.readthedocs.io/en/latest/2_use_cases.html#localizing-timestamps-in-a-dataset>`__.
+* ``timezonefinder`` can now be cited by its Zenodo DOI, `10.5281/zenodo.23579731 <https://doi.org/10.5281/zenodo.23579731>`__.
+
+
 9.2.0 (2026-10-22)
 ------------------
 
