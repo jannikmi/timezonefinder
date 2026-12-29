@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798553365524,
+  "lastUpdate": 1798553926369,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "323ae2f602a74dd18200b5eebb7b047b2850f730",
-          "message": "Batch small maintenance improvements and codify improvement batching (#564)\n\n* DOC-3 TOOL-7 BIG-4: ship small maintenance fixes\n\n* Retire DOC-3 TOOL-7 and BIG-4 from the improvement queue\n\n* Batch small items in improvement passes\n\n* Handle malformed wheel names as undetermined\n\n* Keep improvement skill adapters thin",
-          "timestamp": "2026-08-30T11:53:55+02:00",
-          "tree_id": "8dcb659c05cb6e769fc6c790d1cb3dec41153883",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/323ae2f602a74dd18200b5eebb7b047b2850f730"
-        },
-        "date": 1788083680067,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 521731.4723251293,
-            "range": "± 13166",
-            "extra": "min of 146 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4712 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 1023831.940855004,
-            "range": "± 15311",
-            "extra": "min of 337 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4712 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 110888.95863557914,
-            "range": "± 4112",
-            "extra": "min of 50 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4712 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20616,6 +20571,93 @@ window.BENCHMARK_DATA = {
             "range": "± 15566",
             "unit": "lookups/sec",
             "extra": "min of 126 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.4094 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "819294e0b3f9827794e40a4d633864fd7e4e0270",
+          "message": "contributing: keep the changelog to what users act on, one sentence each (#836)\n\n* contributing: keep the changelog to what users act on, one sentence each\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01XJqV77tVpPGR7dm3veCMok\n\n* contributing: leave fragment mechanics to changelog.d/README.md\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01XJqV77tVpPGR7dm3veCMok\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T14:16:40Z",
+          "tree_id": "faa9968a53a0752182a5b32119507c4e80964693",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/819294e0b3f9827794e40a4d633864fd7e4e0270"
+        },
+        "date": 1798553922629,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 1072286.707161419,
+            "range": "± 12761",
+            "unit": "lookups/sec",
+            "extra": "min of 333 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.7100 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 1322618.3611189134,
+            "range": "± 19998",
+            "unit": "lookups/sec",
+            "extra": "min of 489 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.7100 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 234784.3318084431,
+            "range": "± 2192",
+            "unit": "lookups/sec",
+            "extra": "min of 86 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.7100 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 6474268.666549443,
+            "range": "± 216395",
+            "unit": "lookups/sec",
+            "extra": "min of 1167 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.7100 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 48415833.912429355,
+            "range": "± 3115625",
+            "unit": "lookups/sec",
+            "extra": "min of 7852 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.7100 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 318830.0925106614,
+            "range": "± 5203",
+            "unit": "lookups/sec",
+            "extra": "min of 102 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.7100 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 5918448.514252337,
+            "range": "± 435708",
+            "unit": "lookups/sec",
+            "extra": "min of 1280 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.7100 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 34210022.16819635,
+            "range": "± 3967531",
+            "unit": "lookups/sec",
+            "extra": "min of 6064 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.7100 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 319805.23093891476,
+            "range": "± 12620",
+            "unit": "lookups/sec",
+            "extra": "min of 103 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.7100 GHz"
           }
         ]
       }
