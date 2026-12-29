@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798551041866,
+  "lastUpdate": 1798551043999,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
@@ -20550,72 +20550,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "23eb2343ca685aa938854e20ed74cf124e2653ba",
-          "message": "Document exact-boundary lookup semantics (#560)\n\n* Document exact-boundary lookup semantics (BUG-5)\n\n* Retire the shipped BUG-5 register item",
-          "timestamp": "2026-08-29T23:29:39+02:00",
-          "tree_id": "e2a2cb50dc9b166f9dbd387bb3aa5d20eb6a38b9",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/23eb2343ca685aa938854e20ed74cf124e2653ba"
-        },
-        "date": 1788039030207,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "memory::TimezoneFinderL::init_heap",
-            "value": 1.0077476501464844,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5994 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinderL::steady_heap",
-            "value": 1.0078821182250977,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5994 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::init_heap",
-            "value": 1.0762643814086914,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5994 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::steady_heap",
-            "value": 1.0850801467895508,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5994 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::init_heap",
-            "value": 62.086623191833496,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5994 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
-            "value": 62.09529972076416,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5994 GHz"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "8cbf0edc8cf56aaa7503513ab19962138c22c608",
           "message": "Record three maintainer decisions: PyPI retention, the held format-2 window, and defect precedence (#561)\n\n* Record the decision on PYPI-1: leave the releases, delete only if full\n\nDeleting published releases is a last resort taken when the project's\nstorage is actually exhausted, never routine hygiene. Recorded as a\ngeneral rule about published artifacts rather than as a reading of this\nproject's growth curve, so re-pricing the headroom cannot revive it.\n\nAlso corrects the item's own framing: the cut line is not \"pre-8.x\",\nsince 8.0.0-8.2.5 bundle the data too and 8.2.x are the largest\nper-file releases in the project.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Hold the format-2 window open for GH-449, reversing its sequencing\n\nDATA_FORMAT_VERSION 2 is unreleased, so what format 2 means is still\neditable. Landing GH-449 before the 2.x data release lets the polygon\nencoding ride that number; landing it after costs a format 3 and a\nsecond ordered two-distribution release.\n\nThe old ordering put DATA-BINARIES first, to make regeneration cheap in\nhistory. That guaranteed the extra release instead, since DATA-BINARIES\ncannot start until the publication that shuts the window - and its\n~61 MiB is recoverable by GH-522 where a release is not. GH-449 now\nsequences ahead of it.\n\nAccepted cost: master requires timezonefinder-data>=2.2026.3, so the\nhold defers the whole pending code release. Recorded with an exit\ncondition - the hold ends when GH-449 lands or is rejected.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Rank confirmed defects above every improvement\n\nA precedence rather than a weighting: a confirmed correctness defect\ngoes to the top the moment it is confirmed, and a pass takes it before\nany improvement. Expected value orders what sits below the defects.\n\nA narrow defect prices low on any honest expected-value reading - few\nusers reach it, the fix is small, nothing waits on it - so the old\nordering quietly sorted real wrong answers underneath refactors that\nscored better. Bounded on two sides: a suspected defect is a\nmeasurement, not a defect, and a blocked one still sits below its\nblocker.\n\nNo rows moved: the register currently holds no open defect.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Fit this round's decisions to the contributor-memory conventions\n\nThree constraints of the new tree that the entries broke: bullets are\none line each, so the held-window decision's continuations become\nnested items; canonical files cap at 2000 words, which the defect rule\nexceeded and which left the distribution decisions module - already at\n1993 - with no room for PYPI-1's generalisation.\n\nThat rule now lives in the PYPI-1 item instead. The item is conditional\nand therefore never deleted, so the reasoning still has a permanent\nhome.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Address the review: scope the defect rule, fix two contradictions\n\nThe defect-precedence rule did not say what counts as a defect, and\nsixteen items use a **Defect:** bullet for whatever they are about -\ndocs omissions and dead code included. It now turns on a wrong or\nsilently-empty answer on a path real usage reaches, with BIG-4 as the\nworked example of what that excludes: its own entry establishes no\nin-repo path reaches the branch.\n\nDATA-BINARIES still asserted the old ordering in its Last touched\nbullet, directly against the reversal recorded above it.\n\nPYPI-1 offered two triggers - an upload refused, or a warning that the\nlimit is near. Only the first survives; a warning is advance notice\nthat the question is coming, not authority to delete.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Replace the register's fragile commit SHAs, and tell GH-522 about them\n\nGH-522 runs git filter-repo, which its own entry says rewrites every\ncommit SHA. Its cost list named issues, changelogs and external\nreferences but not this register, which carried four bare SHAs - three\nof them direct commits to master with no PR number to fall back on.\n\nTwo carried nothing the fact does not, so they now state the fact. The\nbatching decision's ancestry claim moves to #457, which survives a\nrewrite where a SHA does not.\n\nThe measurement baseline's 590e21b stays, because it is an operand\nrather than a citation: a pass diffs against it to decide whether the\ntimings still describe the tree. It is now marked as such, and\nre-anchoring it is recorded in GH-522's own checklist.\n\nDates stay everywhere. 39 of 40 \"Last touched\" bullets disagree with\ngit because #559 moved every file, and git log --follow returns nothing\nacross that split - so the hand-written date is the only surviving\nper-item staleness signal, not a duplicate of one.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>",
           "timestamp": "2026-08-30T01:09:02+02:00",
@@ -37034,6 +36968,72 @@ window.BENCHMARK_DATA = {
             "range": "± 0",
             "unit": "MiB",
             "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2377 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f7716265b2f491b538c1ae13b5eab94494477ed5",
+          "message": "paper: correct the claims on random-point agreement and test coverage (#833)\n\nClaude-Session: https://claude.ai/code/session_01XJqV786mWcGKWaTLhKVmZJ\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T14:29:24+01:00",
+          "tree_id": "e20554be5adbd0267ec0cc6204162206aa25f2f9",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/f7716265b2f491b538c1ae13b5eab94494477ed5"
+        },
+        "date": 1798551043588,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "memory::TimezoneFinderL::init_heap",
+            "value": 0.6946325302124023,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8761 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinderL::steady_heap",
+            "value": 0.6948108673095703,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8761 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::init_heap",
+            "value": 1.9612178802490234,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8761 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::steady_heap",
+            "value": 1.961979866027832,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8761 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::init_heap",
+            "value": 32.6970739364624,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8761 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
+            "value": 32.69777584075928,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8761 GHz"
           }
         ]
       }
