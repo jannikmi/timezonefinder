@@ -4,11 +4,11 @@ When Batched Lookups Pay
 ========================
 
 
-**uniformly random points: batching starts paying between 20 and 50 points per call** for ``timezone_names_at()``. Where it stops improving is **not established on this run**: the scalar baseline spread 26.1 % across rungs, above the 15 % this measurement needs before it can read an absolute quantity along the ladder.
+**uniformly random points: batching starts paying between 20 and 50 points per call** for ``timezone_names_at()``, and stops improving beyond ~10,000 (7.78x the scalar loop, faster).
 
-**unique-shortcut points: batching starts paying between 20 and 50 points per call** for ``timezone_names_at()``. Where it stops improving is **not established on this run**: the scalar baseline spread 26.4 % across rungs, above the 15 % this measurement needs before it can read an absolute quantity along the ladder.
+**unique-shortcut points: batching starts paying between 20 and 50 points per call** for ``timezone_names_at()``, and stops improving beyond ~50,000 (58.3x the scalar loop, faster).
 
-*Measured on Linux x86_64, AMD EPYC 9V45 96-Core Processor @ 4.4355 GHz, Python 3.13.17, using the C extension (clang) point-in-polygon path.*
+*Measured on Linux x86_64, AMD EPYC 9V74 80-Core Processor @ 2.5961 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.*
 
 ``timezone_names_at()`` spreads its fixed cost per call over the whole batch, so it beats a ``timezone_at()`` loop only above some batch size, and stops getting faster per point at a larger one. Both depend on the machine and on how clustered the coordinates are - points sharing a shortcut cell are answered together, so a clustered stream pays off sooner than the uniformly random points measured here. Run ``scripts/measure_batch_break_even.py --points your.csv`` (columns ``lng,lat``) to measure your own. How the sweep is taken: :doc:`benchmarking_methodology`.
 
@@ -40,80 +40,80 @@ Batch size against speed-up, uniformly random points
      - Rounds won
      - Verdict
    * - 10
-     - 1.01µs
-     - 2.44µs
+     - 1.35µs
+     - 3.26µs
      - 0.41x
      - 0 of 61
      - slower
    * - 20
-     - 1.01µs
-     - 1.36µs
-     - 0.74x
+     - 1.27µs
+     - 1.87µs
+     - 0.68x
      - 0 of 61
      - slower
    * - 50
-     - 975ns
-     - 652ns
-     - 1.50x
+     - 1.28µs
+     - 921ns
+     - 1.39x
      - 61 of 61
      - faster
    * - 100
-     - 966ns
-     - 402ns
-     - 2.40x
+     - 1.29µs
+     - 582ns
+     - 2.22x
      - 61 of 61
      - faster
    * - 127
-     - 953ns
-     - 348ns
-     - 2.74x
+     - 1.24µs
+     - 496ns
+     - 2.50x
      - 61 of 61
      - faster
    * - 128
-     - 936ns
-     - 325ns
-     - 2.88x
+     - 1.28µs
+     - 471ns
+     - 2.72x
      - 61 of 61
      - faster
    * - 500
-     - 842ns
-     - 168ns
-     - 5.01x
+     - 1.28µs
+     - 251ns
+     - 5.10x
      - 61 of 61
      - faster
    * - 1,000
-     - 942ns
-     - 146ns
-     - 6.44x
+     - 1.23µs
+     - 207ns
+     - 5.95x
      - 61 of 61
      - faster
    * - 5,000
-     - 811ns
-     - 116ns
-     - 6.98x
+     - 1.27µs
+     - 175ns
+     - 7.24x
      - 61 of 61
      - faster
    * - 10,000
-     - 803ns
-     - 108ns
-     - 7.40x
+     - 1.26µs
+     - 162ns
+     - 7.78x
      - 61 of 61
      - faster
    * - 50,000
-     - 979ns
-     - 112ns
-     - 8.70x
+     - 1.27µs
+     - 160ns
+     - 7.93x
      - 61 of 61
      - faster
    * - 100,000
-     - 899ns
-     - 98.3ns
-     - 9.15x
+     - 1.26µs
+     - 155ns
+     - 8.12x
      - 61 of 61
      - faster
 
 
-Check: the loop's per-point time, which should not depend on the batch size, varied **26.1 %** across batch sizes from 10 up (limit 15 %) - too much to say where batching stops improving on this run.
+Check: the loop's per-point time, which should not depend on the batch size, varied **9.4 %** across batch sizes from 10 up (limit 15 %).
 
 
 
@@ -133,80 +133,80 @@ Batch size against speed-up, unique-shortcut points
      - Rounds won
      - Verdict
    * - 10
-     - 712ns
-     - 2.05µs
-     - 0.35x
+     - 1.11µs
+     - 2.82µs
+     - 0.39x
      - 0 of 61
      - slower
    * - 20
-     - 804ns
-     - 1.12µs
-     - 0.72x
-     - 1 of 61
+     - 1.07µs
+     - 1.55µs
+     - 0.69x
+     - 0 of 61
      - slower
    * - 50
-     - 778ns
-     - 480ns
-     - 1.62x
+     - 1.08µs
+     - 681ns
+     - 1.58x
      - 61 of 61
      - faster
    * - 100
-     - 781ns
-     - 265ns
-     - 2.94x
+     - 1.08µs
+     - 368ns
+     - 2.93x
      - 61 of 61
      - faster
    * - 127
-     - 781ns
-     - 212ns
-     - 3.68x
+     - 1.07µs
+     - 302ns
+     - 3.55x
      - 61 of 61
      - faster
    * - 128
-     - 794ns
-     - 199ns
-     - 3.99x
+     - 990ns
+     - 269ns
+     - 3.69x
      - 61 of 61
      - faster
    * - 500
-     - 757ns
-     - 59.9ns
-     - 12.6x
+     - 973ns
+     - 82.7ns
+     - 11.8x
      - 61 of 61
      - faster
    * - 1,000
-     - 789ns
-     - 37.3ns
-     - 21.1x
+     - 1.00µs
+     - 52.1ns
+     - 19.2x
      - 61 of 61
      - faster
    * - 5,000
-     - 702ns
-     - 16.4ns
-     - 42.9x
+     - 1.00µs
+     - 24.3ns
+     - 41.2x
      - 61 of 61
      - faster
    * - 10,000
-     - 668ns
-     - 13.8ns
-     - 48.4x
+     - 1.00µs
+     - 20.8ns
+     - 48.3x
      - 61 of 61
      - faster
    * - 50,000
-     - 779ns
-     - 11.9ns
-     - 65.5x
+     - 1.04µs
+     - 17.8ns
+     - 58.3x
      - 61 of 61
      - faster
    * - 100,000
-     - 845ns
-     - 11.3ns
-     - 74.9x
+     - 967ns
+     - 17.2ns
+     - 56.3x
      - 61 of 61
      - faster
 
 
-Check: the loop's per-point time, which should not depend on the batch size, varied **26.4 %** across batch sizes from 10 up (limit 15 %) - too much to say where batching stops improving on this run.
+Check: the loop's per-point time, which should not depend on the batch size, varied **15.0 %** across batch sizes from 10 up (limit 15 %).
 
 This page measures name-returning lookups. ``scripts/measure_batch_break_even.py --api ids`` compares ``timezone_ids_at()`` against a ``timezone_id_at()`` loop instead.
 
@@ -222,7 +222,7 @@ Python Environment
 ~~~~~~~~~~~~~~~~~~
 
 
-**Python Version**: 3.13.17 (CPython)
+**Python Version**: 3.13.18 (CPython)
 
 **NumPy Version**: 2.5.2
 

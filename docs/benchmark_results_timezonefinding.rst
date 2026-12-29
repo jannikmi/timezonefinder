@@ -4,11 +4,11 @@ Timezone Finding Performance Benchmark
 ======================================
 
 
-**~680ns per lookup, ~1.47M/s** - ``TimezoneFinder.timezone_at()`` over uniformly random query points in memory, the workload closest to a real query mix.
+**~970ns per lookup, ~1.03M/s** - ``TimezoneFinder.timezone_at()`` over uniformly random query points in memory, the workload closest to a real query mix.
 
 This page describes one point-in-polygon implementation. The other two are measured against it in :doc:`benchmark_results_acceleration_paths` - which is where the ranking between them is stated, since it is a measurement that moves and a claim repeated in prose would not.
 
-*Measured on Linux x86_64, AMD EPYC 9V45 96-Core Processor @ 4.2918 GHz, Python 3.13.17, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
+*Measured on Linux x86_64, AMD EPYC 9V74 80-Core Processor @ 3.6977 GHz, Python 3.13.18, using the C extension (clang) point-in-polygon path.* This is the configuration continuous integration tracks - what a plain ``pip install timezonefinder`` gives you. See :doc:`benchmarking_methodology`.
 
 Continuous integration records the ``min`` estimator for these rows: ``TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory``, ``TimezoneFinder.timezone_at() - random points, in-memory``, ``TimezoneFinder.timezone_at() - unique-shortcut points, in-memory``, ``TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based``, ``TimezoneFinder.timezone_ids_at() - random points, file-based``, ``TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based``, ``TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based``, ``TimezoneFinder.timezone_names_at() - random points, file-based``, ``TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based``. This published table leads with ``Mean`` and includes the full suite, so its values answer a different question from the trend chart.
 
@@ -24,7 +24,7 @@ Python Environment
 ~~~~~~~~~~~~~~~~~~
 
 
-**Python Version**: 3.13.17 (CPython)
+**Python Version**: 3.13.18 (CPython)
 
 **NumPy Version**: 2.5.2
 
@@ -99,41 +99,41 @@ TimezoneFinder.timezone_at()
      - Time/Query
      - Throughput
    * - ambiguous-shortcut points, in-memory
-     - 8.79ms
-     - 8.80ms
-     - 107µs
-     - 8.63ms
-     - 8.99ms
+     - 12.0ms
+     - 12.1ms
+     - 237µs
+     - 11.7ms
+     - 12.4ms
      - 15
-     - 3.52µs
-     - 284k/s
+     - 4.81µs
+     - 208k/s
    * - on-land points, in-memory
-     - 2.15ms
-     - 2.13ms
-     - 101µs
-     - 2.07ms
-     - 2.44ms
+     - 3.09ms
+     - 3.07ms
+     - 45.0µs
+     - 3.04ms
+     - 3.22ms
      - 15
-     - 861ns
-     - 1.16M/s
+     - 1.24µs
+     - 809k/s
    * - random points, in-memory
-     - 1.70ms
-     - 1.65ms
-     - 121µs
-     - 1.64ms
-     - 2.09ms
+     - 2.43ms
+     - 2.40ms
+     - 82.2µs
+     - 2.37ms
+     - 2.70ms
      - 15
-     - 680ns
-     - 1.47M/s
+     - 970ns
+     - 1.03M/s
    * - unique-shortcut points, in-memory
-     - 1.42ms
-     - 1.42ms
-     - 20.0µs
-     - 1.41ms
-     - 1.49ms
+     - 1.93ms
+     - 1.93ms
+     - 14.7µs
+     - 1.91ms
+     - 1.96ms
      - 15
-     - 569ns
-     - 1.76M/s
+     - 771ns
+     - 1.30M/s
 
 
 
@@ -157,14 +157,14 @@ TimezoneFinder.timezone_at_land()
      - Time/Query
      - Throughput
    * - in-memory
-     - 2.31ms
-     - 2.29ms
-     - 65.8µs
-     - 2.25ms
-     - 2.47ms
+     - 3.34ms
+     - 3.33ms
+     - 52.0µs
+     - 3.29ms
+     - 3.51ms
      - 15
-     - 925ns
-     - 1.08M/s
+     - 1.34µs
+     - 749k/s
 
 
 
@@ -194,41 +194,41 @@ TimezoneFinder.timezone_at()
      - Time/Query
      - Throughput
    * - ambiguous-shortcut points, file-based
-     - 8.94ms
-     - 8.86ms
-     - 199µs
-     - 8.63ms
-     - 9.31ms
+     - 12.1ms
+     - 12.2ms
+     - 189µs
+     - 11.6ms
+     - 12.4ms
      - 15
-     - 3.57µs
-     - 280k/s
+     - 4.84µs
+     - 207k/s
    * - on-land points, file-based
-     - 2.05ms
-     - 2.04ms
-     - 20.7µs
-     - 2.03ms
-     - 2.12ms
+     - 3.51ms
+     - 3.08ms
+     - 783µs
+     - 2.95ms
+     - 4.93ms
      - 15
-     - 819ns
-     - 1.22M/s
+     - 1.40µs
+     - 713k/s
    * - random points, file-based
-     - 1.69ms
-     - 1.66ms
-     - 97.2µs
-     - 1.64ms
-     - 2.01ms
+     - 2.45ms
+     - 2.42ms
+     - 56.0µs
+     - 2.39ms
+     - 2.61ms
      - 15
-     - 678ns
-     - 1.48M/s
+     - 978ns
+     - 1.02M/s
    * - unique-shortcut points, file-based
-     - 1.37ms
-     - 1.37ms
-     - 8.90µs
-     - 1.36ms
-     - 1.39ms
+     - 1.94ms
+     - 1.93ms
+     - 26.9µs
+     - 1.90ms
+     - 1.99ms
      - 15
-     - 549ns
-     - 1.82M/s
+     - 774ns
+     - 1.29M/s
 
 
 
@@ -252,14 +252,14 @@ TimezoneFinder.timezone_at_land()
      - Time/Query
      - Throughput
    * - file-based
-     - 2.28ms
-     - 2.26ms
-     - 49.1µs
-     - 2.23ms
-     - 2.41ms
+     - 3.40ms
+     - 3.37ms
+     - 91.5µs
+     - 3.29ms
+     - 3.61ms
      - 15
-     - 913ns
-     - 1.10M/s
+     - 1.36µs
+     - 736k/s
 
 
 
@@ -283,32 +283,32 @@ TimezoneFinder.timezone_ids_at()
      - Time/Query
      - Throughput
    * - ambiguous-shortcut points, file-based
-     - 6.25ms
-     - 6.24ms
-     - 201µs
-     - 6.06ms
-     - 6.84ms
+     - 9.61ms
+     - 9.56ms
+     - 179µs
+     - 9.39ms
+     - 9.99ms
      - 15
-     - 2.50µs
-     - 400k/s
+     - 3.84µs
+     - 260k/s
    * - random points, file-based
-     - 344µs
-     - 323µs
-     - 41.2µs
-     - 311µs
-     - 452µs
+     - 451µs
+     - 444µs
+     - 29.7µs
+     - 416µs
+     - 532µs
      - 15
-     - 138ns
-     - 7.27M/s
+     - 181ns
+     - 5.54M/s
    * - unique-shortcut points, file-based
-     - 40.3µs
-     - 38.1µs
-     - 4.42µs
-     - 37.6µs
-     - 50.2µs
+     - 57.2µs
+     - 54.0µs
+     - 7.59µs
+     - 53.2µs
+     - 80.3µs
      - 15
-     - 16.1ns
-     - 62.0M/s
+     - 22.9ns
+     - 43.7M/s
 
 
 
@@ -332,32 +332,32 @@ TimezoneFinder.timezone_names_at()
      - Time/Query
      - Throughput
    * - ambiguous-shortcut points, file-based
-     - 6.45ms
-     - 6.45ms
-     - 240µs
-     - 6.12ms
-     - 6.86ms
+     - 10.1ms
+     - 10.1ms
+     - 407µs
+     - 9.72ms
+     - 11.4ms
      - 15
-     - 2.58µs
-     - 388k/s
+     - 4.05µs
+     - 247k/s
    * - random points, file-based
-     - 346µs
-     - 330µs
-     - 32.2µs
-     - 321µs
-     - 442µs
+     - 468µs
+     - 467µs
+     - 26.2µs
+     - 439µs
+     - 535µs
      - 15
-     - 138ns
-     - 7.23M/s
+     - 187ns
+     - 5.34M/s
    * - unique-shortcut points, file-based
-     - 54.5µs
-     - 52.0µs
-     - 5.69µs
-     - 51.5µs
-     - 70.2µs
+     - 87.7µs
+     - 78.7µs
+     - 13.8µs
+     - 76.8µs
+     - 118µs
      - 15
-     - 21.8ns
-     - 45.9M/s
+     - 35.1ns
+     - 28.5M/s
 
 
 
@@ -391,14 +391,14 @@ TimezoneFinderL.timezone_at() (ambiguous-shortcut points)
      - Time/Query
      - Throughput
    * - -
-     - 2.93ms
-     - 2.91ms
-     - 54.1µs
-     - 2.87ms
-     - 3.07ms
+     - 4.22ms
+     - 4.16ms
+     - 162µs
+     - 4.10ms
+     - 4.71ms
      - 15
-     - 1.17µs
-     - 854k/s
+     - 1.69µs
+     - 593k/s
 
 
 
@@ -409,33 +409,33 @@ Performance Summary
 
 **In-memory vs file-based** (``TimezoneFinder.timezone_at()``):
 
-* Random points: **file-based** and **in-memory** perform about the same (1.69ms vs 1.70ms, 0.4% difference)
+* Random points: **in-memory** and **file-based** perform about the same (2.43ms vs 2.45ms, 0.8% difference)
 
-* On-land points: **file-based** is 5% faster (1.05x) than **in-memory** (2.05ms vs 2.15ms)
+* On-land points: **in-memory** is 14% faster (1.14x) than **file-based** (3.09ms vs 3.51ms)
 
-* Unique-shortcut points: **file-based** is 4% faster (1.04x) than **in-memory** (1.37ms vs 1.42ms)
+* Unique-shortcut points: **in-memory** and **file-based** perform about the same (1.93ms vs 1.94ms, 0.4% difference)
 
-* Ambiguous-shortcut points: **in-memory** and **file-based** perform about the same (8.79ms vs 8.94ms, 1.7% difference)
+* Ambiguous-shortcut points: **in-memory** and **file-based** perform about the same (12.0ms vs 12.1ms, 0.6% difference)
 
-* TimezoneFinder.timezone_at_land(): **file-based** and **in-memory** perform about the same (2.28ms vs 2.31ms, 1.3% difference)
+* TimezoneFinder.timezone_at_land(): **in-memory** and **file-based** perform about the same (3.34ms vs 3.40ms, 1.8% difference)
 
 **Scalar vs batch lookups** (file-based):
 
-* Random points, ids: **TimezoneFinder.timezone_ids_at()** is 392% faster (4.92x) than **TimezoneFinder.timezone_at()** (344µs vs 1.69ms)
+* Random points, ids: **TimezoneFinder.timezone_ids_at()** is 442% faster (5.42x) than **TimezoneFinder.timezone_at()** (451µs vs 2.45ms)
 
-* Random points, names: **TimezoneFinder.timezone_names_at()** is 390% faster (4.90x) than **TimezoneFinder.timezone_at()** (346µs vs 1.69ms)
+* Random points, names: **TimezoneFinder.timezone_names_at()** is 422% faster (5.22x) than **TimezoneFinder.timezone_at()** (468µs vs 2.45ms)
 
-* Unique-shortcut points, ids: **TimezoneFinder.timezone_ids_at()** is 3307% faster (34.1x) than **TimezoneFinder.timezone_at()** (40.3µs vs 1.37ms)
+* Unique-shortcut points, ids: **TimezoneFinder.timezone_ids_at()** is 3281% faster (33.8x) than **TimezoneFinder.timezone_at()** (57.2µs vs 1.94ms)
 
-* Unique-shortcut points, names: **TimezoneFinder.timezone_names_at()** is 2419% faster (25.2x) than **TimezoneFinder.timezone_at()** (54.5µs vs 1.37ms)
+* Unique-shortcut points, names: **TimezoneFinder.timezone_names_at()** is 2108% faster (22.1x) than **TimezoneFinder.timezone_at()** (87.7µs vs 1.94ms)
 
-* Ambiguous-shortcut points, ids: **TimezoneFinder.timezone_ids_at()** is 43% faster (1.43x) than **TimezoneFinder.timezone_at()** (6.25ms vs 8.94ms)
+* Ambiguous-shortcut points, ids: **TimezoneFinder.timezone_ids_at()** is 26% faster (1.26x) than **TimezoneFinder.timezone_at()** (9.61ms vs 12.1ms)
 
-* Ambiguous-shortcut points, names: **TimezoneFinder.timezone_names_at()** is 39% faster (1.39x) than **TimezoneFinder.timezone_at()** (6.45ms vs 8.94ms)
+* Ambiguous-shortcut points, names: **TimezoneFinder.timezone_names_at()** is 19% faster (1.19x) than **TimezoneFinder.timezone_at()** (10.1ms vs 12.1ms)
 
 * Ambiguous-shortcut points are 6.2x slower than unique-shortcut points (in-memory): a unique shortcut resolves directly from the index, while an ambiguous one falls through to the full point-in-polygon check.
 
-* Overall: fastest is **TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based** (40.3µs), slowest is **TimezoneFinder.timezone_at() - ambiguous-shortcut points, file-based** (8.94ms) - 22065% faster (222x)
+* Overall: fastest is **TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based** (57.2µs), slowest is **TimezoneFinder.timezone_at() - ambiguous-shortcut points, file-based** (12.1ms) - 21026% faster (211x)
 
 
 
@@ -460,30 +460,30 @@ Every table above times one pass over a whole batch of points, so it says what a
      - mean
      - max
    * - random points
-     - 601ns
-     - 791ns
-     - 3.91µs
-     - 5.46µs
-     - 740ns
-     - 7.67µs
+     - 851ns
+     - 1.17µs
+     - 6.05µs
+     - 9.46µs
+     - 1.07µs
+     - 11.9µs
    * - on-land points
-     - 621ns
-     - 1.01µs
-     - 4.39µs
-     - 5.85µs
-     - 942ns
-     - 7.56µs
-   * - unique-shortcut points
-     - 581ns
-     - 661ns
-     - 822ns
-     - 902ns
-     - 599ns
-     - 971ns
-   * - ambiguous-shortcut points
-     - 3.36µs
-     - 4.24µs
-     - 5.84µs
+     - 861ns
+     - 1.35µs
+     - 6.17µs
      - 7.94µs
-     - 3.41µs
-     - 9.36µs
+     - 1.31µs
+     - 11.2µs
+   * - unique-shortcut points
+     - 821ns
+     - 962ns
+     - 1.24µs
+     - 1.33µs
+     - 849ns
+     - 1.38µs
+   * - ambiguous-shortcut points
+     - 4.76µs
+     - 5.87µs
+     - 7.80µs
+     - 10.2µs
+     - 4.80µs
+     - 12.2µs

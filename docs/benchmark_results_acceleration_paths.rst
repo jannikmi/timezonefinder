@@ -4,13 +4,13 @@ Point-in-Polygon Acceleration Paths
 ===================================
 
 
-**Fastest measured: the C extension, ahead of every other path**, on ``TimezoneFinder.timezone_at()`` over uniformly random points.
+**Fastest measured: the C extension, with no demonstrable difference to Numba JIT**, on ``TimezoneFinder.timezone_at()`` over uniformly random points.
 
-**The C extension is 1.03x faster than Numba JIT** on ``TimezoneFinder.timezone_at()`` over uniformly random points.
+**Numba JIT and the C extension are indistinguishable** on ``TimezoneFinder.timezone_at()`` over uniformly random points (no difference).
 
-**The C extension is 34.4x faster than pure Python** on ``TimezoneFinder.timezone_at()`` over uniformly random points.
+**The C extension is 32.2x faster than pure Python** on ``TimezoneFinder.timezone_at()`` over uniformly random points.
 
-*Measured on Linux x86_64, AMD EPYC 9V45 96-Core Processor @ 2.5961 GHz, Python 3.13.17, across 2 environments on one machine.*
+*Measured on Linux x86_64, AMD EPYC 9V74 80-Core Processor @ 3.6926 GHz, Python 3.13.18, across 2 environments on one machine.*
 
 The three point-in-polygon implementations, measured against each other rather than across commits. ``timezonefinder/utils.py`` binds one of them at import time, so which one a process runs is decided by its environment: the C extension wherever it loaded, the Numba-compiled function where it did not and ``numba`` is importable, and the plain Python function where neither is available. The rows below are therefore measured by rebinding the kernel rather than by installing a different environment. See :doc:`benchmarking_methodology`.
 
@@ -53,19 +53,19 @@ Numba JIT against the C extension
      - Result
      - Rounds Numba JIT won
    * - small polygons
-     - 928µs
-     - 1.44ms
-     - The C extension is 1.56x faster
+     - 1.33ms
+     - 2.00ms
+     - The C extension is 1.50x faster
      - 0 of 61
    * - medium polygons
-     - 1.02ms
-     - 1.57ms
-     - The C extension is 1.54x faster
+     - 1.44ms
+     - 2.19ms
+     - The C extension is 1.53x faster
      - 0 of 61
    * - large polygons
-     - 1.61ms
-     - 2.78ms
-     - The C extension is 1.73x faster
+     - 2.32ms
+     - 3.74ms
+     - The C extension is 1.61x faster
      - 0 of 61
 
 
@@ -86,19 +86,19 @@ pure Python against the C extension
      - Result
      - Rounds pure Python won
    * - small polygons
-     - 919µs
-     - 2.93ms
-     - The C extension is 3.19x faster
+     - 1.32ms
+     - 3.86ms
+     - The C extension is 2.92x faster
      - 0 of 15
    * - medium polygons
-     - 1.12ms
-     - 73.7ms
-     - The C extension is 65.7x faster
+     - 1.52ms
+     - 99.5ms
+     - The C extension is 65.6x faster
      - 0 of 15
    * - large polygons
-     - 1.86ms
-     - 242ms
-     - The C extension is 130x faster
+     - 2.38ms
+     - 341ms
+     - The C extension is 144x faster
      - 0 of 15
 
 
@@ -127,20 +127,20 @@ Numba JIT against the C extension
      - Result
      - Rounds Numba JIT won
    * - random points
-     - 1.61ms
-     - 1.66ms
-     - The C extension is 1.03x faster
-     - 4 of 61
-   * - unique-shortcut points
-     - 1.37ms
-     - 1.37ms
+     - 2.44ms
+     - 2.49ms
      - no difference
-     - 34 of 61
+     - 30 of 61
+   * - unique-shortcut points
+     - 2.04ms
+     - 2.02ms
+     - unresolved
+     - 41 of 61
    * - ambiguous-shortcut points
-     - 8.01ms
-     - 9.12ms
-     - The C extension is 1.14x faster
-     - 3 of 61
+     - 11.8ms
+     - 13.1ms
+     - The C extension is 1.11x faster
+     - 1 of 61
 
 
 
@@ -160,19 +160,19 @@ pure Python against the C extension
      - Result
      - Rounds pure Python won
    * - random points
-     - 1.66ms
-     - 57.3ms
-     - The C extension is 34.4x faster
+     - 2.43ms
+     - 78.1ms
+     - The C extension is 32.2x faster
      - 0 of 15
    * - unique-shortcut points
-     - 1.40ms
-     - 1.40ms
-     - unresolved
-     - 10 of 15
+     - 1.98ms
+     - 1.99ms
+     - no difference
+     - 8 of 15
    * - ambiguous-shortcut points
-     - 7.92ms
-     - 2.02s
-     - The C extension is 255x faster
+     - 12.1ms
+     - 2.69s
+     - The C extension is 223x faster
      - 0 of 15
 
 
@@ -202,19 +202,19 @@ Resident memory
    * - added by ``import timezonefinder``
      - 4.64 MiB
      - 4.70 MiB
-     - +56.0 KiB
+     - +64.0 KiB
    * - added by ``TimezoneFinder()``
-     - 25.7 MiB
-     - 25.7 MiB
-     - -16.0 KiB
+     - 28.0 MiB
+     - 28.0 MiB
+     - +12.0 KiB
    * - added by the first query
-     - 2.00 MiB
-     - 2.02 MiB
-     - +16.0 KiB
-   * - **the whole process, once the first answer is out**
-     - 45.4 MiB
-     - 45.4 MiB
+     - 80.0 KiB
+     - 80.0 KiB
      - 0 B
+   * - **the whole process, once the first answer is out**
+     - 45.8 MiB
+     - 45.8 MiB
+     - -32.0 KiB
 
 
 Every row but the last is what that step added; the last is the whole process, which is the figure a container memory limit is set against. The difference is the Numba and ``llvmlite`` import plus the code it compiles, and it is paid per process - a worker pool pays it once per worker, and it does not shrink for ``TimezoneFinderL`` or for the memory-mapped default mode, because it is not boundary data (:doc:`benchmark_results_memory` measures that part).
@@ -235,21 +235,21 @@ Time to the first answer
      - With Numba
      - Cost of the extra
    * - ``import timezonefinder``
-     - 19.5ms
-     - 20.9ms
-     - +1.38ms
+     - 27.8ms
+     - 27.5ms
+     - -357µs
    * - ``TimezoneFinder()``
-     - 74.1ms
-     - 72.9ms
-     - -1.27ms
+     - 95.2ms
+     - 95.5ms
+     - +269µs
    * - the first query
-     - 61.6µs
-     - 69.2µs
-     - +7.56µs
+     - 73.7µs
+     - 65.7µs
+     - -7.99µs
    * - **the whole way to the first answer**
-     - 93.7ms
-     - 93.8ms
-     - +114µs
+     - 123ms
+     - 123ms
+     - -96.4µs
 
 
 Where there is a compilation at all it lands in the construction row rather than in the query one: ``timezonefinder/utils_numba.py`` declares eager signatures, so the kernels are compiled when that module is first imported, which constructing a finder triggers on an installation without the C extension. Numba caches that output on disk beside the installed package, so the figures here are the steady state - the median over repetitions discards the one process that compiled - and the *first* process in a fresh environment pays more. Where the installed package directory is read-only or thrown away between runs, every process pays it. Later queries are what the tables above measure; this is what a process pays before the first of them, and a short-lived process or a cold-started function pays it per invocation.
@@ -279,20 +279,20 @@ The kernel a lookup reaches
      - Spread
      - Within 3 %
    * - small
-     - 928µs
-     - 919µs
-     - 1.0 %
+     - 1.33ms
+     - 1.32ms
+     - 0.5 %
      - yes
    * - medium
-     - 1.02ms
-     - 1.12ms
-     - 10.3 %
+     - 1.44ms
+     - 1.52ms
+     - 5.6 %
      - **no**
    * - large
-     - 1.61ms
-     - 1.86ms
-     - 15.6 %
-     - **no**
+     - 2.32ms
+     - 2.38ms
+     - 2.4 %
+     - yes
 
 
 
@@ -312,19 +312,19 @@ What a caller actually pays
      - Spread
      - Within 3 %
    * - random
-     - 1.61ms
-     - 1.66ms
-     - 3.6 %
-     - **no**
+     - 2.44ms
+     - 2.43ms
+     - 0.5 %
+     - yes
    * - unique shortcut
-     - 1.37ms
-     - 1.40ms
-     - 2.7 %
+     - 2.04ms
+     - 1.98ms
+     - 3.0 %
      - yes
    * - ambiguous shortcut
-     - 8.01ms
-     - 7.92ms
-     - 1.1 %
+     - 11.8ms
+     - 12.1ms
+     - 2.5 %
      - yes
 
 
