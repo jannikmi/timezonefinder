@@ -2,8 +2,8 @@
 
 """Render and assemble an unreleased changelog section from fragments.
 
-Every non-exempt change used to edit one file at one place, and internal
-changes all appended at the same ``Internal:`` boundary. That made the
+Every change with an entry used to edit one file at one place, appending at the
+same group boundaries. That made the
 unreleased section the repository's last routine cross-change merge hotspot:
 independently authored work contends on a release artifact whose curation is
 needed once, at release time, and not before.
@@ -38,7 +38,6 @@ CATEGORIES: Final[tuple[str, ...]] = (
     "changed",
     "bug-fixes",
     "documentation",
-    "internal",
 )
 CATEGORY_HEADINGS: Final[dict[str, str]] = {
     category: category.replace("-", " ").capitalize() + ":" for category in CATEGORIES
@@ -292,7 +291,7 @@ def _append_bullets(block: list[str], bullets: list[str]) -> list[str]:
     trimmed = list(block)
     while trimmed and not trimmed[-1].strip():
         trimmed.pop()
-    # a bullet list follows a heading-like line (``Internal:``) after a blank
+    # a bullet list follows a heading-like line (``Changed:``) after a blank
     # line, and follows another bullet immediately
     if trimmed and not trimmed[-1].startswith("* "):
         trimmed.append("")
