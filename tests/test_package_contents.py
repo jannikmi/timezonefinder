@@ -105,7 +105,7 @@ UNWANTED_CODE_DIST_PATTERNS = {
     ".mailmap",
     ".pre-commit-config.yaml",
     "CHANGELOG*",
-    # unreleased changelog fragments, consumed into CHANGELOG.rst by the release
+    # unreleased changelog fragments, consumed into CHANGELOG.md by the release
     "changelog.d/",
     "CODE_OF_CONDUCT.md",
     "CONTRIBUTING.*",

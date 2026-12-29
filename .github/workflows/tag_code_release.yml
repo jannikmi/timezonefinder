@@ -88,7 +88,8 @@ jobs:
             echo "tag=" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          heading=$(grep -m1 -E '^[0-9X]+\.[0-9X]+\.[0-9X]+ \(' CHANGELOG.rst)
+          heading=$(grep -m1 -E '^## [0-9X]+\.[0-9X]+\.[0-9X]+ \(' CHANGELOG.md)
+          heading=${heading#'## '}
           if [[ "$heading" != "$version ("* || "$heading" == *unreleased* ]]; then
             echo "::error::the version moved to $version, but the top changelog" \
               "section is '$heading' - a release commit dates its own section"
