@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798555657483,
+  "lastUpdate": 1798556864797,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "acc7c4d94a0d11667cead7b562d328e93570671b",
-          "message": "Require trade-offs to be surfaced in planning and validated by measurement (#568)\n\nCoding agents were finding critical trade-offs while implementing, where the\nsame trade-off named during discovery would have ruled the option out for free.\n\nAdds contributing/development/trade-off-surfacing-and-validation.md: name the\nlosing side of each axis before proposing work, kill options a project\nconstraint or the API contract already forbids, fix the deciding number and its\nthreshold before implementing, escalate an unmeasurable-but-expensive choice as\na briefed decision, and validate the traded-away side with paired evidence at\nimplementation time.\n\nRoutes it from a new planning row and the performance row in CONTRIBUTING.md,\nthe core contract, and both the ranking and final-gate steps of the improvement\npass.\n\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>",
-          "timestamp": "2026-08-30T23:49:08+02:00",
-          "tree_id": "2bfd5c61cd860e164dcafdd98af5e45fc68ca4af",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/acc7c4d94a0d11667cead7b562d328e93570671b"
-        },
-        "date": 1788126599715,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 549170.412192119,
-            "range": "± 36330",
-            "extra": "min of 152 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.5941 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 1044497.2542241426,
-            "range": "± 27826",
-            "extra": "min of 333 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.5941 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 99547.37401792144,
-            "range": "± 2140",
-            "extra": "min of 50 round(s) on AMD EPYC 9V45 96-Core Processor @ 4.5941 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20700,6 +20655,93 @@ window.BENCHMARK_DATA = {
             "range": "± 7361",
             "unit": "lookups/sec",
             "extra": "min of 95 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.5791 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "46214709debe1caf1e677aa6aa77cb8b32bc2e0d",
+          "message": "Convert the changelog and its fragments to Markdown (#838)\n\nRename CHANGELOG.rst to CHANGELOG.md, take .md fragments, and update the\nassembler, release tagging and docs include to match. The docs site\nincludes the file through myst-parser. Retires DOC-8.\n\n\nClaude-Session: https://claude.ai/code/session_01XJqV77yWCCDXL3n1vCM9qa\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T16:06:30+01:00",
+          "tree_id": "98035bec77149e42a7a1bc31b1f9595b4607fef2",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/46214709debe1caf1e677aa6aa77cb8b32bc2e0d"
+        },
+        "date": 1798556861194,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 1311251.8521484185,
+            "range": "± 87149",
+            "unit": "lookups/sec",
+            "extra": "min of 409 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8289 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 1615098.71806973,
+            "range": "± 18146",
+            "unit": "lookups/sec",
+            "extra": "min of 565 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8289 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 272188.3299360981,
+            "range": "± 2734",
+            "unit": "lookups/sec",
+            "extra": "min of 86 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8289 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 7444286.9566375865,
+            "range": "± 233371",
+            "unit": "lookups/sec",
+            "extra": "min of 1351 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8289 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 61267001.59656036,
+            "range": "± 4220835",
+            "unit": "lookups/sec",
+            "extra": "min of 9062 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8289 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 347165.9524071869,
+            "range": "± 7303",
+            "unit": "lookups/sec",
+            "extra": "min of 104 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8289 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 7076980.563698938,
+            "range": "± 319376",
+            "unit": "lookups/sec",
+            "extra": "min of 1432 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8289 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 43878894.24663788,
+            "range": "± 2651172",
+            "unit": "lookups/sec",
+            "extra": "min of 7985 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8289 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 345945.53903968656,
+            "range": "± 4743",
+            "unit": "lookups/sec",
+            "extra": "min of 103 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8289 GHz"
           }
         ]
       }
