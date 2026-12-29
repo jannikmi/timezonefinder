@@ -20,4 +20,4 @@ Everything else gets **no fragment**: CI, tests, refactors, developer and releas
 
 ## Filing it
 
-Add a fragment as [`changelog.d/README.md`](../../changelog.d/README.md) describes, never a direct edit of `CHANGELOG.rst`. Historical release sections keep their form.
+Add a fragment as [`changelog.d/README.md`](../../changelog.d/README.md) describes, never a direct edit of `CHANGELOG.rst`.
