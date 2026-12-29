@@ -58,7 +58,7 @@ uv run python -m scripts.changelog_fragments --check --require-consumed
 
 A surviving fragment is a change that ships with no entry and no way to notice, since `changelog.d/` is pruned from the distribution. `make release` and the `release` job run the same check ahead of the first irreversible step (`tests/test_release_workflows.py` asserts the ordering); running it here finds the problem while the version is still spendable.
 
-Curate the grouped section as atomic changes: split independent outcomes, merge duplicates, remove performance claims and process history, and retain compatibility trade-offs. Correct a misfiled fragment, but do not re-sort the section. Compare every commit since the newest tag with the section and add missing non-exempt changes without inventing behavior. Show the changelog diff before selecting the version level so the evidence and the decision are reviewed together.
+Curate the grouped section for a reader skimming it, by the [changelog policy](../development/changelog-and-release-note-policy.md): delete entries no user would act on or notice, cut each to one sentence, merge duplicates and refile misplaced ones. Compare the commits since the newest tag with the section and add only what that policy requires, without inventing behavior. Show the changelog diff before selecting the version level.
 
 Compute patch, minor, and major candidates with `uv version --bump <level> --dry-run`. **The curated section's groups decide the level**; how large or visible a change seems does not:
 
@@ -66,7 +66,7 @@ Compute patch, minor, and major candidates with `uv version --bump <level> --dry
 |---|---|
 | major | any `Breaking changes:` bullet |
 | minor | otherwise, any `New features:` or `Changed:` bullet |
-| patch | only `Bug fixes:`, `Documentation:` and `Internal:` bullets |
+| patch | only `Bug fixes:` and `Documentation:` bullets |
 
 A level that looks wrong means a misfiled bullet: refile it by the [changelog policy](../development/changelog-and-release-note-policy.md), or keep the level. A data-only boundary release is outside this workflow. If the invocation names a level, use it, and state when the table requires a different one.
 

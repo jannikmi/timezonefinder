@@ -37,9 +37,9 @@ FROZEN_CHANGELOG = textwrap.dedent(
 
     * a bullet curated before the fragments arrived
 
-    Internal:
+    Documentation:
 
-    * an internal bullet curated before the fragments arrived
+    * a documentation bullet curated before the fragments arrived
 
 
     9.0.0 (2026-09-02)
@@ -102,13 +102,13 @@ def write(root, category, name, text):
 class TestLoading:
     def test_the_directory_classifies_the_bullet(self, fragment_dir):
         write(fragment_dir, "new-features", "visible", "a user-visible change")
-        write(fragment_dir, "internal", "tooling", "a development-only change")
+        write(fragment_dir, "documentation", "guide", "a documented change")
 
         fragments = load_fragments(fragment_dir)
 
         assert [(f.category, f.text) for f in fragments] == [
             ("new-features", "a user-visible change"),
-            ("internal", "a development-only change"),
+            ("documentation", "a documented change"),
         ]
 
     def test_ordering_is_deterministic_and_independent_of_the_filesystem(
@@ -116,7 +116,7 @@ class TestLoading:
     ):
         for name in ("zulu", "alpha", "mike"):
             write(fragment_dir, "bug-fixes", name, f"the {name} change")
-        write(fragment_dir, "internal", "alpha-internal", "an internal change")
+        write(fragment_dir, "documentation", "alpha-docs", "a docs change")
 
         fragments = load_fragments(fragment_dir)
 
@@ -124,10 +124,10 @@ class TestLoading:
             "alpha",
             "mike",
             "zulu",
-            "alpha-internal",
+            "alpha-docs",
         ]
-        # bug fixes before internal, whatever the names sort to
-        assert [f.category for f in fragments] == ["bug-fixes"] * 3 + ["internal"]
+        # bug fixes before documentation, whatever the names sort to
+        assert [f.category for f in fragments] == ["bug-fixes"] * 3 + ["documentation"]
 
     def test_an_absent_root_holds_no_fragments(self, tmp_path):
         assert load_fragments(tmp_path / "nothing-here") == []
@@ -195,7 +195,7 @@ class TestLoading:
 
     def test_one_slug_may_not_be_filed_under_multiple_categories(self, fragment_dir):
         write(fragment_dir, "breaking-changes", "same-change", "breaking change")
-        write(fragment_dir, "internal", "same-change", "described for contributors")
+        write(fragment_dir, "documentation", "same-change", "described for readers")
 
         with pytest.raises(FragmentError, match="name the same change"):
             load_fragments(fragment_dir)
@@ -204,20 +204,20 @@ class TestLoading:
 class TestAssembly:
     def test_fragments_land_in_the_list_their_directory_names(self, fragment_dir):
         write(fragment_dir, "new-features", "visible", "a user-visible change")
-        write(fragment_dir, "internal", "tooling", "a development-only change")
+        write(fragment_dir, "documentation", "guide", "a documented change")
 
         assembled = assemble(FROZEN_CHANGELOG, load_fragments(fragment_dir))
 
         unreleased, released = assembled.split("9.0.0 (2026-09-02)")
-        main, internal = unreleased.split("Internal:")
+        main, docs = unreleased.split("Documentation:")
         assert "New features:\n\n* a user-visible change" in main
-        assert "* a development-only change" in internal
-        assert "* a user-visible change" not in internal
+        assert "* a documented change" in docs
+        assert "* a user-visible change" not in docs
 
     def test_assembling_leaves_every_existing_line_byte_identical(self, fragment_dir):
         """The migration property: a frozen baseline is appended to, not rewritten."""
         write(fragment_dir, "new-features", "visible", "a user-visible change")
-        write(fragment_dir, "internal", "tooling", "a development-only change")
+        write(fragment_dir, "documentation", "guide", "a documented change")
 
         assembled = assemble(FROZEN_CHANGELOG, load_fragments(fragment_dir))
 
@@ -240,15 +240,15 @@ class TestAssembly:
             released == FROZEN_CHANGELOG[FROZEN_CHANGELOG.index("9.0.0 (2026-09-02)") :]
         )
 
-    def test_an_internal_group_is_created_when_the_section_has_none(self, fragment_dir):
-        write(fragment_dir, "internal", "tooling", "a development-only change")
+    def test_a_missing_group_is_created_when_the_section_has_none(self, fragment_dir):
+        write(fragment_dir, "documentation", "guide", "a documented change")
 
         assembled = assemble(EMPTY_UNRELEASED, load_fragments(fragment_dir))
 
-        assert "Internal:\n\n* a development-only change" in assembled
-        assert assembled.count("Internal:") == 1
+        assert "Documentation:\n\n* a documented change" in assembled
+        assert assembled.count("Documentation:") == 1
 
-    def test_an_empty_section_takes_feature_bullets_without_an_internal_group(
+    def test_an_empty_section_takes_feature_bullets_without_a_documentation_group(
         self, fragment_dir
     ):
         write(fragment_dir, "new-features", "visible", "a user-visible change")
@@ -256,7 +256,7 @@ class TestAssembly:
         assembled = assemble(EMPTY_UNRELEASED, load_fragments(fragment_dir))
 
         assert "New features:\n\n* a user-visible change" in assembled
-        assert "Internal:" not in assembled
+        assert "Documentation:" not in assembled
 
     def test_a_pending_section_is_generated_when_fragments_exist(self, fragment_dir):
         write(fragment_dir, "new-features", "visible", "a user-visible change")
@@ -309,7 +309,6 @@ class TestAssembly:
                 "Changed:",
                 "Bug fixes:",
                 "Documentation:",
-                "Internal:",
             )
         ]
         assert positions == sorted(positions)
@@ -333,7 +332,9 @@ class TestPreview:
         preview = _preview([], FROZEN_CHANGELOG)
 
         assert "* a bullet curated before the fragments arrived" in preview
-        assert "* an internal bullet curated before the fragments arrived" in preview
+        assert (
+            "* a documentation bullet curated before the fragments arrived" in preview
+        )
 
     def test_the_preview_stops_at_the_unreleased_section(self):
         preview = _preview([], FROZEN_CHANGELOG)
@@ -360,11 +361,13 @@ class TestPreview:
 def test_render_bullets_adds_the_marker_the_fragment_may_not_carry():
     fragments = [
         Fragment("changed", FRAGMENT_ROOT / "changed" / "a.rst", "a change"),
-        Fragment("internal", FRAGMENT_ROOT / "internal" / "b.rst", "another change"),
+        Fragment(
+            "documentation", FRAGMENT_ROOT / "documentation" / "b.rst", "another change"
+        ),
     ]
 
     assert render_bullets(fragments, "changed") == ["* a change"]
-    assert render_bullets(fragments, "internal") == ["* another change"]
+    assert render_bullets(fragments, "documentation") == ["* another change"]
 
 
 def test_the_committed_fragments_are_sound():
