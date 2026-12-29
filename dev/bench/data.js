@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798449501224,
+  "lastUpdate": 1798551041866,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "23eb2343ca685aa938854e20ed74cf124e2653ba",
-          "message": "Document exact-boundary lookup semantics (#560)\n\n* Document exact-boundary lookup semantics (BUG-5)\n\n* Retire the shipped BUG-5 register item",
-          "timestamp": "2026-08-29T23:29:39+02:00",
-          "tree_id": "e2a2cb50dc9b166f9dbd387bb3aa5d20eb6a38b9",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/23eb2343ca685aa938854e20ed74cf124e2653ba"
-        },
-        "date": 1788039027116,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 392820.25142275606,
-            "range": "± 4242",
-            "extra": "min of 114 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5945 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 773257.1788412669,
-            "range": "± 19604",
-            "extra": "min of 283 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5945 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 74846.2657700922,
-            "range": "± 588",
-            "extra": "min of 50 round(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.5945 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20490,6 +20445,93 @@ window.BENCHMARK_DATA = {
             "range": "± 3222",
             "unit": "lookups/sec",
             "extra": "min of 83 round(s) on AMD EPYC 7763 64-Core Processor @ 3.4357 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f7716265b2f491b538c1ae13b5eab94494477ed5",
+          "message": "paper: correct the claims on random-point agreement and test coverage (#833)\n\nClaude-Session: https://claude.ai/code/session_01XJqV786mWcGKWaTLhKVmZJ\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T14:29:24+01:00",
+          "tree_id": "e20554be5adbd0267ec0cc6204162206aa25f2f9",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/f7716265b2f491b538c1ae13b5eab94494477ed5"
+        },
+        "date": 1798551039642,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 1302915.978075658,
+            "range": "± 13973",
+            "unit": "lookups/sec",
+            "extra": "min of 398 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8414 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 1589067.2175362671,
+            "range": "± 41057",
+            "unit": "lookups/sec",
+            "extra": "min of 553 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8414 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 266782.74205922516,
+            "range": "± 3301",
+            "unit": "lookups/sec",
+            "extra": "min of 86 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8414 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 7423287.744344033,
+            "range": "± 219708",
+            "unit": "lookups/sec",
+            "extra": "min of 1160 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8414 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 60944394.332750216,
+            "range": "± 5112458",
+            "unit": "lookups/sec",
+            "extra": "min of 8081 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8414 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 343702.94277097593,
+            "range": "± 6226",
+            "unit": "lookups/sec",
+            "extra": "min of 101 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8414 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 6951782.437063972,
+            "range": "± 557869",
+            "unit": "lookups/sec",
+            "extra": "min of 1577 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8414 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 43322300.59022907,
+            "range": "± 7278876",
+            "unit": "lookups/sec",
+            "extra": "min of 7458 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8414 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 330717.9277685568,
+            "range": "± 8511",
+            "unit": "lookups/sec",
+            "extra": "min of 98 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8414 GHz"
           }
         ]
       }
