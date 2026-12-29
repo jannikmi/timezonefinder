@@ -269,9 +269,8 @@ How much this amounts to in practice was measured when the cells changed, over e
 boundary vertex - the densest probe of these two cases there is, since a vertex is where slivers
 and overlaps live. The answer was a double-digit number of moved answers out of millions of
 vertices, almost all of the first kind, and none at all over a large area-weighted random sample
-or over the dataset's two best-known overlap regions. The changelog entry for that release
-carries the counts; this page is about which answers can move and why, not about how many did
-once.
+or over the dataset's two best-known overlap regions. This page is about which answers can move
+and why, not about how many did once.
 
 Note how such a change reaches you. The ordering optimizer and the shortcut builder live in the
 code repository (``scripts/``) but their *output* ships in ``timezonefinder-data``, so an
