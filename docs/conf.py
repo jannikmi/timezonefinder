@@ -55,6 +55,7 @@ print("release version:", release)
 extensions = [
     "sphinx.ext.autodoc",  # automatically document with docstring
     "sphinx.ext.viewcode",
+    "myst_parser",  # CHANGELOG.md, included by 6_changelog.rst
     # 'sphinx.ext.intersphinx', # to auto  link to other online documentations
 ]
 

@@ -1,7 +1,7 @@
 """The fragment layer must never lose a bullet or reorder a released one.
 
 ``scripts/changelog_fragments.py`` sits between every non-exempt change and the
-published ``CHANGELOG.rst``. A fragment it silently skips is a change that
+published ``CHANGELOG.md``. A fragment it silently skips is a change that
 reaches a release with no entry, and an assembly that rewrites text below the
 unreleased heading is a released version being edited after the fact - neither
 announces itself in a diff anybody reads.
@@ -24,14 +24,9 @@ from scripts.changelog_fragments import (
 
 FROZEN_CHANGELOG = textwrap.dedent(
     """\
-    =========
-    Changelog
-    =========
+    # Changelog
 
-
-
-    X.X.X (unreleased)
-    ------------------
+    ## X.X.X (unreleased)
 
     Changed:
 
@@ -42,8 +37,7 @@ FROZEN_CHANGELOG = textwrap.dedent(
     * a documentation bullet curated before the fragments arrived
 
 
-    9.0.0 (2026-09-02)
-    ------------------
+    ## 9.0.0 (2026-09-02)
 
     * the released text, which nothing here may touch
     """
@@ -51,18 +45,12 @@ FROZEN_CHANGELOG = textwrap.dedent(
 
 EMPTY_UNRELEASED = textwrap.dedent(
     """\
-    =========
-    Changelog
-    =========
+    # Changelog
+
+    ## X.X.X (unreleased)
 
 
-
-    X.X.X (unreleased)
-    ------------------
-
-
-    9.0.0 (2026-09-02)
-    ------------------
+    ## 9.0.0 (2026-09-02)
 
     * the released text, which nothing here may touch
     """
@@ -70,12 +58,9 @@ EMPTY_UNRELEASED = textwrap.dedent(
 
 RELEASED_ONLY = textwrap.dedent(
     """\
-    =========
-    Changelog
-    =========
+    # Changelog
 
-    9.0.0 (2026-09-02)
-    ------------------
+    ## 9.0.0 (2026-09-02)
 
     * the released text, which nothing here may touch
     """
@@ -94,7 +79,7 @@ def fragment_dir(tmp_path):
 
 
 def write(root, category, name, text):
-    path = root / category / f"{name}.rst"
+    path = root / category / f"{name}.md"
     path.write_text(text, encoding="utf-8")
     return path
 
@@ -175,14 +160,16 @@ class TestLoading:
             "a-perfectly-fine-slug-2"
         ]
 
-    def test_a_fragment_that_is_not_rst_is_refused(self, fragment_dir):
-        (fragment_dir / "changed" / "notes.md").write_text("a change", encoding="utf-8")
+    def test_a_fragment_that_is_not_markdown_is_refused(self, fragment_dir):
+        (fragment_dir / "changed" / "notes.rst").write_text(
+            "a change", encoding="utf-8"
+        )
 
-        with pytest.raises(FragmentError, match="must end in .rst"):
+        with pytest.raises(FragmentError, match="must end in .md"):
             load_fragments(fragment_dir)
 
     def test_an_unclassified_fragment_is_refused(self, fragment_dir):
-        (fragment_dir / "loose.rst").write_text("a change", encoding="utf-8")
+        (fragment_dir / "loose.md").write_text("a change", encoding="utf-8")
 
         with pytest.raises(FragmentError, match="unclassified fragment"):
             load_fragments(fragment_dir)
@@ -263,9 +250,7 @@ class TestAssembly:
 
         assembled = assemble(RELEASED_ONLY, load_fragments(fragment_dir))
 
-        assert assembled.startswith(
-            "=========\nChangelog\n=========\n\nX.X.X (unreleased)"
-        )
+        assert assembled.startswith("# Changelog\n\n## X.X.X (unreleased)")
         assert "New features:\n\n* a user-visible change" in assembled
         assert assembled.index("X.X.X (unreleased)") < assembled.index("9.0.0")
 
@@ -275,19 +260,19 @@ class TestAssembly:
     def test_a_malformed_existing_pending_heading_is_refused(self, fragment_dir):
         write(fragment_dir, "changed", "visible", "a user-visible change")
         malformed = RELEASED_ONLY.replace(
-            "9.0.0 (2026-09-02)\n------------------",
-            "X.X.X (unreleased)\nnot-an-underline",
+            "## 9.0.0 (2026-09-02)",
+            "### X.X.X (unreleased)",
         )
 
         with pytest.raises(FragmentError, match="malformed 'X.X.X \\(unreleased\\)'"):
             assemble(malformed, load_fragments(fragment_dir))
 
-    def test_the_result_is_valid_rst_the_next_assembly_can_read(self, fragment_dir):
+    def test_the_result_is_what_the_next_assembly_can_read(self, fragment_dir):
         """Assembly is repeatable: its own output is a legal input."""
         write(fragment_dir, "changed", "first", "the first change")
         once = assemble(EMPTY_UNRELEASED, load_fragments(fragment_dir))
 
-        (fragment_dir / "changed" / "first.rst").unlink()
+        (fragment_dir / "changed" / "first.md").unlink()
         write(fragment_dir, "changed", "second", "the second change")
         twice = assemble(once, load_fragments(fragment_dir))
 
@@ -339,7 +324,7 @@ class TestPreview:
     def test_the_preview_stops_at_the_unreleased_section(self):
         preview = _preview([], FROZEN_CHANGELOG)
 
-        assert preview.startswith("X.X.X (unreleased)\n------------------")
+        assert preview.startswith("## X.X.X (unreleased)\n")
         assert "9.0.0" not in preview
         assert "the released text" not in preview
 
@@ -350,7 +335,7 @@ class TestPreview:
 
         preview = _preview(load_fragments(fragment_dir), RELEASED_ONLY)
 
-        assert preview.startswith("X.X.X (unreleased)\n------------------")
+        assert preview.startswith("## X.X.X (unreleased)\n")
         assert "Changed:\n\n* a newly filed change" in preview
         assert "9.0.0" not in preview
 
@@ -360,9 +345,9 @@ class TestPreview:
 
 def test_render_bullets_adds_the_marker_the_fragment_may_not_carry():
     fragments = [
-        Fragment("changed", FRAGMENT_ROOT / "changed" / "a.rst", "a change"),
+        Fragment("changed", FRAGMENT_ROOT / "changed" / "a.md", "a change"),
         Fragment(
-            "documentation", FRAGMENT_ROOT / "documentation" / "b.rst", "another change"
+            "documentation", FRAGMENT_ROOT / "documentation" / "b.md", "another change"
         ),
     ]
 
@@ -373,9 +358,9 @@ def test_render_bullets_adds_the_marker_the_fragment_may_not_carry():
 def test_the_committed_fragments_are_sound():
     """The gate this repository runs: every filed fragment must assemble."""
     fragments = load_fragments()
-    changelog = (FRAGMENT_ROOT.parent / "CHANGELOG.rst").read_text(encoding="utf-8")
+    changelog = (FRAGMENT_ROOT.parent / "CHANGELOG.md").read_text(encoding="utf-8")
 
     assembled = assemble(changelog, fragments)
-    assert assembled.startswith("=========\nChangelog\n=========")
+    assert assembled.startswith("# Changelog\n")
     for fragment in fragments:
         assert f"* {fragment.text}" in assembled
