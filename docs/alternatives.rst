@@ -155,7 +155,7 @@ difference is in what they do with that dataset's geometry.
 Border accuracy
 ~~~~~~~~~~~~~~~
 
-What the simplification costs is measured, at stated distances from a border rather than over uniform points, where the two packages never disagree. Within metres of a border the two packages differ on most sampled land-zone border locations, and the disagreement stops at about a hundred metres, the maximum displacement ``tzfpy``'s maintainer states for its simplification. :doc:`border_accuracy_vs_tzfpy` has the chart, the tables and every disagreement found beyond that distance.
+What the simplification costs is measured, at stated distances from a border rather than over uniform points, where the two packages disagree only where zones overlap and each applies its own rule. Within metres of a border the two packages differ on most sampled land-zone border locations, and the disagreement stops at about a hundred metres, the maximum displacement ``tzfpy``'s maintainer states for its simplification. :doc:`border_accuracy_vs_tzfpy` has the chart, the tables and every disagreement found beyond that distance.
 
 When to choose which package
 ----------------------------

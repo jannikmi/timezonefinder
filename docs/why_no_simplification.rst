@@ -37,7 +37,7 @@ Context: where a lookup can be wrong
 A coordinate far from every border has one possible answer, and any representation of the
 boundaries returns it. This is why "we tested it on random points and it agrees" says nothing.
 A uniformly drawn coordinate is usually hundreds of kilometres from the nearest border.
-:doc:`border_accuracy_vs_tzfpy` found that a uniform global sample produces no disagreement at all between
+:doc:`border_accuracy_vs_tzfpy` found that, overlapping zones aside, a uniform global sample produces no disagreement at all between
 this package and a simplified one.
 
 All of the uncertainty sits in a thin band along the borders. Accuracy there is the product.

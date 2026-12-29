@@ -9,8 +9,9 @@ How often this package and the PyPI build of `tzfpy <https://github.com/ringsatu
 .. note::
 
    **What the simplification costs is not small where it matters.**
-   Run both packages over a uniform sample of the globe and they never disagree - which is true and
-   says nothing, because a uniformly drawn coordinate is hundreds of kilometres from the nearest
+   Run both packages over a uniform sample of the globe and they disagree only where zones overlap
+   and each applies its own rule (27 of 10,000 points) - which is true and says nothing about the
+   simplification, because a uniformly drawn coordinate is hundreds of kilometres from the nearest
    border. So ``scripts/measure_tzfpy_agreement.py`` (``make tzfpy-agreement``) asks the question at
    a *stated distance from a border* instead. Its primary measure draws border locations uniformly
    by length, verifies a probe on each side, and asks whether either answer differs; the secondary
