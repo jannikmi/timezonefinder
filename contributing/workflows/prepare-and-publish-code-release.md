@@ -60,15 +60,15 @@ A surviving fragment is a change that ships with no entry and no way to notice, 
 
 Curate the grouped section as atomic changes: split independent outcomes, merge duplicates, remove performance claims and process history, and retain compatibility trade-offs. Correct a misfiled fragment, but do not re-sort the section. Compare every commit since the newest tag with the section and add missing non-exempt changes without inventing behavior. Show the changelog diff before selecting the version level so the evidence and the decision are reviewed together.
 
-Compute patch, minor, and major candidates with `uv version --bump <level> --dry-run`. Select the strongest applicable rule:
+Compute patch, minor, and major candidates with `uv version --bump <level> --dry-run`. **The curated section's groups decide the level**; how large or visible a change seems does not:
 
-| Level | Strongest change |
+| Level | Condition |
 |---|---|
-| major | Breaks exported API, signature, or documented semantics |
-| minor | Adds public API or behavior, changes runtime dependencies or Python support, or changes a data format users compile |
-| patch | Fixes, documentation, or an internal-only section |
+| major | any `Breaking changes:` bullet |
+| minor | otherwise, any `New features:` or `Changed:` bullet |
+| patch | only `Bug fixes:`, `Documentation:` and `Internal:` bullets |
 
-Internal code and bundled formats are versioned together and are not major changes. A data-only boundary release is outside this workflow. If the invocation names a level, use it but state when the table requires a higher one.
+A level that looks wrong means a misfiled bullet: refile it by the [changelog policy](../development/changelog-and-release-note-policy.md), or keep the level. A data-only boundary release is outside this workflow. If the invocation names a level, use it, and state when the table requires a different one.
 
 Create `release/<version>`, run `uv version --bump <level>`, and replace the generated heading with the version and shell-derived date. Recompute its RST underline; do not insert an empty pending section above it. Only `CHANGELOG.rst`, `pyproject.toml`, `uv.lock`, and the consumed fragment deletions belong in the version commit.
 
