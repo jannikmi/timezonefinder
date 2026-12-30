@@ -99,7 +99,8 @@ dev = [
     "mypy",
     "rstcheck",
     "isort",
-    # see .pre-commit-config.yaml: held with the hook rev so the two agree
+    # see .pre-commit-config.yaml: held with the hook rev, and the doccmd hook's
+    # ruff pin, so they agree
     "ruff<0.18",
     "cibuildwheel",
 ]

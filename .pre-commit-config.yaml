@@ -43,10 +43,16 @@ repos:
             args: [ --fix ]
           - id: ruff-format
 
-    -   repo: https://github.com/asottile/blacken-docs
-        rev: 1.21.0
-        hooks:
-            -   id: blacken-docs
+    - repo: https://github.com/adamtheturtle/doccmd-pre-commit
+      rev: v2026.12.10
+      hooks:
+          # formats the Python code blocks in the documentation
+          - id: doccmd
+            args: [ --language=python, --no-pad-file, "--command=ruff format" ]
+            # keep in sync with the version of the ruff hook above
+            additional_dependencies: [ ruff==0.17.8 ]
+            # paper/references quotes code from third-party publications verbatim
+            exclude: ^paper/
 
     -   repo: https://github.com/myint/rstcheck
         rev: 'v6.3.1'
