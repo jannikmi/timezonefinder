@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798595635865,
+  "lastUpdate": 1798595638223,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
@@ -20802,72 +20802,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "73b613d260e5db40a80a74f2ef3c3f16e5915711",
-          "message": "A latitude block index over the boundary polygons (#563)\n\n* FMT-1: a latitude block index over the boundary polygons\n\nSplit every stored ring into blocks of POLYGON_BLOCK_SIZE vertices and record the\nlatitude range each block's edges span, so ray casting can skip whole blocks a\nhorizontal ray cannot cross. The skip is exact: the kernel flips parity only on an\nedge spanning the query latitude, and parity is a sum mod 2 over independent per-edge\npredicates, so blocks may be visited in any order or not at all.\n\nMeasured on the C extension in the default mapped mode, paired and order-alternated\nover 41 rounds and reproduced three times: -20 % per lookup on uniformly random\npoints, -42 % on on-land points, -42 % on ambiguous ones, 41 of 41 rounds each. The\npoint-in-polygon kernel goes from linear in polygon size to almost flat - 591 ns\nagainst 21,462 ns over a 46,823-vertex ring. Points answered from the H3 index alone\nare untouched, and the median does not move.\n\nBoth acceleration backends gain a blocked kernel beside the bare one, since build-time\ngeometry code and the kernel tests legitimately hold a ring with no stored index.\nPolygonArray.pip pairs each ring with its own ranges - HoleArray resolves them through\npoly_ref exactly as it resolves coordinates, because hole ids and boundary ids are two\ndense spaces and a boundary-keyed index answers with another ring's latitudes.\n\nThe polygon layout moves to version 2 and DATA_FORMAT_LAYOUT_VERSIONS with it;\nDATA_FORMAT_VERSION stays at 2, which is what the held format-2 window was for. The\nconverter also chooses each ring's stored start vertex by minimising its summed block\nspans - free here because the data is being rewritten anyway, and invisible to every\nreader.\n\nAll four report pages, the memory page and the profiler's FINDINGS are re-measured\nagainst this tree, and the timezone-finding page gains the per-query latency\ndistribution the batch suite structurally cannot express.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Retire the latitude block index item and re-point what depended on it\n\nFMT-1 shipped, so its item file and ranking row are gone. The held format-2 window\nclosed with it: DATA-BINARIES waits on the 2.x publication itself rather than on\nanother change, FMT-2 is unblocked and takes a format 3, and the batching decision\nrecords that nothing further may ride format 2.\n\nThe measurement baseline is re-anchored - an ambiguous query nearly halved, so every\nentry ranked on a share of one was ranked on a denominator that no longer exists.\n\nPERF-7 is new: a ring that fits in a single block pays for an index it can never skip\nwith, ~400 ns of a small point-in-polygon call. Recorded rather than fixed, because it\nis below what any benchmark here can resolve and a branch on the hot path is not\nsimpler than no branch.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Widen the kernels' slope arithmetic to int64_t, and fix two packaging leaks\n\n`long` is 64 bits on LP64 and 32 on LLP64, and this package ships Windows wheels -\nso the comment claiming \"int64 precision\" was wrong there, and the slope products,\nwhich need 63 bits, wrapped. Both kernels are affected; the blocked one is the more\nurgent because it is the one every lookup now reaches. int64_t is the width the\narithmetic actually requires, on every platform.\n\n`scripts/tune_block_size.py` sized the index from the wrong rings for the holes\ncollection: it walked storage positions but resolved them with `coords_of`, which\ntakes a hole id and follows poly_ref. With 756 hole ids against 27 inline rings that\nmeasured referenced boundary polygons instead. Reading through the coordinate\naccessor makes the count reproduce the shipped index exactly - 62,826 blocks.\n\nThe generated cffi wrapper is excluded from both distributions. It is gitignored now,\nso a tree where the extension was ever compiled in place would otherwise ship it, and\n`tests/test_package_contents.py` already asserts it must not - that assertion held\nonly because a fresh checkout has no such file.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Record the int64_t widening as a changelog entry and a baseline classification\n\nThe Windows overflow is user-visible - wrong answers, not slow ones - so it belongs\nin the main changelog list rather than under Internal.\n\nIt also makes the measurement baseline's freshness diff non-empty without moving a\nsingle figure: `long` and `int64_t` are the same width on the machine that took them.\nThat is what the classification log is for, so the next pass does not re-derive it or\nre-measure for nothing.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Record the ring-rotation sweep as a bounded heuristic, and refuse the exhaustive one\n\nReview caught that `best_rotation_offset` does not minimise the objective it names:\nrotating by a whole block only relabels the blocks when the block size divides the\nvertex count, and otherwise moves the ragged final block, so there are n distinct\nrotations rather than block_size of them. That is right, and the docstring, the data\nformat page and the prototype all claimed otherwise.\n\nMeasured before deciding. An exhaustive search is affordable - every rotation's span\nsum is available in O(n) from sliding-window extrema plus a recurrence, 4.4 s for the\nwhole collection against 2 s - and it finds a smaller span sum for 392 of the 602\nrings the fixtures reach, by up to ~16 %. It is refused anyway: those rings then scan\n1.0013x the edges over the real query pairs, i.e. marginally worse. The span sum is a\nproxy assuming a query latitude drawn uniformly from the ring's own range, and real\nones are not, so past a point optimising it stops tracking the goal.\n\nSo the code keeps the bounded search and now says it is bounded, the claims that it\nwas exhaustive are corrected wherever they were made, and the refusal is recorded with\nits numbers so the next reviewer does not re-raise it as a defect.\n\nThe geometry decisions file was 9 words under its budget, so this split the H3\nresolution decision out to the query-and-shortcut file it belongs in. Dangling FMT-1\nhandles left by the shipped item are rewritten to name the lasting fact.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Weight the rotation objective by block size, and search every rotation\n\nThe review's point was that the rotation search covers block_size offsets when there\nare n distinct ones. Chasing that turned up the reason it was hard to act on: the\nobjective was also wrong, and the two share a cause - the final block is ragged.\n\nExpected edges scanned is sum(size_b * span_b) / total_span. The old objective dropped\nsize_b, so a ragged block holding one edge counted exactly as much as a full block\nholding 128, and the search would inflate a real cost to shrink a negligible one.\nRings whose vertex count the block size does not divide are the common case.\n\nMeasured over edges actually scanned on the real query pairs, against what shipped:\nweighting alone 0.984x, weighting plus every rotation 0.941x - and fixing the search\nwithout fixing the weight is 1.001x, marginally worse. That is why the review's finding\nonly became actionable once the objective was right: widening a search against a wrong\nobjective finds a better answer to the wrong question.\n\nSearching all n would be quadratic done directly; it is linear in the block count with\nevery window's span computed once and each rotation a gather over those. 12 s for the\nwhole collection against 2 s, in a converter that takes about a minute. Verified\noptimal against brute force over 140 random rings.\n\nThe data is regenerated, and all four report pages, the memory page and the profiler\nFINDINGS are re-measured on it. The whole-query A/B is unchanged within noise: random\n-20.7 %, on_land -43.6 %, ambiguous -42.7 %, unique neutral. The block-size sweep still\nputs 128 at the optimum.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Re-anchor the measurement baseline onto the re-measured tree\n\nThe rotation change moved the packaged data and the profiler was re-run on it, so the\nanchor belongs at the commit carrying both. The classification log's entries are now\nall pre-anchor; they stay for the rules they record rather than for freshness, and the\nfile says so.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Condense the ring-rotation entry to the refusal and the rule\n\nIt had grown into an account of how the decision was reached - which half was found\nfirst, what was corrected after review - and the memory rules ask for the rule and its\nconsequence instead. What a future pass needs is that neither half may be simplified\naway, the one counterintuitive number that says so, and where the detail lives.\n\n340 words to 131. The mechanism, the cost and the remaining measurements were already\nin scripts/block_index.py, which now carries the matching pointer back so the refusal\nis reachable from the code a simplification would touch.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Benchmark the kernel a lookup reaches, not only the bare one\n\ndocs/benchmark_results_polygon.rst was regenerated with the rest, but the suite behind\nit still timed pt_in_poly_clang / pt_in_poly_python over a bare ring - the kernel no\nquery has taken since the block index landed. So the page kept reporting a stage that\nis linear in polygon size (1.03 us to 22.6 us across the strata) while the shipped one\nis nearly flat (641 ns to 1.49 us).\n\nThe blocked kernels are added as new benchmarks rather than replacing the old ones.\nThe bare form is still what the pure-Python fallback and the build-time geometry\nhelpers run, so it is worth tracking; and the existing six ids keep the trend history\nthat renaming them would have reset.\n\nThe page now leads with the shipped kernel and states what the index removed. Its\nsummary also surfaces the small-polygon cost recorded as PERF-7 from the other side:\non that stratum the bare kernel is 21 % faster, because a ring that fits in one block\npays for an index it can never skip with.\n\nOne caveat is stated on the page rather than left to be misread: the fixture pairs a\npoint and a polygon drawn independently, so a share of the block-filtered checks are\nrejections rather than scans. That is a floor, and the timezone-finding page is what\nsays what a query pays.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Drop the prototype's ring-rotation section, which the shipped converter superseded\n\nThe script stays: FMT-2 cites its `size` section for the frame-of-reference payload\npricing, and that section is still live evidence. Its `rotate` section is not - it\nmeasured an objective this branch replaced, summing per-block spans unweighted over a\nsearch bounded at one block, and the corrective note I first bolted onto its FINDINGS\nwas the kind of layered history contributor memory is supposed not to accumulate.\n\nSo the section and its table are gone and the two findings are folded into one that\nstates what still holds - a ring's start index is free to choose - and points at\nscripts/block_index.py for how it is now chosen and why.\n\nRegenerating the data moved the `size` figures by ~2.5 KB, so FMT-2's item and the\nprototypes README row are updated to the numbers the script now prints.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Carry the latitude comparison within a block, and narrow block_size to i4\n\nAsking whether the bare and blocked kernels are redundant turned up that the blocked\none was leaving work on the table. It recomputed both latitude comparisons per edge,\non the grounds that a skipped block breaks the adjacency the unblocked kernel's carry\ndepends on. That is true only at a block *boundary*: inside a block consecutive edges\nstill share a vertex, so only a block's first vertex needs its comparison made from\nscratch. Both kernels now re-seed the carry per block instead of abandoning it.\n\nMeasured by giving the blocked kernel a single all-encompassing block, so the filter\nremoves nothing and only the loop differs: its cost per scanned edge over the bare\nkernel falls from +86 % to +48 % on clang and from +108 % to +96 % on numba. The\nwhole-query A/B is unchanged within noise, since the kernel is a few hundred\nnanoseconds of a ~2,200 ns point-in-polygon call.\n\nWhat remains of that gap is the per-edge wrap test, which only the last block's last\nedge can actually need; it is recorded on PERF-7 with the measurement, alongside the\nsingle-block overhead already there, because one A/B prices both.\n\nblock_size drops from i8 to i4: it matches the C kernel's `int`, it is bounded by the\nvertex count of the largest ring, the block arithmetic promotes to 64 bits either way,\nand it lets the i8 shim added for it leave _numba_replacements.py again.\n\nReport pages re-measured.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* Record when to wait on CI and when not to\n\nChecking the check list after a push is cheap and catches the fast jobs. The tox\nmatrix is not: four interpreters, with the slow marker on the 3.14 job, re-establishing\nfor ten minutes what make testall already established locally. Waiting on it spends a\nsession on a result nobody is blocked by.\n\nStated with its exception, since it is not 'ignore CI': a change on the interpreter or\nacceleration-path axes, or to a workflow file, is exactly the case where only CI can\nexercise it and its verdict is the gate.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>",
-          "timestamp": "2026-08-31T01:17:01+02:00",
-          "tree_id": "76dfb6512db855292c8fb2d3f85164545d756dbe",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/73b613d260e5db40a80a74f2ef3c3f16e5915711"
-        },
-        "date": 1788131871359,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "memory::TimezoneFinderL::init_heap",
-            "value": 1.0077476501464844,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V74 80-Core Processor @ 2.8701 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinderL::steady_heap",
-            "value": 1.0079259872436523,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V74 80-Core Processor @ 2.8701 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::init_heap",
-            "value": 1.602330207824707,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V74 80-Core Processor @ 2.8701 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::steady_heap",
-            "value": 1.6110448837280273,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V74 80-Core Processor @ 2.8701 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::init_heap",
-            "value": 62.61277103424072,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V74 80-Core Processor @ 2.8701 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
-            "value": 62.621439933776855,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 9V74 80-Core Processor @ 2.8701 GHz"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "6049defd1f03fa12b3320c4a14a34be5816a86d6",
           "message": "GH-501: verify the upstream archive before the data update parses it (#569)\n\n* GH-501: verify the upstream archive before the data update parses it\n\nThe weekly data update is unattended end to end - its pull request is\nmerged and its PyPI release tagged with no human reading either - and\nnothing had ever looked at the ~55 MB archive it downloaded. A truncated\ntransfer, a half-written leftover in tmp/ or an asset replaced upstream\nreached the converter as ordinary input.\n\ntimezone-boundary-builder publishes no checksum file, but the GitHub\nrelease API states a SHA-256 digest and a byte size for every asset, and\nthat is an independent statement of what the bytes should be. Confirmed\nagainst the real 2026c archive: the published digest is the SHA-256 of\nthe 55,449,715 bytes served.\n\nupdate_data.sh now checks the archive against it before anything parses\nit - whether this run downloaded it or found it in tmp/ - and refuses an\nasset that publishes no digest rather than parsing it unverified; the\nexisting fallback opens a notification issue. The verified digest is\nrecorded in the root DATA_SOURCE beside DATA_VERSION, which states in\nthe update pull request which upstream bytes produced its binaries and\ncatches an asset upstream replaced in place: the one substitution the\npublished digest cannot report, since it moves with the asset.\n\nResolving the release tag moves into the same module, replacing a\ngrep/cut over the API's JSON.\n\n* Record GH-501's download guard as shipped and rewrite it to the remainder\n\nPart (a) is done, so the entry now describes only the committed point\nsample, the diff report and the gates that read it. What is kept rather\nthan deleted with it is the fact that made (a) possible and that the\nissue's proposal assumed did not exist: the GitHub release API publishes\na per-asset SHA-256, so verification needs nothing from upstream that\ntimezone-boundary-builder does not already ship.\n\n* Advance DATA_SOURCE with DATA_VERSION, and drop a rejected token\n\nTwo review findings on the download guard.\n\nThe record was written where the digest is known - during verification,\nbefore the converter runs - while DATA_VERSION is written only after a\nsuccessful parse. A run that died in between left the two stamps naming\ndifferent releases, which the new consistency test then reported as\ndrift rather than as a failed run, recoverable only by hand. `verify`\nnow stages the record to a path the caller names and installs nothing;\nupdate_data.sh copies it beside DATA_VERSION in the same step, which is\nthe two-step it already uses for the release tag. Verification with no\n--stage is a question and edits nothing.\n\nThe release API is public, so authentication buys quota and nothing\nelse - but the module presented whatever GH_TOKEN or GITHUB_TOKEN\nhappened to be exported and had no way back. A stale token in a\ndeveloper's shell turned a request curl had always read anonymously\ninto a 401 that failed the update. A rejected credential now falls back\nto an anonymous read. Only 401: a 403 with a token is usually the rate\nlimit, and retrying that against the stricter anonymous quota would\ntrade a good diagnosis for a worse one.\n\n* Verify a cached archive too, and retry a transient release API failure\n\nTwo review findings.\n\nThe verification sat inside the branch that unpacks, so a tmp/ holding\nan already-unpacked JSON skipped it and the converter parsed an input\nnothing vouched for - the one path where this guard was supposed to be\ntotal and was not. Re-hashing 55 MB costs a fraction of a second, so it\nnow runs on every run rather than only on the one that downloaded the\narchive. An unpacked input whose archive is gone can be checked against\nnothing at all and is refused outright: compiling data of your own is\nwhat file_converter is for, and it claims no upstream release for what\nit is given. The staged record is therefore always present by the time\nthe parse has succeeded, so its install loses the branch it needed.\n\nThe module also replaced a `curl --retry 3` with a single urlopen, so a\none-second 503 or a reset connection during either release lookup would\nabort an otherwise valid weekly update and open a maintenance issue for\na human. Reads are now retried three times over transient failures -\n5xx, the secondary-rate-limit 429, and the transport errors that carry\nno status. A 404 or a 403 is an answer rather than a blip and is not\nretried, which is also what keeps the rate-limit diagnosis intact.\n\n* Unpack from the verified archive on every run\n\nThe verification attested to the archive while the converter could still\nread a JSON left over from an earlier run - edited by hand to debug a\nparse, or truncated after it was unpacked - so DATA_SOURCE would record\na digest for bytes that did not produce the binaries. Closing the gap\nfrom the download side last round left it open from this one.\n\nThe unpacked copy is no longer cached: the archive is, since it is the\n55 MB one, and unzipping is local and takes seconds. Everything the\nconverter sees therefore derives from bytes verified in the same run,\nwith no artefact of its own to trust.\n\nThat also collapses the branching this had grown. There is no longer a\nmatrix of which artefacts survived from when - download if the archive\nis absent, verify it, unpack it, parse - so the refusal added last\nround for an unpacked input with no archive goes: the archive is simply\nfetched and the stale copy replaced, which is what the user wanted\nanyway. Parsing data of your own is still file_converter's job.\n\n* Retry direct HTTP response transport failures\n\n* Retry the full HTTP transport error boundary",
           "timestamp": "2026-08-31T02:30:16+02:00",
@@ -37286,6 +37220,72 @@ window.BENCHMARK_DATA = {
             "range": "± 0",
             "unit": "MiB",
             "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8403 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1c5bde0dfaa8e77152dc0ad238ec6580f2e54c67",
+          "message": "Format documentation code blocks with doccmd instead of blacken-docs (#839)",
+          "timestamp": "2026-12-30T02:52:15+01:00",
+          "tree_id": "18572b540ac25e37c2a6db70de5d068a305514f9",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/1c5bde0dfaa8e77152dc0ad238ec6580f2e54c67"
+        },
+        "date": 1798595637857,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "memory::TimezoneFinderL::init_heap",
+            "value": 0.6947727203369141,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0859 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinderL::steady_heap",
+            "value": 0.694951057434082,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0859 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::init_heap",
+            "value": 1.9609966278076172,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0859 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::steady_heap",
+            "value": 1.9617586135864258,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0859 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::init_heap",
+            "value": 32.69718647003174,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0859 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
+            "value": 32.69799518585205,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on INTEL(R) XEON(R) PLATINUM 8573C @ 3.0859 GHz"
           }
         ]
       }
