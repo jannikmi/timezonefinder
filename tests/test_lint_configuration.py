@@ -1,4 +1,4 @@
-"""Keep ruff's configured rule set and its one exemption from silently doing nothing.
+"""Keep ruff's configuration from silently doing nothing, and its version from drifting.
 
 Two things here fail open rather than loudly, which is why they are asserted rather
 than left to review:
@@ -12,6 +12,9 @@ file, and leaves the directory linted, where the top-level `exclude` does honour
 directory name. The failure is the other direction of the same problem - the exemption
 looks configured and is not - and it is invisible until someone wonders why exploratory
 code is being held to the rules.
+
+The version is stated three times - the hook `rev`, the `doccmd` hook's own pin and
+`uv.lock` - and nothing else notices when an automated update moves only one.
 """
 
 import subprocess
@@ -19,11 +22,13 @@ import sys
 import tomllib
 
 import pytest
+import yaml
 
 from tests.auxiliaries import PROJECT_ROOT
 
 PYPROJECT_PATH = PROJECT_ROOT / "pyproject.toml"
 PRE_COMMIT_CONFIG_PATH = PROJECT_ROOT / ".pre-commit-config.yaml"
+UV_LOCK_PATH = PROJECT_ROOT / "uv.lock"
 
 # One rule out of each default rule group that `select` actually governs, with a
 # snippet that breaks it. Checked by linting the snippet, so the test covers whether
@@ -168,4 +173,34 @@ def test_the_hook_does_not_carry_a_second_exclusion():
         "pre-commit hands it regardless of [tool.ruff.lint] exclude. `make hook` would "
         "then lint `prototypes/` while a bare `uv run ruff check` does not, and every "
         "other assertion in this file would stay green."
+    )
+
+
+def test_ruff_has_one_version_everywhere():
+    """`uv run ruff`, the ruff hooks and the documentation formatter are one ruff."""
+    repos = yaml.safe_load(PRE_COMMIT_CONFIG_PATH.read_text())["repos"]
+    hook_rev = next(
+        repo["rev"] for repo in repos if repo["repo"].endswith("/ruff-pre-commit")
+    ).removeprefix("v")
+    doccmd_pins = [
+        dependency
+        for repo in repos
+        for hook in repo["hooks"]
+        if hook["id"] == "doccmd"
+        for dependency in hook["additional_dependencies"]
+    ]
+    with UV_LOCK_PATH.open("rb") as f:
+        locked = next(
+            package["version"]
+            for package in tomllib.load(f)["package"]
+            if package["name"] == "ruff"
+        )
+
+    assert doccmd_pins == [f"ruff=={hook_rev}"], (
+        f"The doccmd hook installs {doccmd_pins}, but the ruff hook is at {hook_rev}. "
+        "Set both in .pre-commit-config.yaml to the same version."
+    )
+    assert locked == hook_rev, (
+        f"uv.lock holds ruff {locked}, but the ruff hook is at {hook_rev}. "
+        f"Run `uv lock --upgrade-package ruff=={hook_rev}`, or move the hook."
     )

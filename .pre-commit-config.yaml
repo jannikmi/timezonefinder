@@ -33,7 +33,8 @@ repos:
 
 
     # `ruff` is bounded to match in [dependency-groups] dev, so a bare `uv run ruff`
-    # cannot disagree with this hook: raising one means raising both.
+    # cannot disagree with this hook: raising one means raising both. uv.lock and the
+    # doccmd hook's pin hold the exact `rev`, as tests/test_lint_configuration.py asserts.
     - repo: https://github.com/astral-sh/ruff-pre-commit
       rev: v0.17.8
       hooks:
@@ -49,7 +50,7 @@ repos:
           # formats the Python code blocks in the documentation
           - id: doccmd
             args: [ --language=python, --no-pad-file, "--command=ruff format" ]
-            # keep in sync with the version of the ruff hook above
+            # the version of the ruff hook above, held there by tests/test_lint_configuration.py
             additional_dependencies: [ ruff==0.17.8 ]
             # paper/references quotes code from third-party publications verbatim
             exclude: ^paper/
