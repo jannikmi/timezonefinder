@@ -7,6 +7,7 @@
     :target: https://timezonefinder.readthedocs.io/en/latest/?badge=latest
 
 .. image:: https://img.shields.io/pypi/wheel/timezonefinder.svg
+    :alt: wheel
     :target: https://pypi.python.org/pypi/timezonefinder
 
 .. image:: https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white

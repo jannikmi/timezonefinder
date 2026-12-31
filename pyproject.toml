@@ -11,9 +11,12 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
     "Natural Language :: English",
     "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: GIS",
     "Topic :: Software Development :: Localization",
+    "Typing :: Typed",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -58,6 +61,8 @@ dependencies = [
 homepage = "https://timezonefinder.michelfe.it/gui"
 repository = "https://github.com/jannikmi/timezonefinder"
 documentation = "https://timezonefinder.readthedocs.io/en/latest/"
+changelog = "https://github.com/jannikmi/timezonefinder/blob/master/CHANGELOG.md"
+issues = "https://github.com/jannikmi/timezonefinder/issues"
 doi = "https://doi.org/10.5281/zenodo.23579731"
 
 [project.scripts]
@@ -66,7 +71,8 @@ timezonefinder = "timezonefinder.command_line:main"
 [dependency-groups]
 docs = [
     "sphinx>=8,<10",
-    "sphinx-rtd-theme>=3,<4",
+    "furo>=2025.12.19",
+    "sphinx-copybutton>=0.5.2,<1",
     "myst-parser>=4,<6",
 ]
 test=[

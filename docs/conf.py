@@ -14,8 +14,8 @@
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 
 import os
-import subprocess
 import sys
+import tomllib
 
 # Get the project root dir, which is the parent dir of this
 
@@ -33,9 +33,7 @@ sys.path.insert(0, os.path.join(project_root))
 sys.path.insert(0, os.path.join(project_root, "packages", "timezonefinder-data"))
 
 # needed for auto document, ATTENTION: must then be installed during online build!
-import timezonefinder  # noqa: E402 Module level import not at top of file
-
-print(timezonefinder)
+import timezonefinder  # noqa: E402, F401 Module level import not at top of file
 
 # -- Project information -----------------------------------------------------
 
@@ -44,8 +42,10 @@ copyright = "2016, Jannik Kissinger"
 author = "Jannik Kissinger"
 
 # The full version, including alpha/beta/rc tags.
-release = subprocess.getoutput("uv version --short")
-print("release version:", release)
+# Read from the file rather than from `uv version`: requirements_docs.txt installs no `uv`,
+# and a shell call puts whatever the command prints, an error included, into page titles.
+with open(os.path.join(project_root, "pyproject.toml"), "rb") as pyproject_file:
+    release = tomllib.load(pyproject_file)["project"]["version"]
 
 # -- General configuration ---------------------------------------------------
 
@@ -56,8 +56,14 @@ extensions = [
     "sphinx.ext.autodoc",  # automatically document with docstring
     "sphinx.ext.viewcode",
     "myst_parser",  # CHANGELOG.md, included by 6_changelog.rst
+    "sphinx_copybutton",  # a copy button on every code block
     # 'sphinx.ext.intersphinx', # to auto  link to other online documentations
 ]
+
+# Copy an interactive example without its prompts and output. Blocks without a prompt are
+# copied whole.
+copybutton_prompt_text = r">>> |\.\.\. "
+copybutton_prompt_is_regexp = True
 
 autodoc_default_options = {
     "members": "__all__",
@@ -73,7 +79,7 @@ autodoc_default_options = {
 templates_path = ["_templates"]
 
 # The suffix of source filenames.
-source_suffix = ".rst"
+source_suffix = {".rst": "restructuredtext"}
 
 # The master toctree document.
 master_doc = "index"
@@ -82,9 +88,6 @@ master_doc = "index"
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
-
-# The name of the Pygments (syntax highlighting) style to use.
-pygments_style = "sphinx"
 
 # The reST default role (used for this markup: `text`) to use for all
 # documents.
@@ -110,20 +113,27 @@ pygments_style = "sphinx"
 
 # -- Options for HTML output -------------------------------------------------
 
-# The theme to use for HTML and HTML Help pages.  See the documentation for
-# a list of builtin themes.
+html_theme = "furo"
+html_static_path = ["_static"]
+html_css_files = ["custom.css"]
+html_title = f"timezonefinder {release}"
 
-html_theme = "sphinx_rtd_theme"
+# Read the Docs sets this per version; it makes every page name its canonical URL, so that
+# search engines do not rank an old version of a page above the current one.
+html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
 
-# Add any paths that contain custom static files (such as style sheets) here,
-# relative to this directory. They are copied after the builtin static files,
-# so a file named "default.css" will overwrite the builtin "default.css".
-# html_static_path = ["_static"]
-html_static_path = []
-
-# TODO https://github.com/adamchainz/django-mysql/blob/master/docs/conf.py
-# -- Options for LaTeX output ------------------------------------------
-
-# -- Options for manual page output ------------------------------------
-
-# -- Options for Texinfo output ----------------------------------------
+html_theme_options = {
+    # "view source" and "edit this page" links on every page
+    "source_repository": "https://github.com/jannikmi/timezonefinder/",
+    "source_branch": "master",
+    "source_directory": "docs/",
+    # the accent of the banner, lightened for contrast on the dark background
+    "light_css_variables": {
+        "color-brand-primary": "#4338ca",
+        "color-brand-content": "#4338ca",
+    },
+    "dark_css_variables": {
+        "color-brand-primary": "#a5b4fc",
+        "color-brand-content": "#a5b4fc",
+    },
+}

@@ -1,0 +1,6 @@
+/* The front page title is one long word, which the theme's heading size breaks on a phone. */
+@media (max-width: 30em) {
+  h1 {
+    font-size: 2em;
+  }
+}
