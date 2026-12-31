@@ -2,12 +2,12 @@
 timezonefinder
 ============================
 
-.. include:: ./badges.rst
-
-
 .. image:: hero_banner.svg
    :alt: The timezone border between Ponta Porã (Brazil, America/Campo_Grande) and Pedro Juan Caballero (Paraguay, America/Asuncion) along Avenida Internacional, drawn from every stored vertex, with one lookup on each side of the street: 12:00 in Brazil, 13:00 in Paraguay
    :align: center
+   :class: hero-banner
+
+.. include:: ./badges.rst
 
 This is a Python package providing offline timezone lookups for WGS84 coordinates.
 In comparison to other alternatives this package aims at maximum accuracy around timezone borders (no geometry simplifications) while offering fast lookup performance and compatibility with many (Python) runtime environments.
