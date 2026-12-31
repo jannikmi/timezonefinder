@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798596496697,
+  "lastUpdate": 1798712487473,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "ccd146653389dc72dbfc59c85ecdf75c2f7e5dfa",
-          "message": "Make loaded dataset arrays read-only (#570)\n\n* IMMUTABLE-1: record loaded-array mutability improvement\n\n* IMMUTABLE-1: make loaded dataset arrays read-only\n\n* Remove shipped IMMUTABLE-1 from the improvement register",
-          "timestamp": "2026-08-31T02:38:16+02:00",
-          "tree_id": "5c7d20a4da3d5b33142a4ab3c988f32f8a6939d0",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/ccd146653389dc72dbfc59c85ecdf75c2f7e5dfa"
-        },
-        "date": 1788136738655,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 378713.11163851025,
-            "range": "± 2817",
-            "extra": "min of 116 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0498 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 596307.6155395599,
-            "range": "± 4879",
-            "extra": "min of 226 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0498 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 92693.59427938267,
-            "range": "± 823",
-            "extra": "min of 50 round(s) on AMD EPYC 7763 64-Core Processor @ 3.0498 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20826,6 +20781,93 @@ window.BENCHMARK_DATA = {
             "range": "± 50553",
             "unit": "lookups/sec",
             "extra": "min of 68 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.6536 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "cf0d85d09b3d70c6210c08ced1939356f8db01d3",
+          "message": "Switch the documentation to the Furo theme (#841)",
+          "timestamp": "2026-12-31T11:20:22+01:00",
+          "tree_id": "a355e7ef996974a892f12825bee3090a78fa4913",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/cf0d85d09b3d70c6210c08ced1939356f8db01d3"
+        },
+        "date": 1798712484870,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 820677.3936866557,
+            "range": "± 25903",
+            "unit": "lookups/sec",
+            "extra": "min of 281 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2415 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 1039809.7397726808,
+            "range": "± 37559",
+            "unit": "lookups/sec",
+            "extra": "min of 362 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2415 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 176459.4733644591,
+            "range": "± 2294",
+            "unit": "lookups/sec",
+            "extra": "min of 65 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2415 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 4602576.706538389,
+            "range": "± 121400",
+            "unit": "lookups/sec",
+            "extra": "min of 1028 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2415 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 33857905.14428172,
+            "range": "± 3774716",
+            "unit": "lookups/sec",
+            "extra": "min of 5621 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2415 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 248282.8509744502,
+            "range": "± 13986",
+            "unit": "lookups/sec",
+            "extra": "min of 83 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2415 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 4339042.355982977,
+            "range": "± 117896",
+            "unit": "lookups/sec",
+            "extra": "min of 1095 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2415 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 24533615.960411765,
+            "range": "± 4066402",
+            "unit": "lookups/sec",
+            "extra": "min of 5557 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2415 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 248696.1111586757,
+            "range": "± 22006",
+            "unit": "lookups/sec",
+            "extra": "min of 82 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2415 GHz"
           }
         ]
       }
