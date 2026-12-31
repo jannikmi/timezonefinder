@@ -4,3 +4,8 @@
     font-size: 2em;
   }
 }
+
+/* The badges follow the banner directly; without this they touch it. */
+img.hero-banner {
+  margin-bottom: 1rem;
+}
