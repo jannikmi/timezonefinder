@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798767494501,
+  "lastUpdate": 1798769926532,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "10c028d8cc42c147cc7f4310f2d78ccc09c4d128",
-          "message": "Report a second estimator beside the tracked one in the benchmark comparison (#565)\n\n* BENCH-1: report a second estimator beside the tracked one\n\nThe pull request comparison reduced each side to a single `min` and\ndiscarded every other statistic pytest-benchmark had already recorded,\nwhich left the table unable to express \"no demonstrable difference\" -\nthe answer the shortcut structure comparison actually needed, where\n`min` said +0.5% and a round-level sign count said 26 of 61.\n\nEvery row now carries its `median` change beside the `min` change and\nis marked `unresolved` where the two land on different sides of the\nflag. The flag itself is unchanged and still derived from the tracked\nestimator, so what CI reports for a real change is the same; a report\ncarrying only one statistic drops the column instead of failing the\ncomparison.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* BENCH-1: rewrite the item to the remaining A/B harness\n\nThe dispersion reporting shipped, so the entry describes only what is\nleft: the paired, order-alternating harness three prototypes have now\nhand-rolled, and the recorded reason not to attempt in-process\ninterleaving blind.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* BENCH-1: narrow the item to the remaining harness\n\nThe register is a to-do list, not a history, so the entry carried\nshipped work it should not have: a \"Shipped\" bullet and prose framing\nthe second-estimator reporting as a change. Both are gone.\n\nWhat is left is one subject - a reusable, order-alternating harness for\ncomparing two candidate implementations of one stage - so the entry,\nits filename and its ranking row now name that instead of the\nbase/head comparison. FMT-1's cross-reference described the old\nsubject and is rewritten to the lasting fact.\n\nAlso records why a change to the comparison table cannot be seen on its\nown pull request: `benchmark-comment` is a `workflow_run` job and runs\nthe default branch's copy of the script.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* BENCH-1: pin the seam with the one-sided benchmark handling\n\nRebasing onto #566 put two changes in the same function: rows are now\nrestricted to the benchmarks both sides carry, while the corroborating\nestimator is reduced per side over everything that side holds. The\nconflict resolution is only correct because the second estimator is\nlooked up by name, so a head-only benchmark cannot pair one row's min\nagainst another row's median. A test now says so.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>",
-          "timestamp": "2026-08-31T14:16:57+02:00",
-          "tree_id": "5805d3d22d5e2f9c6004bef17e478c389aece0b9",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/10c028d8cc42c147cc7f4310f2d78ccc09c4d128"
-        },
-        "date": 1788178660822,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 379159.57006317837,
-            "range": "± 3928",
-            "extra": "min of 112 round(s) on AMD EPYC 7763 64-Core Processor @ 2.4454 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 616737.4146710633,
-            "range": "± 77679",
-            "extra": "min of 221 round(s) on AMD EPYC 7763 64-Core Processor @ 2.4454 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 93048.73125822059,
-            "range": "± 2260",
-            "extra": "min of 50 round(s) on AMD EPYC 7763 64-Core Processor @ 2.4454 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20952,6 +20907,93 @@ window.BENCHMARK_DATA = {
             "range": "± 5620",
             "unit": "lookups/sec",
             "extra": "min of 62 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0e95ed8c03b35c598c3c5e17359f90ff3cdbf109",
+          "message": "Make ruff the only Python linter and sort imports with it (#844)",
+          "timestamp": "2027-01-01T02:16:16Z",
+          "tree_id": "83b1269bca6fc6bd9a7b496eaa702daaef092d77",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/0e95ed8c03b35c598c3c5e17359f90ff3cdbf109"
+        },
+        "date": 1798769922463,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 1336076.030205914,
+            "range": "± 28086",
+            "unit": "lookups/sec",
+            "extra": "min of 421 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8211 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 1613174.8636257378,
+            "range": "± 28279",
+            "unit": "lookups/sec",
+            "extra": "min of 579 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8211 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 273918.5094626516,
+            "range": "± 4370",
+            "unit": "lookups/sec",
+            "extra": "min of 89 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8211 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 7459012.724856464,
+            "range": "± 563231",
+            "unit": "lookups/sec",
+            "extra": "min of 1450 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8211 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 59271201.30211199,
+            "range": "± 4866081",
+            "unit": "lookups/sec",
+            "extra": "min of 9962 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8211 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 350285.07600606984,
+            "range": "± 3802",
+            "unit": "lookups/sec",
+            "extra": "min of 104 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8211 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 7015417.0804822715,
+            "range": "± 289900",
+            "unit": "lookups/sec",
+            "extra": "min of 1499 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8211 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 42708760.422842644,
+            "range": "± 2504230",
+            "unit": "lookups/sec",
+            "extra": "min of 8136 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8211 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 346632.4175351772,
+            "range": "± 4321",
+            "unit": "lookups/sec",
+            "extra": "min of 107 round(s) on Intel(R) Xeon(R) 6975P-C @ 3.8211 GHz"
           }
         ]
       }
