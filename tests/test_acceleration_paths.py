@@ -27,10 +27,10 @@ the real latitude block index and payload, which is what decides which edges eit
 kernel ever sees.
 """
 
-from collections.abc import Callable
 import importlib
 import subprocess
 import sys
+from collections.abc import Callable
 
 import pytest
 

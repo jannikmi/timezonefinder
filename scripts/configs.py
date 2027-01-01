@@ -2,14 +2,15 @@ import re
 from collections.abc import Sequence
 from pathlib import Path
 from typing import TypeAlias, TypedDict
-from numpy.typing import NDArray
+
 import numpy as np
+from numpy.typing import NDArray
 
 from timezonefinder.configs import (
     DATA_FORMAT_VERSION,
     DEFAULT_ZONE_ID_DTYPE,
-    UNKNOWN_DATA_VERSION,
     DEFAULT_ZONE_ID_DTYPE_NAME,
+    UNKNOWN_DATA_VERSION,
     available_zone_id_dtype_names,
     get_zone_id_dtype,
     zone_id_dtype_to_string,

@@ -6,8 +6,8 @@ Contains functions for reporting various metrics about timezone polygons, holes,
 import argparse
 import json
 from collections import Counter
-from dataclasses import dataclass
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
 
@@ -29,6 +29,11 @@ from scripts.configs import (
 from scripts.utils import percent
 from timezonefinder.configs import DEFAULT_DATA_DIR
 from timezonefinder.flatbuf.io.polygons import get_coordinate_path
+from timezonefinder.np_binary_helpers import (
+    get_zone_ids_path,
+    read_per_polygon_vector,
+)
+from timezonefinder.polygon_array import HoleArray, PolygonArray
 from timezonefinder.shortcut_index import (
     BLOCK_CELLS,
     BLOCK_SIDE,
@@ -39,18 +44,12 @@ from timezonefinder.shortcut_index import (
     parent_cell_of,
     read_shortcuts_binary,
 )
-from timezonefinder.np_binary_helpers import (
-    get_zone_ids_path,
-    read_per_polygon_vector,
-)
-from timezonefinder.polygon_array import HoleArray, PolygonArray
 from timezonefinder.utils import (
+    get_boundaries_dir,
     get_hole_registry_path,
     get_holes_dir,
-    get_boundaries_dir,
 )
 from timezonefinder.zone_names import read_zone_names
-
 
 # Provenance stamp labels, shared by both generated report families: the data
 # report below and the benchmark reports rendered through

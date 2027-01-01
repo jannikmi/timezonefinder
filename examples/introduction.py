@@ -2,8 +2,7 @@
 Test script for demonstrating the new global functions in timezonefinder
 """
 
-from timezonefinder import timezone_at, TimezoneFinder
-
+from timezonefinder import TimezoneFinder, timezone_at
 
 test_lng, test_lat = 13.358, 52.5061  # coordinates of Berlin
 

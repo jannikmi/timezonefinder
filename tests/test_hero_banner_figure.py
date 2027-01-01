@@ -15,10 +15,8 @@ import pytest
 
 pytest.importorskip("matplotlib", reason="the `benchmark` dependency group")
 
-from timezonefinder import TimezoneFinder  # noqa: E402
-
-from scripts.configs import DOC_ROOT  # noqa: E402
-from scripts.hero_banner_figure import (  # noqa: E402
+from scripts.configs import DOC_ROOT
+from scripts.hero_banner_figure import (
     BAND_METRES,
     BRAZIL,
     COMPARISON_PATH,
@@ -46,6 +44,7 @@ from scripts.hero_banner_figure import (  # noqa: E402
     render_comparison,
     utc_offset,
 )
+from timezonefinder import TimezoneFinder
 
 
 @pytest.fixture(scope="module")

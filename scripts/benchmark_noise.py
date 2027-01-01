@@ -38,9 +38,10 @@ import argparse
 import math
 import statistics
 import sys
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from scripts.benchmark_utils import (
     BENCHMARK_ESTIMATORS,

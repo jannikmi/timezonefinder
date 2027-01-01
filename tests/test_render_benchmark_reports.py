@@ -13,21 +13,20 @@ from scripts.configs import (
     PERFORMANCE_REPORT_FILE,
     POLYGON_REPORT_FILE,
 )
-from scripts.reporting import DATA_VERSION_LABEL, FIXTURE_VERSION_LABEL
 from scripts.render_benchmark_reports import (
     FUNCTION_LABELS,
     PROVENANCE_FIELDS,
-    acceleration_path_label,
-    add_benchmark_table,
-    add_comparison_bullet,
-    add_ci_tracking_note,
-    add_fastest_slowest_bullet,
-    add_headline_section,
     _acceleration_headline,
     _fastest_path_headline,
+    acceleration_path_label,
+    add_benchmark_table,
+    add_ci_tracking_note,
+    add_comparison_bullet,
+    add_fastest_slowest_bullet,
+    add_headline_section,
     format_duration,
-    format_ratio,
     format_rate,
+    format_ratio,
     get_batch_size,
     get_fixture_provenance,
     humanize_benchmark_name,
@@ -44,6 +43,7 @@ from scripts.render_benchmark_reports import (
     speedup_ratio,
     split_benchmark_label,
 )
+from scripts.reporting import DATA_VERSION_LABEL, FIXTURE_VERSION_LABEL
 from tests.auxiliaries import benchmark_fixture_provenance
 from tests.test_benchmark_names import EXPECTED_BENCHMARK_NAMES
 

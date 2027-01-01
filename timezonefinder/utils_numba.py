@@ -16,7 +16,7 @@ import numpy as np
 from timezonefinder.configs import SOURCE_COORD_STEP
 
 try:
-    from numba import njit, boolean, i4, i8, u1, u4
+    from numba import boolean, i4, i8, njit, u1, u4
     from numba.types import Array
 
     using_numba = True
@@ -24,11 +24,11 @@ except ImportError:
     using_numba = False
     # replace Numba functionality with "transparent" implementations
     from timezonefinder._numba_replacements import (
-        njit,
-        boolean,
         Array,
+        boolean,
         i4,
         i8,
+        njit,
         u1,
         u4,
     )

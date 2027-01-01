@@ -6,10 +6,10 @@ complementing the example-based tests in ``tests/utils_test.py``.
 """
 
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given
+from hypothesis import strategies as st
 
 from timezonefinder import utils
-
 
 # Finite in-range coordinates. allow_nan=False and allow_infinity=False are
 # mandatory: otherwise hypothesis would emit NaN/Inf, which are invalid, and

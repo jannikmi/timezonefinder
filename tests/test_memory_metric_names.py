@@ -15,6 +15,7 @@ so there is no `--collect-only` to compare against. They are built from
 
 import pytest
 
+from scripts.export_memory_chart_json import is_charted
 from scripts.measure_memory import (
     CONFIG_METRICS,
     CONFIGS,
@@ -22,7 +23,6 @@ from scripts.measure_memory import (
     IMPORT_METRIC_NAME,
     expected_metric_names,
 )
-from scripts.export_memory_chart_json import is_charted
 
 EXPECTED_METRIC_NAMES = {
     "memory::import::rss",

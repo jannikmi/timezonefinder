@@ -56,8 +56,9 @@ every point-to-segment distance a spherical construction for no readable gain.
 """
 
 import math
+from collections.abc import Iterator
 from functools import lru_cache
-from typing import Iterator, NamedTuple, TypeVar
+from typing import NamedTuple, TypeVar
 
 import numpy as np
 

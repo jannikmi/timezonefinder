@@ -11,7 +11,7 @@ from typing import Final
 
 import numpy as np
 
-from timezonefinder.configs import DEFAULT_DATA_DIR, IdArrayLike, NO_ZONE_ID
+from timezonefinder.configs import DEFAULT_DATA_DIR, NO_ZONE_ID, IdArrayLike
 from timezonefinder.utils import is_ocean_timezone
 
 __all__ = [

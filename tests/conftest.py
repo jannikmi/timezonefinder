@@ -9,12 +9,12 @@ from tests.auxiliaries import (
 )
 from timezonefinder import TimezoneFinder
 from timezonefinder.configs import DEFAULT_DATA_DIR
+from timezonefinder.np_binary_helpers import get_zone_ids_path, read_per_polygon_vector
+from timezonefinder.polygon_array import PolygonArray
 from timezonefinder.shortcut_index import (
     get_shortcut_file_path,
     read_shortcuts_binary,
 )
-from timezonefinder.np_binary_helpers import get_zone_ids_path, read_per_polygon_vector
-from timezonefinder.polygon_array import PolygonArray
 from timezonefinder.utils import get_boundaries_dir
 
 

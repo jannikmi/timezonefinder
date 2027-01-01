@@ -13,10 +13,8 @@ import pytest
 
 pytest.importorskip("matplotlib", reason="the `benchmark` dependency group")
 
-from timezonefinder import TimezoneFinder  # noqa: E402
-
-from scripts.configs import DOC_ROOT  # noqa: E402
-from scripts.shortcut_index_figure import (  # noqa: E402
+from scripts.configs import DOC_ROOT
+from scripts.shortcut_index_figure import (
     FIGURE_PATH,
     LAND_ZONES,
     QUERIES,
@@ -29,6 +27,7 @@ from scripts.shortcut_index_figure import (  # noqa: E402
     render,
     replay,
 )
+from timezonefinder import TimezoneFinder
 
 
 @pytest.fixture(scope="module")

@@ -10,11 +10,11 @@ The README *is* the distribution's PyPI long description, so this list is what a
 comparing dataset versions actually reads.
 """
 
+import re
+import sys
 from argparse import ArgumentParser
 from datetime import date
 from pathlib import Path
-import re
-import sys
 
 from scripts.configs import (
     DATA_RELEASES_FILE,

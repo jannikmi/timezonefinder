@@ -20,13 +20,13 @@ from scripts.block_index import (
     nr_blocks_for,
     rotate_ring,
 )
-from timezonefinder._data_integrity import DataIntegrityError, validate_block_index
 from tests.auxiliaries import (
     AMBIGUOUS_SHORTCUT_POINTS_FIXTURE,
     ON_LAND_POINTS_FIXTURE,
     load_benchmark_points,
 )
 from timezonefinder import TimezoneFinder, utils, utils_numba
+from timezonefinder._data_integrity import DataIntegrityError, validate_block_index
 from timezonefinder.block_payload import encode_ring
 from timezonefinder.configs import (
     BLOCK_OFFSET_DTYPE,

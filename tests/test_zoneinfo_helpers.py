@@ -7,7 +7,7 @@ deriving the offset from the name gets it backwards without anything failing; th
 helpers go through ``zoneinfo``, which reads the convention correctly.
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -80,7 +80,7 @@ def test_an_aware_when_is_read_as_the_instant_it_denotes(tf: TimezoneFinder):
     """The same moment, expressed in UTC, gets the same answer as the naive local one."""
     naive = tf.utc_offset_at(**BERLIN, when=WINTER)
     aware = tf.utc_offset_at(
-        **BERLIN, when=(WINTER - timedelta(hours=1)).replace(tzinfo=timezone.utc)
+        **BERLIN, when=(WINTER - timedelta(hours=1)).replace(tzinfo=UTC)
     )
     assert naive == aware
 
@@ -97,7 +97,7 @@ def test_localize_keeps_the_wall_clock_and_adds_the_zone(tf: TimezoneFinder):
 def test_localize_refuses_an_already_aware_datetime(tf: TimezoneFinder):
     """Re-labelling an aware datetime would move the instant it denotes, silently."""
     with pytest.raises(ValueError, match="already carries a timezone"):
-        tf.localize(WINTER.replace(tzinfo=timezone.utc), **BERLIN)
+        tf.localize(WINTER.replace(tzinfo=UTC), **BERLIN)
 
 
 @pytest.mark.unit

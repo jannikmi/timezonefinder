@@ -3,10 +3,9 @@ from pathlib import Path
 
 import numpy as np
 
-from timezonefinder.configs import MAX_LNG_VAL_INT, POLYGON_BLOCK_SIZE, IntegerLike
-
 from timezonefinder import utils
 from timezonefinder.block_payload import decode_ring, derive_payload_offsets
+from timezonefinder.configs import MAX_LNG_VAL_INT, POLYGON_BLOCK_SIZE, IntegerLike
 from timezonefinder.coord_accessors import AbstractCoordAccessor, create_coord_accessor
 from timezonefinder.flatbuf.io.polygons import (
     get_coordinate_path,

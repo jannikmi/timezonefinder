@@ -36,8 +36,9 @@ import json
 import statistics
 import subprocess
 import sys
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable, NamedTuple
+from typing import Any, NamedTuple
 
 from scripts.benchmark_utils import cpu_info, get_system_status
 from scripts.configs import DEBUG, PROJECT_ROOT

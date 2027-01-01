@@ -1,8 +1,8 @@
 import json
 import math
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 import numpy as np
 import pytest
@@ -28,20 +28,20 @@ from tests.auxiliaries import (
     strict_numpy_errors,
 )
 from tests.locations import OUT_OF_RANGE_COORDINATES
-from timezonefinder import utils_clang, utils_numba, utils
-from timezonefinder.shortcut_index import (
-    BLOCK_CELLS,
-    BLOCK_SIDE,
-    ROOT_CELLS,
-    ROOT_COLUMNS,
-    child_cells_of,
-)
+from timezonefinder import utils, utils_clang, utils_numba
 from timezonefinder.configs import (
     DEFAULT_DATA_DIR,
     MAX_LAT_VAL,
     MAX_LNG_VAL,
     MIN_LAT_VAL,
     MIN_LNG_VAL,
+)
+from timezonefinder.shortcut_index import (
+    BLOCK_CELLS,
+    BLOCK_SIDE,
+    ROOT_CELLS,
+    ROOT_COLUMNS,
+    child_cells_of,
 )
 
 POINT_IN_POLYGON_TESTCASES = [

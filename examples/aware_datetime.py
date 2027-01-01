@@ -17,7 +17,7 @@ one, so a naive datetime has to go through ``tz.localize()`` instead. With ``zon
 what ``localize()`` above does.
 """
 
-from datetime import datetime, timezone as utc_timezone
+from datetime import UTC, datetime
 
 from timezonefinder import TimezoneFinder, localize, zoneinfo_at
 
@@ -30,7 +30,7 @@ def with_zoneinfo():
         aware = tf.localize(NAIVE, **BERLIN)
         print("localize() - the naive time read as local time there:")
         print(f"  {NAIVE} -> {aware}")
-        print(f"  the same instant in UTC: {aware.astimezone(utc_timezone.utc)}")
+        print(f"  the same instant in UTC: {aware.astimezone(UTC)}")
 
         zone = tf.zoneinfo_at(**BERLIN)
         print("\nzoneinfo_at() - the zone itself, for building your own datetimes:")

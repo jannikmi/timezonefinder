@@ -1,19 +1,19 @@
-from collections.abc import Iterable
-from contextlib import contextmanager
 import fnmatch
 import json
 import os
-from pathlib import Path
 import random
-from re import Pattern
 import re
 import shutil
 import subprocess
 import sys
 import warnings
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from functools import lru_cache
 from math import asin, degrees, log10
-from typing import Any, Iterator
+from pathlib import Path
+from re import Pattern
+from typing import Any
 
 import numpy as np
 import pytest
@@ -35,9 +35,8 @@ from timezonefinder.configs import (
     MAX_LNG_VAL_INT,
 )
 from timezonefinder.polygon_array import PolygonArray
-from timezonefinder.zone_names import read_zone_names
 from timezonefinder.utils import convert2coords
-
+from timezonefinder.zone_names import read_zone_names
 
 #######################
 # PATH CONSTANTS
@@ -430,11 +429,7 @@ def proto_test_case(data, fct):
         # print(input, expected_output, fct(input))
         actual_output = fct(input)
         if actual_output != expected_output:
-            print(
-                "input: {} expected: {} got: {}".format(
-                    input, expected_output, actual_output
-                )
-            )
+            print(f"input: {input} expected: {expected_output} got: {actual_output}")
         assert actual_output == expected_output
 
 

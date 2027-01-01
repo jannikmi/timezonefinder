@@ -33,18 +33,18 @@ unpacked. Only ``timezonefinder_data/data/**`` is extracted; the wheel's Python 
 is already in the checkout.
 """
 
-from argparse import ArgumentParser
 import hashlib
 import json
-from pathlib import Path
 import re
 import shutil
 import sys
 import tempfile
 import tomllib
+import zipfile
+from argparse import ArgumentParser
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-import zipfile
 
 from scripts.configs import (
     DATA_DISTRIBUTION_NAME,

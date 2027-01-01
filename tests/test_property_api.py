@@ -15,7 +15,8 @@ default but can be reduced locally for faster feedback.
 """
 
 import pytest
-from hypothesis import HealthCheck, given, settings, strategies as st
+from hypothesis import HealthCheck, given, settings
+from hypothesis import strategies as st
 
 from timezonefinder import (
     TimezoneFinder,

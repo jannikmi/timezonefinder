@@ -4,14 +4,20 @@ This module provides coordinate validation, resource management, and helper func
 for timezone operations.
 """
 
-from collections.abc import Callable
 import math
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Final, get_args
 
 import numpy as np
 import numpy.typing as npt
 
+# `utils_numba` is deliberately NOT imported here. Importing it is what pulls Numba
+# into the process - its signatures are eager, so the import compiles - and that costs
+# ~100 MiB of resident memory and a compilation pause. Nothing above the dispatch below
+# needs it: the kernels are the only thing this module takes from it, and only where
+# the C extension did not load. See the dispatch for the whole rule.
+from timezonefinder import utils_clang
 from timezonefinder.configs import (
     COORD2INT_FACTOR,
     DEFAULT_DATA_DIR,
@@ -30,13 +36,6 @@ from timezonefinder.configs import (
     CoordPairs,
     OnInvalid,
 )
-
-# `utils_numba` is deliberately NOT imported here. Importing it is what pulls Numba
-# into the process - its signatures are eager, so the import compiles - and that costs
-# ~100 MiB of resident memory and a compilation pause. Nothing above the dispatch below
-# needs it: the kernels are the only thing this module takes from it, and only where
-# the C extension did not load. See the dispatch for the whole rule.
-from timezonefinder import utils_clang
 
 __all__ = [
     "is_valid_lat",
@@ -223,7 +222,7 @@ if clang_extension_loaded:
     # Nothing compiled anything here, so nothing is JIT-compiled in this process.
     using_numba = False
 else:
-    from timezonefinder import utils_numba  # noqa: PLC0415 - see above
+    from timezonefinder import utils_numba  # see above
 
     inside_polygon = utils_numba.pt_in_poly_python
     inside_polygon_packed = utils_numba.pt_in_poly_packed

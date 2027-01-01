@@ -16,9 +16,8 @@ and check the predicate itself against the pre-union formulation.
 import numpy as np
 import pytest
 
-from timezonefinder import TimezoneFinder
+from timezonefinder import TimezoneFinder, utils
 from timezonefinder.polygon_array import NEVER_INSIDE
-from timezonefinder import utils
 
 pytestmark = pytest.mark.unit
 

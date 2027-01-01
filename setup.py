@@ -1,10 +1,11 @@
-import setuptools
-from setuptools import setup
-from setuptools.command.build_ext import build_ext
 import os
 import re
 import sys
 import sysconfig
+
+import setuptools
+from setuptools import setup
+from setuptools.command.build_ext import build_ext
 
 # Check whether to indicate stable-ABI support in a wheel name.
 # BUILD_ABI3 is set for every cibuildwheel identifier. A GIL build claims abi3 from

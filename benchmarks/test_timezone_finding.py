@@ -10,7 +10,7 @@ history. `tests/test_benchmark_names.py` pins the exact expected set of
 names collected from this package, so a rename fails loudly instead.
 """
 
-from typing import Callable, Iterable
+from collections.abc import Callable, Iterable
 
 import numpy as np
 import pytest

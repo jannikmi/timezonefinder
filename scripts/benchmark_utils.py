@@ -10,9 +10,10 @@ import importlib.metadata
 import json
 import platform
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Final, Literal, get_args
+from typing import Any, Final, Literal, get_args
 
 import numpy as np
 
@@ -26,8 +27,8 @@ from scripts.reporting import (
 from timezonefinder import (
     TimezoneFinder,
     utils_numba,
-    __version__ as timezonefinder_version,
 )
+from timezonefinder import __version__ as timezonefinder_version
 
 # Which pytest-benchmark ``stats`` field is treated as *the* number for a
 # benchmark. Defined here rather than in each consumer because the CI
@@ -222,7 +223,7 @@ def cpu_info() -> dict[str, Any]:
     chances for one of them to drift.
     """
     try:
-        import cpuinfo  # noqa: PLC0415 - optional, and only needed here
+        import cpuinfo  # optional, and only needed here
     except ImportError:
         return {}
     return cpuinfo.get_cpu_info()

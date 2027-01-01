@@ -261,8 +261,9 @@ def test_the_stable_abi_claim_is_gated_on_the_interpreter(
     setuptools version substituted. A setuptools version that cannot be read must
     neither raise nor claim abi3t, since a strict `int()` parse raises on one.
     """
-    import setuptools
     import sysconfig
+
+    import setuptools
 
     captured = {}
     monkeypatch.setattr(setuptools, "setup", lambda **kwargs: captured.update(kwargs))

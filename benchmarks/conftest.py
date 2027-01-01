@@ -20,13 +20,13 @@ from tests.auxiliaries import (
     UNIQUE_SHORTCUT_POINTS_FIXTURE,
     benchmark_fixture_provenance,
     group_packed_pip_inputs_by_stratum,
-    packed_buffers_by_backend as _packed_buffers_by_backend,
     group_pip_inputs_by_stratum,
     load_benchmark_points,
     load_pip_inputs,
     load_pip_strata,
     strict_numpy_warnings,  # noqa: F401  # re-exported as a fixture for this suite
 )
+from tests.auxiliaries import packed_buffers_by_backend as _packed_buffers_by_backend
 
 # Fixed unit of work for every benchmark: one pass over a batch of this many
 # points/inputs. Every round then performs identical work, which is what

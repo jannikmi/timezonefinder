@@ -7,8 +7,10 @@ lets it pin the wire format rather than a round trip through the encoder.
 """
 
 import struct
+
 import numpy as np
 import pytest
+
 from timezonefinder.block_payload import PAYLOAD_WORD_DTYPE
 from timezonefinder.flatbuf.io.polygons import (
     derive_payload_offset_table,

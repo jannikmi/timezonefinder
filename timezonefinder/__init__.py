@@ -21,10 +21,8 @@ from importlib import import_module as _import_module
 # "unknown" is honest rather than pretending to a value that is not actually pinned.
 # It is bound under a private name because it is the standard library's exception and
 # not part of this package's surface.
-from importlib.metadata import (
-    PackageNotFoundError as _PackageNotFoundError,
-    version as _metadata_version,
-)
+from importlib.metadata import PackageNotFoundError as _PackageNotFoundError
+from importlib.metadata import version as _metadata_version
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:  # the lazy names, for type checkers and IDEs

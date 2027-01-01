@@ -16,7 +16,7 @@ that plenty of build-time code does - so both are tracked, and the gap between t
 the `large` stratum is what the block index buys.
 """
 
-from typing import Callable, Iterable
+from collections.abc import Callable, Iterable
 
 import numpy as np
 import pytest

@@ -32,18 +32,18 @@ import matplotlib
 # before pyplot, which otherwise picks an interactive backend that CI has no display for
 matplotlib.use("Agg")
 
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from matplotlib.axes import Axes  # noqa: E402
-from matplotlib.figure import Figure  # noqa: E402
-from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.patches import Polygon, Rectangle  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
+from matplotlib.patches import Polygon, Rectangle
 
-from scripts.configs import DOC_ROOT  # noqa: E402
-from scripts.utils import write_json  # noqa: E402
-from timezonefinder import TimezoneFinder, utils  # noqa: E402
-from timezonefinder.configs import COORD2INT_FACTOR  # noqa: E402
-from timezonefinder.shortcut_index import (  # noqa: E402
+from scripts.configs import DOC_ROOT
+from scripts.utils import write_json
+from timezonefinder import TimezoneFinder, utils
+from timezonefinder.configs import COORD2INT_FACTOR
+from timezonefinder.shortcut_index import (
     ABSENT,
     cell_bounds,
     child_cells_of,

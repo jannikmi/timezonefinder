@@ -14,7 +14,6 @@ import pytest
 import yaml
 
 from scripts.configs import PROJECT_ROOT
-from timezonefinder.configs import DATA_FORMAT_VERSION
 from scripts.data_update_guard import (
     ANSWERS_PATH,
     CHANGED_ANSWER_GATE,
@@ -23,9 +22,9 @@ from scripts.data_update_guard import (
     GUARD_FIXTURES_DIR,
     N_SAMPLE_POINTS,
     NO_ZONE,
+    PAYLOAD_PATH,
     PAYLOAD_SIZE_GATES,
     RELEASED_VARIANT,
-    PAYLOAD_PATH,
     answer_sample,
     changed_indices,
     check,
@@ -37,6 +36,7 @@ from scripts.data_update_guard import (
     render_answers,
 )
 from tests.auxiliaries import BENCHMARK_FIXTURES_DIR, WORKFLOW_DIR
+from timezonefinder.configs import DATA_FORMAT_VERSION
 
 UPDATE_WORKFLOW = WORKFLOW_DIR / "check_data_updates.yml"
 RELEASE_WORKFLOW = WORKFLOW_DIR / "release_data_update.yml"

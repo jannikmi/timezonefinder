@@ -39,8 +39,8 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
+from timezonefinder.configs import CoordArrayLike, CoordLists, CoordPairs, OnInvalid
 from timezonefinder.timezonefinder import TimezoneFinder
-from timezonefinder.configs import CoordArrayLike, CoordPairs, CoordLists, OnInvalid
 
 __all__ = [
     "timezone_at",

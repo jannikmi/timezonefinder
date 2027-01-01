@@ -29,16 +29,17 @@ artefacts and verifies their contents independently.
 """
 
 import fnmatch
-from pathlib import Path
 import sys
 import tarfile
 import tempfile
 import zipfile
-from typing import Iterator, NamedTuple
+from collections.abc import Iterator
+from pathlib import Path
+from typing import NamedTuple
 
 import pytest
+
 from scripts.configs import DATA_DISTRIBUTION_NAME, DATA_PACKAGE_ROOT, SOURCE_DATA_DIR
-from timezonefinder.configs import DATA_VERSION_FILENAME
 from tests.auxiliaries import (
     BUILD_SDIST_CMD,
     BUILD_WHEEL_CMD,
@@ -51,6 +52,7 @@ from tests.auxiliaries import (
     filter_paths,
     matches_pattern,
 )
+from timezonefinder.configs import DATA_VERSION_FILENAME
 
 # NOTE: no module-level ``integration`` mark. Building a distribution is what makes a
 # test in here an integration test, and the pattern checks need no build - marking the

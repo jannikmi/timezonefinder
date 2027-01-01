@@ -2,23 +2,24 @@
 Tests for the global functions in timezonefinder
 """
 
-import pytest
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
+import pytest
+
 from tests.auxiliaries import single_location_test
-from tests.locations import BASIC_TEST_LOCATIONS, TEST_LOCATIONS_AT_LAND, TEST_LOCATIONS
+from tests.locations import BASIC_TEST_LOCATIONS, TEST_LOCATIONS, TEST_LOCATIONS_AT_LAND
 from timezonefinder import (
     TimezoneFinder,
     certain_timezone_at,
     get_geometry,
+    global_functions,
     timezone_at,
     timezone_at_land,
     unique_timezone_at,
 )
 from timezonefinder.configs import DEFAULT_DATA_DIR
 from timezonefinder.zone_names import read_zone_names
-from timezonefinder import global_functions
 
 # Load all timezone names for parameterization
 all_timezone_names = read_zone_names(DEFAULT_DATA_DIR)

@@ -13,8 +13,8 @@ import json
 import pytest
 
 from scripts import measure_acceleration_paths
-from scripts.measure_acceleration_paths import STARTUP_METRICS, measure_startup
 from scripts.assert_acceleration_path import interpreted_path_name
+from scripts.measure_acceleration_paths import STARTUP_METRICS, measure_startup
 
 
 def _sample(**overrides) -> dict:

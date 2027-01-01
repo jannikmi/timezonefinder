@@ -1,6 +1,6 @@
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-from collections.abc import Iterator
 from typing import Any
 
 import numpy as np
@@ -17,6 +17,8 @@ from scripts.configs import (
     DEBUG,
     DEBUG_ZONE_CTR_STOP,
     MIN_HOLE_DEDUP_RATIO,
+    ZONE_ID_DTYPE,
+    ZONE_ID_DTYPE_NUMPY_FORMAT,
     CoordinateArray,
     HoleLengthList,
     HoleRegistry,
@@ -24,12 +26,10 @@ from scripts.configs import (
     PolygonList,
     PolynrHolesList,
     ZoneIdArray,
-    ZONE_ID_DTYPE,
-    ZONE_ID_DTYPE_NUMPY_FORMAT,
 )
-from timezonefinder.configs import zone_id_dtype_to_string
 from scripts.helper_classes import Boundaries, GeoJSON, PolygonGeometry, compile_bboxes
 from scripts.utils import canonical_ring_key, to_numpy_polygon_repr
+from timezonefinder.configs import zone_id_dtype_to_string
 
 
 def _validate_numpy_polygons(polygons: PolygonList, kind: str) -> None:
@@ -93,9 +93,7 @@ class ZoneCollection(BaseModel):
         expected_max = self.nr_of_zones - 1
         if max_zone_id != expected_max:
             raise ValueError(
-                "Maximum zone ID ({}) should equal nr_of_zones - 1 ({})".format(
-                    max_zone_id, expected_max
-                )
+                f"Maximum zone ID ({max_zone_id}) should equal nr_of_zones - 1 ({expected_max})"
             )
 
         _validate_non_decreasing(self.poly_zone_ids)

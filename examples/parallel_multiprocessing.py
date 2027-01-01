@@ -19,8 +19,8 @@ This properly amortizes initialization cost across all coordinates processed by 
 """
 
 from multiprocessing import Pool
-from timezonefinder import TimezoneFinder
 
+from timezonefinder import TimezoneFinder
 
 # Sample data to process
 COORDINATES = [

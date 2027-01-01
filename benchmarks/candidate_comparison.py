@@ -37,8 +37,9 @@ fails a build. ``docs/benchmarking_methodology.rst`` explains it to users.
 import math
 import random
 import time
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import Callable, Final, Literal, Sequence, TypeVar
+from typing import Final, Literal, TypeVar
 
 T = TypeVar("T")
 

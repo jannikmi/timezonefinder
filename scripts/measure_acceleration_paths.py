@@ -71,10 +71,11 @@ import json
 import statistics
 import subprocess
 import sys
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Callable, Iterator
+from typing import Any
 
 from benchmarks.candidate_comparison import (
     DEFAULT_BATCH_SIZE,

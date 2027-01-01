@@ -10,10 +10,10 @@ with something to get wrong.
 """
 
 import hashlib
-from pathlib import Path
 import re
 import subprocess
 import zipfile
+from pathlib import Path
 
 import pytest
 
@@ -23,8 +23,8 @@ from scripts.bootstrap_data import (
     data_dir_is_populated,
     declared_data_version,
     describe_data_state,
-    extract_data,
     download_verified,
+    extract_data,
     require_bootstrapped_data,
     select_wheel,
     staged_destination,

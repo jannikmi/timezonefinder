@@ -84,11 +84,11 @@ def measure(
     A construction-only measurement would report that mode as almost free.
     """
     import_rss_before = read_rss()
-    import timezonefinder  # noqa: PLC0415 - measured, so it cannot be top-level
+    import timezonefinder  # measured, so it cannot be top-level
 
     import_rss_after = read_rss()
 
-    import numpy as np  # noqa: PLC0415 - already paid for by timezonefinder
+    import numpy as np  # already paid for by timezonefinder
 
     # Loaded before the baseline so the points themselves are excluded from
     # every delta below.
