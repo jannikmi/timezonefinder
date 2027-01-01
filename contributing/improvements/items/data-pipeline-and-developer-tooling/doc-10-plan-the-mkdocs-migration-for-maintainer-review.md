@@ -1,6 +1,7 @@
-# DOC-10 — plan the MkDocs migration, and put the plan to the maintainer before any conversion
+# DOC-10 — plan the documentation migration, and put the plan to the maintainer before any conversion
 
 - **Location:** produces a plan, not a conversion. The plan belongs on a GitHub issue, which is where [the register rules](../../improvement-register-rules.md) put an item's detail — design tables, measurements and implementation notes — and this entry then names it. Nothing under `docs/` is touched by this item.
+- **The generator is undecided, and deciding it comes first.** The maintainer chose to wait for a stable Zensical 1.0 and then decide again, per the [documentation source format decisions](../../decisions/documentation-source-format-decisions.md), which refuse Material for MkDocs because it reaches end of life. What follows was written for MkDocs: the losslessness contract and its checks hold for any generator, while the named settings have to be re-checked against the one chosen. If that is MyST, the conversion is incremental and this item shrinks to the contract; if it is staying on reStructuredText, it is withdrawn.
 - **Why the migration is not taken directly.** [DOC-9](doc-9-migrate-the-documentation-from-sphinx-to-mkdocs.md) is big-bang: MkDocs cannot read reStructuredText, so 5,332 lines convert in one pull request with no half-way state to retreat to. A review of that diff cannot answer "is anything missing", because the whole file is new on both sides of every hunk. **The maintainer required on 2026-09-06 that the plan be reviewed before implementation**, which is what this item exists to produce; the requirement is recorded in the [documentation source format decisions](../../decisions/documentation-source-format-decisions.md).
 - **The plan must define lossless, because the word decides what the migration is allowed to change.** State the contract as what is preserved and what is deliberately not, and give each half a check that can be run rather than argued.
 - **Preserved — every one of these needs a named verification in the plan:** the visible text of every page; every table row and cell; every code block verbatim; every admonition, image and link target; every published URL; every heading anchor reachable from outside the page; the documented API surface. **Deliberately not preserved:** PDF and ePub, given up with the generator decision; the Sphinx theme's appearance; and the reStructuredText sources themselves, which git retains.
@@ -12,8 +13,8 @@
 - **There are no doctests anywhere in this repository**, so the code snippets are checked by nothing today. The conversion preserves them verbatim; the plan should not assume a test will catch a mangled one.
 - **This item ends in a maintainer decision, and that is its deliverable.** Approving the plan unblocks DOC-9. A plan that finds the losslessness contract unaffordable is an equally good outcome and reopens the generator choice, whose refused options are kept for exactly that.
 - **Changelog sentence it stands under:** none. It produces a plan and changes no shipped file.
-- **Status:** open.
-- **Last touched:** 2026-09-06 — filed when the maintainer required a reviewed plan before the migration.
+- **Status:** parked — resume when Zensical publishes a stable 1.0, by asking the maintainer to choose the generator again.
+- **Last touched:** 2027-01-01 — parked when the maintainer chose to wait for Zensical 1.0 and decide again.
 
 ## Related memory
 
