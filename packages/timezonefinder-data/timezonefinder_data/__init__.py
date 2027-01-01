@@ -6,7 +6,8 @@ an upstream boundary release ships as a new ``timezonefinder-data`` without a
 dataset can pin it without giving up code fixes.
 """
 
-from importlib.metadata import PackageNotFoundError, version as _metadata_version
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _metadata_version
 from pathlib import Path
 
 # The packaged data directory. A real filesystem path rather than an

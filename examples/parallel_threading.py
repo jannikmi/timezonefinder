@@ -10,8 +10,8 @@ This balances the cost of initialization with the overhead of a shared global si
 """
 
 import threading
-from timezonefinder import TimezoneFinder
 
+from timezonefinder import TimezoneFinder
 
 # Sample data to process
 COORDINATES = [

@@ -15,15 +15,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from timezonefinder import TimezoneFinder
 from timezonefinder._data_integrity import (
     DataIntegrityError,
     validate_payload_offset_table,
     validate_payload_offset_width,
 )
-from timezonefinder import TimezoneFinder
+from timezonefinder.block_payload import PAYLOAD_WORD_DTYPE
 from timezonefinder.configs import BLOCK_PAYLOAD_OFFSET_DTYPE, DEFAULT_DATA_DIR
 from timezonefinder.coord_accessors import FileCoordAccessor, MemoryCoordAccessor
-from timezonefinder.block_payload import PAYLOAD_WORD_DTYPE
 from timezonefinder.flatbuf.io.polygons import (
     derive_payload_offset_table,
     get_coordinate_path,

@@ -28,22 +28,23 @@ smaller ``tzfpy`` agreement chart uses matplotlib directly, under the same deter
 SVG constraints.
 """
 
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 import matplotlib
 
 # before pyplot, which otherwise picks an interactive backend that CI has no display for
 matplotlib.use("Agg")
 
-import matplotlib.pyplot as plt  # noqa: E402
-import pandas as pd  # noqa: E402
-import seaborn as sns  # noqa: E402
-from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter  # noqa: E402
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+from matplotlib.lines import Line2D
+from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
 
-from scripts.benchmark_utils import machine_label  # noqa: E402
-from scripts.measure_batch_break_even import (  # noqa: E402
+from scripts.benchmark_utils import machine_label
+from scripts.measure_batch_break_even import (
     MIN_CALLS_PER_ROUND,
     break_even,
     comparison_of,
@@ -54,7 +55,7 @@ from scripts.measure_batch_break_even import (  # noqa: E402
     scaled_rungs,
     speedup,
 )
-from scripts.render_benchmark_reports import batch_break_even_settings  # noqa: E402
+from scripts.render_benchmark_reports import batch_break_even_settings
 
 #: Salt for the element ids matplotlib derives by hashing. Its default is ``None``, which
 #: means a fresh ``uuid4`` per process - so without this line the committed SVG differs

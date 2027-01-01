@@ -1,9 +1,8 @@
 """Analytic area, integrated work, heuristic guarantees and geometry safety."""
 
 import itertools
-from types import SimpleNamespace
-
 import math
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -13,6 +12,7 @@ from scripts.shortcut_ordering import (
     ACTIVE_VERTEX,
     BBOX,
     BLOCK_PROBE,
+    DEFAULT_COST_COEFFICIENTS,
     HOLE_BBOX,
     HOLE_LOOKUP,
     HOLE_UNION_PROBE,
@@ -20,7 +20,6 @@ from scripts.shortcut_ordering import (
     CellOptimizer,
     CheckCost,
     ShortcutOrderer,
-    DEFAULT_COST_COEFFICIENTS,
     cell_envelope,
     cell_region,
     spherical_area,

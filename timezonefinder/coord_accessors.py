@@ -10,8 +10,8 @@ mode additionally held every ring pre-decoded, which is what made it a different
 path rather than a different buffer.
 """
 
-from abc import ABC, abstractmethod
 import mmap
+from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import BinaryIO
 

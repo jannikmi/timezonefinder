@@ -50,23 +50,23 @@ import matplotlib
 # before pyplot, which otherwise picks an interactive backend that CI has no display for
 matplotlib.use("Agg")
 
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib import patheffects  # noqa: E402
-from matplotlib.axes import Axes  # noqa: E402
-from matplotlib.figure import Figure  # noqa: E402
-from matplotlib.patches import (  # noqa: E402
+import matplotlib.pyplot as plt
+from matplotlib import patheffects
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
+from matplotlib.patches import (
     Circle,
     Ellipse,
     FancyBboxPatch,
     PathPatch,
     Rectangle,
 )
-from matplotlib.path import Path as MplPath  # noqa: E402
+from matplotlib.path import Path as MplPath
 
-from scripts.configs import DOC_ROOT  # noqa: E402
-from scripts.shortcut_index_figure import Box, Ring, clip_ring  # noqa: E402
-from scripts.utils import write_json  # noqa: E402
-from timezonefinder import TimezoneFinder  # noqa: E402
+from scripts.configs import DOC_ROOT
+from scripts.shortcut_index_figure import Box, Ring, clip_ring
+from scripts.utils import write_json
+from timezonefinder import TimezoneFinder
 
 FIGURE_PATH = DOC_ROOT / "hero_banner.svg"
 PNG_PATH = DOC_ROOT / "hero_banner.png"

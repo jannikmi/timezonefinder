@@ -17,18 +17,18 @@ pinned version is what lets someone else repeat the lookup exactly.
 On Windows, ``pip install tzdata`` first: the platform ships no timezone database.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
 from timezonefinder import TimezoneFinder
 
 # (station, lng, lat, UTC timestamp) - the last row has an out-of-range longitude
 OBSERVATIONS = [
-    ("Berlin", 13.358, 52.5061, datetime(2026, 1, 15, 12, tzinfo=timezone.utc)),
-    ("Berlin", 13.358, 52.5061, datetime(2026, 7, 15, 12, tzinfo=timezone.utc)),
-    ("New York", -74.0060, 40.7128, datetime(2026, 7, 15, 12, tzinfo=timezone.utc)),
-    ("Sydney", 151.2093, -33.8688, datetime(2026, 7, 15, 12, tzinfo=timezone.utc)),
-    ("broken GPS fix", 999.0, 0.0, datetime(2026, 7, 15, 12, tzinfo=timezone.utc)),
+    ("Berlin", 13.358, 52.5061, datetime(2026, 1, 15, 12, tzinfo=UTC)),
+    ("Berlin", 13.358, 52.5061, datetime(2026, 7, 15, 12, tzinfo=UTC)),
+    ("New York", -74.0060, 40.7128, datetime(2026, 7, 15, 12, tzinfo=UTC)),
+    ("Sydney", 151.2093, -33.8688, datetime(2026, 7, 15, 12, tzinfo=UTC)),
+    ("broken GPS fix", 999.0, 0.0, datetime(2026, 7, 15, 12, tzinfo=UTC)),
 ]
 
 

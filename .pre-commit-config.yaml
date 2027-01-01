@@ -2,8 +2,6 @@ repos:
     -   repo: https://github.com/pre-commit/pre-commit-hooks
         rev: v6.0.0
         hooks:
-            -   id: check-ast  # Is it valid Python?
-            -   id: debug-statements # no debbuging statements used
             -   id: trailing-whitespace
                 # The vendored upstream reduced-zone mapping is kept byte-for-byte as
                 # released: tests/test_reduced_zone_mapping.py re-hashes it against the
@@ -72,11 +70,6 @@ repos:
         rev: 'v0.27'
         hooks:
             -   id: validate-pyproject
-
-    -   repo: https://github.com/asottile/pyupgrade
-        rev: v3.22.0
-        hooks:
-            -   id: pyupgrade
 
     -   repo: https://github.com/pre-commit/mirrors-mypy
         rev: v2.5.0

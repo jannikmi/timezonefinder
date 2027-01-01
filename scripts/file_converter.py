@@ -30,19 +30,16 @@ Note: the poly ids within one shortcut entry are sorted for optimal performance
 import shutil
 from pathlib import Path
 from typing import Any
-from numpy.typing import NDArray
 
 import numpy as np
+from numpy.typing import NDArray
 
-from scripts.timezone_data import TimezoneData
-from scripts.shortcuts import compile_shortcuts
-from scripts.helper_classes import Boundaries
-
+from scripts.block_index import build_block_index, rotate_rings
 from scripts.configs import (
     DEFAULT_INPUT_PATH,
-    SOURCE_DATA_DIR,
     DTYPE_FORMAT_H_NUMPY,
     DTYPE_FORMAT_SIGNED_I_NUMPY,
+    SOURCE_DATA_DIR,
     ZONE_ID_DTYPE,
     ZONE_ID_DTYPE_CHOICES,
     ZONE_ID_DTYPE_NAME,
@@ -50,26 +47,26 @@ from scripts.configs import (
     resolve_data_version,
     resolve_zone_id_dtype,
 )
-from scripts.block_index import build_block_index, rotate_rings
-from timezonefinder._data_integrity import validate_block_payload, validate_data_dir
+from scripts.helper_classes import Boundaries
 from scripts.reporting import report_path_for, write_data_report_from_binary
+from scripts.shortcuts import compile_shortcuts
+from scripts.timezone_data import TimezoneData
 from scripts.utils import time_execution, write_json
+from timezonefinder._data_integrity import validate_block_payload, validate_data_dir
+from timezonefinder.block_payload import encode_ring
+from timezonefinder.configs import (
+    BLOCK_BASE_DTYPE,
+    BLOCK_WIDTH_DTYPE,
+    DATA_VERSION_FILENAME,
+    POLYGON_BLOCK_SIZE,
+    UNKNOWN_DATA_VERSION,
+    VERTEX_COUNT_DTYPE,
+)
 from timezonefinder.flatbuf.io.polygons import (
     get_coordinate_path,
     write_polygon_collection_flatbuffer,
 )
 from timezonefinder.flatbuf.schemas import get_schemas_dir, iter_schema_files
-from timezonefinder.configs import (
-    DATA_VERSION_FILENAME,
-    UNKNOWN_DATA_VERSION,
-)
-from timezonefinder.block_payload import encode_ring
-from timezonefinder.configs import (
-    BLOCK_BASE_DTYPE,
-    BLOCK_WIDTH_DTYPE,
-    POLYGON_BLOCK_SIZE,
-    VERTEX_COUNT_DTYPE,
-)
 from timezonefinder.np_binary_helpers import (
     get_block_bases_path,
     get_block_offsets_path,

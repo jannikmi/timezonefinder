@@ -14,14 +14,14 @@ from timezonefinder.configs import (
 )
 
 try:
-    from numba import njit, boolean, f8
+    from numba import boolean, f8, njit
     from numba.types import Array
 
     using_numba = True
 except ImportError:
     using_numba = False
     # replace Numba functionality with "transparent" implementations
-    from timezonefinder._numba_replacements import njit, boolean, Array, f8
+    from timezonefinder._numba_replacements import Array, boolean, f8, njit
 
 FloatCoordType1D = Array(f8, 1, "A")
 

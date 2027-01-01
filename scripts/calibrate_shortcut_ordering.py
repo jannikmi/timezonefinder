@@ -16,29 +16,30 @@ the model file.
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager
-from datetime import date
 import hashlib
 import json
 import math
 import platform
 import random
 import time
+from collections.abc import Iterable, Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
+from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Final, Iterable, Iterator, Sequence, cast
+from typing import Any, Final, cast
 
 import numpy as np
 from shapely import Polygon
 
 from benchmarks.candidate_comparison import compare_candidates
-from scripts.benchmark_utils import cpu_info, get_system_status
 from scripts.assert_acceleration_path import (
     PACKED_ACCELERATION_IMPLEMENTATIONS,
     PACKED_BUFFER_FACTORIES,
     active_acceleration_path,
 )
+from scripts.benchmark_utils import cpu_info, get_system_status
 from scripts.shortcut_ordering import (
     DEFAULT_COST_COEFFICIENTS,
     CostCoefficients,

@@ -20,9 +20,6 @@ import xml.etree.ElementTree as ElementTree
 import numpy as np
 import pytest
 
-from timezonefinder import TimezoneFinder
-from timezonefinder.utils import coord2int
-
 from scripts.border_sampling import Candidate, CandidatePair
 from scripts.configs import DOC_ROOT, PROJECT_ROOT, read_data_version
 from scripts.measure_tzfpy_agreement import (
@@ -31,9 +28,9 @@ from scripts.measure_tzfpy_agreement import (
     DOCS_LAYOUT,
     LABEL_ROOM_BELOW_PT,
     MEASUREMENT_PATH,
+    OVERLAP_POLICY,
     PAPER_CHART_PATH,
     PAPER_LAYOUT,
-    OVERLAP_POLICY,
     SUBSTANTIVE,
     AgreementCounts,
     ChartPoint,
@@ -54,6 +51,8 @@ from scripts.measure_tzfpy_agreement import (
     render_chart,
     render_paper_chart,
 )
+from timezonefinder import TimezoneFinder
+from timezonefinder.utils import coord2int
 
 
 class _FakeTzfpy:

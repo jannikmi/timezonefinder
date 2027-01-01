@@ -20,13 +20,13 @@ from timezonefinder.shortcut_index import ABSENT
 
 pytest.importorskip("line_profiler", reason="prototypes/ needs the `proto` group")
 
-from prototypes.query_stage_profile import (  # noqa: E402
+from prototypes.query_stage_profile import (
     BATCH_SIZE,
     QUERY_STRATA,
     examined_candidates,
     make_ladder,
 )
-from tests.auxiliaries import load_benchmark_points  # noqa: E402
+from tests.auxiliaries import load_benchmark_points
 
 # The profiler's own batch, not a sample of it. A correct and a run-to-the-end count
 # differ on very few points - 40 of 2,000 on the ambiguous stratum, 10 on ``on_land``,

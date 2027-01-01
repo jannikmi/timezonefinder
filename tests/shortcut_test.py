@@ -5,7 +5,6 @@ test the actually stored shortcut binary file
 import numpy as np
 import pytest
 
-
 from scripts.shortcuts import check_shortcut_sorting
 from tests.auxiliaries import (
     AMBIGUOUS_SHORTCUT_POINTS_FIXTURE,

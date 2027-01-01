@@ -7,8 +7,8 @@ exercise that check offline: the release API is mocked at the one function that
 touches the network, which is what lets everything above it be tested at all.
 """
 
-import json
 import http.client
+import json
 import urllib.error
 from email.message import Message
 from pathlib import Path

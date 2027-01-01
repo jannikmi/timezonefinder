@@ -57,6 +57,16 @@ SELECTED_RULE_PROBES = {
     "B905": "for a, b in zip([1], [2]):\n    print(a, b)\n",
     # RUF013, implicit Optional
     "RUF013": "def f(x: int = None):\n    return x\n",
+    # The four below are the only thing checking what they check: no separate isort,
+    # pyupgrade or debug-statements hook runs beside ruff.
+    # I, import order
+    "I001": "import sys\nimport os\n\nprint(sys, os)\n",
+    # UP, syntax older than `target-version`
+    "UP035": "from typing import Callable\n\nprint(Callable)\n",
+    # T10, leftover debugger call
+    "T100": "breakpoint()\n",
+    # RUF100, a noqa that suppresses nothing
+    "RUF100": "x = 1  # noqa: F821\n",
 }
 
 # A file under the exempted directory that ruff has something to say about, so the

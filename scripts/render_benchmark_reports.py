@@ -23,10 +23,10 @@ changed.
 
 import argparse
 import re
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
-from collections.abc import Iterator, Sequence
 from pathlib import Path
-from typing import Any, Callable, NamedTuple
+from typing import Any, NamedTuple
 
 from benchmarks.candidate_comparison import CandidateComparison
 from scripts.benchmark_utils import (
@@ -34,11 +34,11 @@ from scripts.benchmark_utils import (
     TZFPY_DISTRIBUTION,
     BenchmarkReporter,
     add_system_status_section,
+    comparability_info,
+    cpu_model,
     decimals_for_magnitude,
     format_bytes,
     load_benchmark_json,
-    comparability_info,
-    cpu_model,
     machine_label,
 )
 from scripts.configs import (

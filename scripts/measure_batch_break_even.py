@@ -60,9 +60,10 @@ import csv
 import json
 import random
 import sys
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Callable, Final, Literal, NamedTuple, Sequence
+from typing import Any, Final, Literal, NamedTuple
 
 import numpy as np
 

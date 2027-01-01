@@ -514,7 +514,7 @@ hook3:
 	@uv run pre-commit clean
 
 clean:
-	rm -rf .pytest_cache .coverage coverage.xml tests/__pycache__ .mypyp_cache/ .tox
+	rm -rf .pytest_cache .coverage coverage.xml tests/__pycache__ .mypy_cache/ .ruff_cache/ .tox
 
 # compile flatbuffers files:
 # NOTE: flatc derives the output path from the schema's namespace and writes an empty
@@ -534,7 +534,7 @@ flatbuf:
 		timezonefinder/flatbuf/generated/
 	@rm -rf $(FLATBUF_GEN_DIR)
 # The committed bindings are flatc output *after* the pre-commit pipeline (ruff-format
-# collapses quotes, pyupgrade drops the redundant `object` base). Normalising here keeps
+# collapses quotes, ruff-check drops the redundant `object` base). Normalising here keeps
 # `git diff` after this target readable - otherwise every file churns on formatting alone
 # and a real codegen change is invisible. pre-commit exits non-zero when it fixes files.
 	@uv run pre-commit run --files timezonefinder/flatbuf/generated/*/*.py > /dev/null || true

@@ -62,7 +62,7 @@ def measure(lng: float, lat: float) -> dict:
     rss_at_start = read_rss()
 
     import_started = time.perf_counter()
-    import timezonefinder  # noqa: PLC0415 - measured, so it cannot be top-level
+    import timezonefinder  # measured, so it cannot be top-level
 
     import_seconds = time.perf_counter() - import_started
     rss_after_import = read_rss()

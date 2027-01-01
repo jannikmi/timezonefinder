@@ -480,7 +480,7 @@ def _simulate(
             runs = all_needs_succeeded
         else:
             condition = str(condition)
-            value = eval(  # noqa: S307 - the input is this repository's own workflow
+            value = eval(  # the input is this repository's own workflow
                 _as_python(condition),
                 {},
                 {

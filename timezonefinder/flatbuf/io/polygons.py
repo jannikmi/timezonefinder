@@ -1,26 +1,27 @@
-import flatbuffers
 import mmap
-import numpy as np
 from collections.abc import Callable
 from pathlib import Path
 from typing import BinaryIO, Final
 
+import flatbuffers
+import numpy as np
+
 from timezonefinder.block_payload import PAYLOAD_WORD_DTYPE
 from timezonefinder.configs import DEFAULT_DATA_DIR, IntegerLike
-from timezonefinder.layout import incompatible_layout_error
 from timezonefinder.flatbuf.generated.polygons.Polygon import (
-    PolygonStart,
-    PolygonEnd,
     PolygonAddPayload,
+    PolygonEnd,
+    PolygonStart,
 )
 from timezonefinder.flatbuf.generated.polygons.PolygonCollection import (
     PolygonCollection,
-    PolygonCollectionStart,
-    PolygonCollectionEnd,
-    PolygonCollectionAddPolygons,
     PolygonCollectionAddLayoutVersion,
+    PolygonCollectionAddPolygons,
+    PolygonCollectionEnd,
+    PolygonCollectionStart,
     PolygonCollectionStartPolygonsVector,
 )
+from timezonefinder.layout import incompatible_layout_error
 
 # Byte offset of a field inside a FlatBuffers vtable, as the generated accessors spell
 # it: `Polygon.PayloadAsNumpy` opens with `self._tab.Offset(4)` and

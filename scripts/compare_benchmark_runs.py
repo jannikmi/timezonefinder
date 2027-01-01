@@ -42,9 +42,10 @@ drifts over the job's lifetime does not masquerade as a code change.
 import argparse
 import re
 import sys
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable, Sequence
+from typing import Any
 
 from scripts.benchmark_noise import collect_estimator_values
 from scripts.benchmark_utils import (

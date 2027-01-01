@@ -1,6 +1,6 @@
+import warnings
 from importlib.util import find_spec
 from pathlib import Path
-import warnings
 
 import pytest
 
@@ -20,13 +20,13 @@ from tests.locations import (
 )
 from timezonefinder.configs import DEFAULT_DATA_DIR
 from timezonefinder.shortcut_index import ABSENT
-from timezonefinder.zone_names import read_zone_names
 from timezonefinder.timezonefinder import (
     AbstractTimezoneFinder,
     TimezoneFinder,
     TimezoneFinderL,
 )
 from timezonefinder.utils import is_ocean_timezone
+from timezonefinder.zone_names import read_zone_names
 
 DEBUG = False
 # more extensive testing (e.g. get geometry for every single zone), switch off for CI/CD

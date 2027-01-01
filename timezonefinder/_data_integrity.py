@@ -26,18 +26,6 @@ from timezonefinder.block_payload import (
     decode_ring,
     ring_payload_length,
 )
-from timezonefinder.flatbuf.schemas import (
-    SCHEMA_SUFFIX,
-    get_schemas_dir,
-    iter_schema_files,
-)
-from timezonefinder.flatbuf.io.polygons import (
-    derive_payload_offset_table,
-    get_coordinate_path,
-    get_polygon_collection,
-    read_payload_at,
-    read_payload_from_binary,
-)
 from timezonefinder.configs import (
     BLOCK_BASE_DTYPE,
     BLOCK_OFFSET_DTYPE,
@@ -48,6 +36,18 @@ from timezonefinder.configs import (
     SOURCE_COORD_STEP,
     VERTEX_COUNT_DTYPE,
     ZONE_ID_RESULT_DTYPE,
+)
+from timezonefinder.flatbuf.io.polygons import (
+    derive_payload_offset_table,
+    get_coordinate_path,
+    get_polygon_collection,
+    read_payload_at,
+    read_payload_from_binary,
+)
+from timezonefinder.flatbuf.schemas import (
+    SCHEMA_SUFFIX,
+    get_schemas_dir,
+    iter_schema_files,
 )
 from timezonefinder.np_binary_helpers import (
     get_block_bases_path,

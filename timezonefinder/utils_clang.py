@@ -1,7 +1,6 @@
 from typing import Any, Final
 
 import cffi
-
 import numpy as np
 
 ffi: cffi.FFI | None = None

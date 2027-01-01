@@ -1,8 +1,8 @@
 import json
-from pathlib import Path
+from collections.abc import Callable
 from os.path import abspath
+from pathlib import Path
 from time import time
-from typing import Callable
 
 import numpy as np
 

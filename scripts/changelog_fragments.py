@@ -22,9 +22,10 @@ include and what ships - so nothing downstream learns about fragments.
 import argparse
 import re
 import sys
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final, Iterable, Sequence
+from typing import Final
 
 REPO_ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 FRAGMENT_ROOT: Final[Path] = REPO_ROOT / "changelog.d"

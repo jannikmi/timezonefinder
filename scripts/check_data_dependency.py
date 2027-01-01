@@ -15,13 +15,13 @@ then asks the index the same question that resolver will ask - is there a releas
 non-yanked version satisfying this? - rather than reimplementing an answer.
 """
 
-from argparse import ArgumentParser
 import json
-from pathlib import Path
 import sys
+import zipfile
+from argparse import ArgumentParser
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-import zipfile
 
 from packaging.requirements import Requirement
 from packaging.utils import (

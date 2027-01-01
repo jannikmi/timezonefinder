@@ -75,15 +75,16 @@ import argparse
 import io
 import json
 import sys
+from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
-from typing import Callable, Iterable, NamedTuple, Sequence
+from typing import NamedTuple
 
 import numpy as np
 
 from scripts.benchmark_utils import TZFPY_DISTRIBUTION, tzfpy_version
 from scripts.border_sampling import BorderGeometry, Candidate, CandidatePair
-from scripts.utils import write_json
 from scripts.configs import DOC_ROOT, PROJECT_ROOT, read_data_version
+from scripts.utils import write_json
 from tests.auxiliaries import (
     AMBIGUOUS_SHORTCUT_POINTS_FIXTURE,
     ON_LAND_POINTS_FIXTURE,

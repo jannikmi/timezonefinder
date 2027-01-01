@@ -40,7 +40,6 @@ from pathlib import Path
 import numpy as np
 
 from scripts.configs import DEBUG, read_data_version
-from timezonefinder.shortcut_index import ABSENT
 from tests.auxiliaries import (
     AMBIGUOUS_SHORTCUT_POINTS_FIXTURE,
     BENCHMARK_FIXTURES_DIR,
@@ -57,6 +56,7 @@ from tests.auxiliaries import (
 )
 from timezonefinder import TimezoneFinder
 from timezonefinder.configs import SHORTCUT_BLOCK_SIDE, SHORTCUT_ROOT_COLUMNS
+from timezonefinder.shortcut_index import ABSENT
 from timezonefinder.utils import coord2int
 
 DEFAULT_SEED = 42

@@ -4,14 +4,13 @@ from datetime import date
 
 import pytest
 
-from scripts.configs import DATA_RELEASES_FILE
+from scripts.configs import DATA_RELEASES_FILE, validate_data_distribution_version
 from scripts.data_releases import (
     RELEASES_HEADING,
     insert_data_release,
     main,
     validate_release_order,
 )
-from scripts.configs import validate_data_distribution_version
 
 PREVIOUS_RELEASE = (
     "- `1.2026.3` - timezone-boundary-builder "

@@ -1,9 +1,6 @@
-from typing import NamedTuple
+from typing import Literal, NamedTuple
+
 import numpy as np
-
-from typing import Literal
-
-
 from pydantic import (
     AliasPath,
     BaseModel,

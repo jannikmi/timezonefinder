@@ -101,10 +101,10 @@ test=[
     "packaging>=23",
 ]
 dev = [
+    # mypy and rstcheck are deliberately absent: they run only as pre-commit hooks, whose
+    # environments decide which stubs and directives they see. A second copy here reports
+    # errors the hook does not. Run one alone with `uv run pre-commit run mypy --all-files`.
     "pre-commit",
-    "mypy",
-    "rstcheck",
-    "isort",
     # see .pre-commit-config.yaml: held with the hook rev, and the doccmd hook's
     # ruff pin, so they agree
     "ruff<0.18",
@@ -222,7 +222,8 @@ timezonefinder = ["inside_polygon_ext.c"]
 
 [tool.ruff]
 target-version = "py312"
-src = ["timezonefinder", "tests", "build.py"]
+# The directories first-party packages are imported from, which import sorting reads.
+src = [".", "packages/timezonefinder-data"]
 
 [tool.ruff.lint]
 # `lint.exclude` rather than the top-level `exclude`, and stated here rather than on
@@ -239,10 +240,13 @@ src = ["timezonefinder", "tests", "build.py"]
 exclude = ["prototypes/*"]
 # ruff's default set is E4, E7, E9, F; those four are repeated here because naming any
 # `select` replaces the default rather than adding to it.
-select = ["E4", "E7", "E9", "F", "B", "RUF013"]
-
-[tool.ruff.lint.isort]
-known-local-folder = ["timezonefinder"]
+# Beyond the defaults: I sorts imports, UP modernises syntax to `target-version`, T10
+# rejects leftover debugger calls, and RUF100 removes a `noqa` that suppresses nothing.
+select = ["E4", "E7", "E9", "F", "B", "I", "T10", "UP", "RUF013", "RUF100"]
+# The PEP 695 rewrites are not style-only: a `type X = ...` alias is a `TypeAliasType`
+# at run time, not the type it names, and the exported aliases are part of the package.
+# UP047 is left out with UP040 so that the two spellings are not mixed.
+ignore = ["UP040", "UP047"]
 
 [tool.pytest.ini_options]
 # excludes benchmarks/ (pytest-benchmark suites) from default collection: `make

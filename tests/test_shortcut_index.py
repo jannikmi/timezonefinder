@@ -21,15 +21,15 @@ import numpy as np
 import pytest
 
 from scripts.configs import ZONE_ID_DTYPE
-from timezonefinder import utils
-from timezonefinder._data_integrity import (
-    DataIntegrityError,
-    validate_shortcut_index,
-)
 from tests.auxiliaries import (
     AMBIGUOUS_SHORTCUT_POINTS_FIXTURE,
     RANDOM_POINTS_FIXTURE,
     load_benchmark_points,
+)
+from timezonefinder import utils
+from timezonefinder._data_integrity import (
+    DataIntegrityError,
+    validate_shortcut_index,
 )
 from timezonefinder.configs import (
     COORD2INT_FACTOR,
@@ -39,20 +39,20 @@ from timezonefinder.configs import (
     ZONE_ID_RESULT_DTYPE,
 )
 from timezonefinder.shortcut_index import (
+    _HEADER_SIZE,
     ABSENT,
     BLOCK_CELLS,
     BLOCK_SIDE,
     CHILD_COLUMNS,
     CHILD_ROWS,
     CHILD_WIDTH,
+    FILE_IDENTIFIER,
     ROOT_CELLS,
     ROOT_COLUMNS,
     ROOT_ROWS,
     ROOT_WIDTH,
-    TABLE_DTYPE,
-    _HEADER_SIZE,
-    FILE_IDENTIFIER,
     SHORTCUT_LAYOUT_VERSION,
+    TABLE_DTYPE,
     ShortcutOverflowError,
     block_position_of,
     build_shortcut_index,

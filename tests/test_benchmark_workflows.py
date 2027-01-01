@@ -23,8 +23,8 @@ artifacts, so the counts pinned below cover both.
 """
 
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
@@ -363,7 +363,7 @@ def _evaluate(expression: str, context: dict[str, Any]) -> bool:
         ),
         "startsWith": lambda value, prefix: str(value).startswith(prefix),
     }
-    return bool(eval(body, {"__builtins__": {}}, namespace))  # noqa: S307
+    return bool(eval(body, {"__builtins__": {}}, namespace))
 
 
 @pytest.mark.unit

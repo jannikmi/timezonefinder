@@ -38,9 +38,9 @@ from scripts.compare_benchmark_runs import (
     REGRESSION_THRESHOLD_PCT,
     BenchmarkComparison,
     benchmark_set_warnings,
-    comparison_estimator,
     comparability_warnings,
     compare_runs,
+    comparison_estimator,
     regressions,
     tracked_estimator,
 )
