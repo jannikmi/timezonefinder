@@ -1,53 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798751255323,
+  "lastUpdate": 1798767492278,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
-          "id": "b38013393f78ca3b25a06554d7737f809c8c9614",
-          "message": "Prepare batch benchmarks for safe CI promotion (#566)\n\n* BATCH-2: track batch lookup performance\n\n* Retire BATCH-2 from the improvement queue\n\n* Sequence BATCH-2 after comparator compatibility\n\n* Regenerate benchmark reports after rebase",
-          "timestamp": "2026-08-31T11:17:53+02:00",
-          "tree_id": "67c0fa94469384debbd762f9813865a017ca51ca",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/b38013393f78ca3b25a06554d7737f809c8c9614"
-        },
-        "date": 1788167936148,
-        "tool": "pytest",
-        "benches": [
-          {
-            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
-            "unit": "lookups/sec",
-            "value": 558145.1007595543,
-            "range": "± 17689",
-            "extra": "min of 141 round(s) on Intel(R) Xeon(R) 6973P-C @ 2.6000 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 883817.2704256497,
-            "range": "± 43306",
-            "extra": "min of 304 round(s) on Intel(R) Xeon(R) 6973P-C @ 2.6000 GHz"
-          },
-          {
-            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
-            "unit": "lookups/sec",
-            "value": 158559.74978509016,
-            "range": "± 11972",
-            "extra": "min of 51 round(s) on Intel(R) Xeon(R) 6973P-C @ 2.6000 GHz"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -20910,6 +20865,93 @@ window.BENCHMARK_DATA = {
             "range": "± 6225",
             "unit": "lookups/sec",
             "extra": "min of 94 round(s) on AMD EPYC 9V74 80-Core Processor @ 3.6694 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "e42fe5e755cc7c605c517736a79ad1db2c0d6acd",
+          "message": "maintainer-decisions: wait for Zensical 1.0, then choose the docs generator again (#843)\n\nThe maintainer reopened the move from Sphinx to MkDocs and chose to wait.\nMaterial for MkDocs, the theme that decision rested on, announces its end of\nlife for 2027-05-05 and names Zensical, still in beta, as its successor.\n\nParks DOC-10 on that trigger, keeps DOC-9 and DOC-6 blocked behind it, and\nrecords what trial conversions to Zensical and to MyST measured, so that the\nnext decision does not start from nothing.\n\n\nClaude-Session: https://claude.ai/code/session_01XJqV75RBxR2zFoyYq42Gd6\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T01:37:15Z",
+          "tree_id": "ca2344b777fc8757b65c538428dc85f94419d030",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/e42fe5e755cc7c605c517736a79ad1db2c0d6acd"
+        },
+        "date": 1798767489266,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "TimezoneFinder.timezone_at() - random points, in-memory",
+            "value": 801175.48467164,
+            "range": "± 17865",
+            "unit": "lookups/sec",
+            "extra": "min of 259 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - unique-shortcut points, in-memory",
+            "value": 999143.9334760288,
+            "range": "± 52289",
+            "unit": "lookups/sec",
+            "extra": "min of 352 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_at() - ambiguous-shortcut points, in-memory",
+            "value": 169644.00951041759,
+            "range": "± 13347",
+            "unit": "lookups/sec",
+            "extra": "min of 63 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - random points, file-based",
+            "value": 4435203.451609374,
+            "range": "± 137054",
+            "unit": "lookups/sec",
+            "extra": "min of 928 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - unique-shortcut points, file-based",
+            "value": 33098116.05505663,
+            "range": "± 2666495",
+            "unit": "lookups/sec",
+            "extra": "min of 5442 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_ids_at() - ambiguous-shortcut points, file-based",
+            "value": 227264.7110265697,
+            "range": "± 4141",
+            "unit": "lookups/sec",
+            "extra": "min of 77 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - random points, file-based",
+            "value": 4237166.047755168,
+            "range": "± 176372",
+            "unit": "lookups/sec",
+            "extra": "min of 950 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - unique-shortcut points, file-based",
+            "value": 23878886.28932864,
+            "range": "± 2691914",
+            "unit": "lookups/sec",
+            "extra": "min of 4608 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
+          },
+          {
+            "name": "TimezoneFinder.timezone_names_at() - ambiguous-shortcut points, file-based",
+            "value": 224777.0077217767,
+            "range": "± 5620",
+            "unit": "lookups/sec",
+            "extra": "min of 62 round(s) on AMD EPYC 7763 64-Core Processor @ 3.2582 GHz"
           }
         ]
       }
