@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798767492278,
+  "lastUpdate": 1798767494501,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
@@ -20970,72 +20970,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "b38013393f78ca3b25a06554d7737f809c8c9614",
-          "message": "Prepare batch benchmarks for safe CI promotion (#566)\n\n* BATCH-2: track batch lookup performance\n\n* Retire BATCH-2 from the improvement queue\n\n* Sequence BATCH-2 after comparator compatibility\n\n* Regenerate benchmark reports after rebase",
-          "timestamp": "2026-08-31T11:17:53+02:00",
-          "tree_id": "67c0fa94469384debbd762f9813865a017ca51ca",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/b38013393f78ca3b25a06554d7737f809c8c9614"
-        },
-        "date": 1788167939655,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "memory::TimezoneFinderL::init_heap",
-            "value": 1.007990837097168,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.1997 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinderL::steady_heap",
-            "value": 1.008169174194336,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.1997 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::init_heap",
-            "value": 1.6031408309936523,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.1997 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::steady_heap",
-            "value": 1.6116704940795898,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.1997 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::init_heap",
-            "value": 62.6129846572876,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.1997 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
-            "value": 62.62173843383789,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6973P-C @ 4.1997 GHz"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "10c028d8cc42c147cc7f4310f2d78ccc09c4d128",
           "message": "Report a second estimator beside the tracked one in the benchmark comparison (#565)\n\n* BENCH-1: report a second estimator beside the tracked one\n\nThe pull request comparison reduced each side to a single `min` and\ndiscarded every other statistic pytest-benchmark had already recorded,\nwhich left the table unable to express \"no demonstrable difference\" -\nthe answer the shortcut structure comparison actually needed, where\n`min` said +0.5% and a round-level sign count said 26 of 61.\n\nEvery row now carries its `median` change beside the `min` change and\nis marked `unresolved` where the two land on different sides of the\nflag. The flag itself is unchanged and still derived from the tracked\nestimator, so what CI reports for a real change is the same; a report\ncarrying only one statistic drops the column instead of failing the\ncomparison.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* BENCH-1: rewrite the item to the remaining A/B harness\n\nThe dispersion reporting shipped, so the entry describes only what is\nleft: the paired, order-alternating harness three prototypes have now\nhand-rolled, and the recorded reason not to attempt in-process\ninterleaving blind.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* BENCH-1: narrow the item to the remaining harness\n\nThe register is a to-do list, not a history, so the entry carried\nshipped work it should not have: a \"Shipped\" bullet and prose framing\nthe second-estimator reporting as a change. Both are gone.\n\nWhat is left is one subject - a reusable, order-alternating harness for\ncomparing two candidate implementations of one stage - so the entry,\nits filename and its ranking row now name that instead of the\nbase/head comparison. FMT-1's cross-reference described the old\nsubject and is rewritten to the lasting fact.\n\nAlso records why a change to the comparison table cannot be seen on its\nown pull request: `benchmark-comment` is a `workflow_run` job and runs\nthe default branch's copy of the script.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* BENCH-1: pin the seam with the one-sided benchmark handling\n\nRebasing onto #566 put two changes in the same function: rows are now\nrestricted to the benchmarks both sides carry, while the corroborating\nestimator is reduced per side over everything that side holds. The\nconflict resolution is only correct because the second estimator is\nlooked up by name, so a head-only benchmark cannot pair one row's min\nagainst another row's median. A test now says so.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>",
           "timestamp": "2026-08-31T14:16:57+02:00",
@@ -37454,6 +37388,72 @@ window.BENCHMARK_DATA = {
             "range": "± 0",
             "unit": "MiB",
             "extra": "min of 3 run(s) on AMD EPYC 9V74 80-Core Processor @ 3.6563 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "e42fe5e755cc7c605c517736a79ad1db2c0d6acd",
+          "message": "maintainer-decisions: wait for Zensical 1.0, then choose the docs generator again (#843)\n\nThe maintainer reopened the move from Sphinx to MkDocs and chose to wait.\nMaterial for MkDocs, the theme that decision rested on, announces its end of\nlife for 2027-05-05 and names Zensical, still in beta, as its successor.\n\nParks DOC-10 on that trigger, keeps DOC-9 and DOC-6 blocked behind it, and\nrecords what trial conversions to Zensical and to MyST measured, so that the\nnext decision does not start from nothing.\n\n\nClaude-Session: https://claude.ai/code/session_01XJqV75RBxR2zFoyYq42Gd6\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T01:37:15Z",
+          "tree_id": "ca2344b777fc8757b65c538428dc85f94419d030",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/e42fe5e755cc7c605c517736a79ad1db2c0d6acd"
+        },
+        "date": 1798767494097,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "memory::TimezoneFinderL::init_heap",
+            "value": 0.6947727203369141,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.1855 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinderL::steady_heap",
+            "value": 0.694951057434082,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.1855 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::init_heap",
+            "value": 1.9614171981811523,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.1855 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::steady_heap",
+            "value": 1.9622259140014648,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.1855 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::init_heap",
+            "value": 32.69735336303711,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.1855 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
+            "value": 32.698119163513184,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.1855 GHz"
           }
         ]
       }
