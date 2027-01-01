@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798790010683,
+  "lastUpdate": 1798790012846,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
@@ -21054,72 +21054,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "39578942487609d09a4b4b56a1f5fd4a9fb9bd41",
-          "message": "DATA-BINARIES: obtain the packaged boundary data with `make bootstrap` (#571)\n\n* DATA-BINARIES: obtain the packaged boundary data with `make bootstrap`\n\nThe consuming half of not committing the ~62 MB dataset. `scripts/bootstrap_data.py`\nfetches the `timezonefinder-data` release the workspace declares, verifies its SHA-256\nagainst the digest PyPI publishes for it, and unpacks only `timezonefinder_data/data/`.\n\nTwo properties a \"the directory exists\" check cannot express, and which the entry-point\nguards depend on: a second run does nothing, and a checkout that has moved to a commit\ndeclaring a different data version is reported as *stale* rather than accepted - which\nis what stops one release's data being tested against another release's code with\nnothing to signal it. The stamp recording which version was unpacked sits beside the\ndata directory, not in it: everything inside it is package data and would be published\nwith the next data wheel.\n\n`make test`/`testint`/`testall`/`reports` depend on the check, and\n`tests/auxiliaries.py` asks it before it builds its PolygonArray - the suite's single\nchoke point on the dataset, and early enough to matter, since `tests/conftest.py`\nimports that module and a `pytest_configure` hook would run after the\nFileNotFoundError it exists to replace.\n\nThe dataset stays committed; the release-side artifact hand-off and the git-ignore are\nthe two steps still ahead of it.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* DATA-BINARIES: rewrite the register entry to the remaining two steps\n\nThe `timezonefinder-data` 2.x publication it was blocked on happened (2.2026.3,\n2026-08-30), and the bootstrap half has shipped. What is left is the release-side\nartifact hand-off and then the git-ignore, in that order - additive before subtractive,\nbecause the subtractive step is what breaks every checkout if the hand-off does not\nalready exist. Both were already decided; no new question.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* DATA-BINARIES: address the review on the bootstrap\n\nTwo findings from the review of #571, both confirmed by reproduction before\nfixing.\n\nRefuse a wheel member that would unpack outside the staging directory. A zip\nentry carries its own path, so `timezonefinder_data/data/../../Makefile` - or a\nsuffix starting with `/`, which `Path.__truediv__` resolves to the absolute path\nrather than below the staging root - wrote wherever the developer running\n`make bootstrap` could write. Reproduced against the previous code: a crafted\nwheel replaced a file outside the data directory. The index digest checked\nbefore the unpack does not cover this; it certifies that these are the bytes\nPyPI published, not that they are benign.\n\nLet the regeneration path restate what the data directory holds. `update_data.sh`\nregenerates the binaries and *then* bumps the declared data version, which left\nthe stamp describing a version the directory no longer held. Everything behind\n`check-data` - `make test`, `make testall`, `make reports` - then refused the\nnewest data in the repository, and `make bootstrap` could not repair it: the\nversion it would fetch is the one the update is still preparing, so PyPI does\nnot have it. That is a deadlock in exactly the pipeline this item exists to\nserve, and it arrives for good once `data/` is git-ignored in step (3). The new\n`--mark-current` states the invariant the guard actually checks - which version\nthe directory holds - and the regeneration is what makes it true.\n\nSix tests: three escaping member names, a hostile wheel that must write nothing\nand leave no partial dataset, the bump-then-stale sequence, and one asserting\n`update_data.sh` restates the stamp after the bump rather than before it.\n\n* DATA-BINARIES: GH-501 landed, so the next step builds on it\n\nPR #569 merged, so the note telling the next step to rebase onto it rather\nthan race it describes work that is already on master. Point it at PR #572,\nwhich is that step in flight.\n\n---------\n\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>",
-          "timestamp": "2026-08-31T14:41:17+02:00",
-          "tree_id": "43f60eda2139659de8f8cdeda339a523d63c214d",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/39578942487609d09a4b4b56a1f5fd4a9fb9bd41"
-        },
-        "date": 1788180130437,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "memory::TimezoneFinderL::init_heap",
-            "value": 1.007948875427246,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 2.4454 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinderL::steady_heap",
-            "value": 1.008127212524414,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 2.4454 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::init_heap",
-            "value": 1.6032695770263672,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 2.4454 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::steady_heap",
-            "value": 1.6120223999023438,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 2.4454 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::init_heap",
-            "value": 62.61362171173096,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 2.4454 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
-            "value": 62.62233066558838,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 2.4454 GHz"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "72678a1cf607eaf47202645c66abddfa44d19617",
           "message": "DATA-BINARIES: publish the data wheel the update pull request tested (#572)\n\n* DATA-BINARIES: publish the data wheel the update pull request tested\n\npublish_data.yml states in its own header that it does not re-validate the\ndata, because build.yml compiled and checked it on the update pull request.\nThat only holds while the two are looking at one wheel: both used to run their\nown `uv build`, so the property rested on the converter being deterministic -\nshown once, on one machine, and unable to survive an upstream asset replaced\nafter the pull request was tested.\n\ncheck_data_updates.yml now builds the wheel from the data it just regenerated,\nuploads it as `artifact-data-wheel`, and records that run in the root\nDATA_BUILD_RUN, which the same commit carries to the tag. build.yml's\nmake-data-wheel and publish_data.yml both go through one composite action,\nwhich downloads that artefact and builds only when no recorded run offers one -\nthe artefact expired, or the data was regenerated outside the pipeline, which\nupdate_data.sh makes recognisable by clearing the stamp.\n\nHowever the wheel was obtained it is checked to carry a dataset at all, and -\nwhile the binaries are still committed - to match the checkout byte for byte.\nThat comparison is the reason this lands ahead of git-ignoring the data rather\nthan with it: it is the only window in which the hand-off can be checked\ninstead of argued, and it retires itself once the directory stops being\ntracked.\n\nThe recorded 2026-08-24 decision is implemented, not extended. What it left\nopen was the carrier: a tag push sees only the tagged tree and the API, so the\nrun id has to be committed with the data.\n\n* Record the DATA-BINARIES hand-off and re-sequence what remains\n\nThe 2.x precondition cleared on 2026-08-30, so the entry stops being blocked.\nThe release-side artifact hand-off has shipped; the consuming half is in flight\nas #571 and is independent of it, and git-ignoring the data goes strictly after\nboth. The carrier question the 2026-08-24 decision left open is recorded with\nthe option it refused.\n\n* Record that #555 shipped GH-542's competitor half\n\nFound while re-verifying the ranking for this pass: #555 merged on 2026-08-31\nand published the tzfpy disagreement rate, but the entry and its eligibility\ncell still describe that work as in flight. What remains of GH-542 is the\nuser-facing half alone, which needs a regeneration.\n\n* Bind the recorded artefact to every packaged input, not just the data\n\nReview of #572: the filename settles only the version, and the wheel carries\nmore than data. A change to `timezonefinder_data/__init__.py`, `DATA_LICENSE`\nor the package metadata landing on master while an update pull request is open\nis in the tree the tag names but not in an artefact built before it - and the\nold comparison, which covered `data/` alone, accepted it. The update would then\npublish a wheel omitting the intervening change. `release_data_update.yml`'s\nmaster-moved guard does not cover this: it compares master across the *merge*,\nnot across the window from the wheel build to it.\n\nThe artefact is now accepted only when every tracked packaged input matches it,\ncompared against `git ls-files` rather than the directory so the same rule\nsurvives the data no longer being committed. A mismatch falls back to building\nrather than failing, for the same reason every other mismatch does: the tree is\non master, master's run tested it, and a tag that cannot publish is the one\nstate this pipeline has no recovery for.\n\n* Record the input binding in the changelog and the register\n\nThe changelog bullet and the entry described a comparison over the dataset\nalone; both now describe what the action actually accepts.",
           "timestamp": "2026-08-31T14:58:10+02:00",
@@ -37538,6 +37472,72 @@ window.BENCHMARK_DATA = {
             "range": "± 0",
             "unit": "MiB",
             "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8847 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a5720ada39b4397f302c46e32eac47145f096911",
+          "message": "Add the PEP 695 type-alias migration to the improvement list (#845)",
+          "timestamp": "2027-01-01T08:52:20+01:00",
+          "tree_id": "3af134458a5d8064c8899cd70d66e338e7a1409c",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/a5720ada39b4397f302c46e32eac47145f096911"
+        },
+        "date": 1798790012386,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "memory::TimezoneFinderL::init_heap",
+            "value": 0.6947259902954102,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2199 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinderL::steady_heap",
+            "value": 0.6949043273925781,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2199 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::init_heap",
+            "value": 1.961186408996582,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2199 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::steady_heap",
+            "value": 1.9618949890136719,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2199 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::init_heap",
+            "value": 32.69688129425049,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2199 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
+            "value": 32.69760322570801,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2199 GHz"
           }
         ]
       }
