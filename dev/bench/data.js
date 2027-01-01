@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798769926532,
+  "lastUpdate": 1798769929037,
   "repoUrl": "https://github.com/jannikmi/timezonefinder",
   "entries": {
     "timezone lookup (clang, min)": [
@@ -21012,72 +21012,6 @@ window.BENCHMARK_DATA = {
             "username": "web-flow"
           },
           "distinct": true,
-          "id": "10c028d8cc42c147cc7f4310f2d78ccc09c4d128",
-          "message": "Report a second estimator beside the tracked one in the benchmark comparison (#565)\n\n* BENCH-1: report a second estimator beside the tracked one\n\nThe pull request comparison reduced each side to a single `min` and\ndiscarded every other statistic pytest-benchmark had already recorded,\nwhich left the table unable to express \"no demonstrable difference\" -\nthe answer the shortcut structure comparison actually needed, where\n`min` said +0.5% and a round-level sign count said 26 of 61.\n\nEvery row now carries its `median` change beside the `min` change and\nis marked `unresolved` where the two land on different sides of the\nflag. The flag itself is unchanged and still derived from the tracked\nestimator, so what CI reports for a real change is the same; a report\ncarrying only one statistic drops the column instead of failing the\ncomparison.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* BENCH-1: rewrite the item to the remaining A/B harness\n\nThe dispersion reporting shipped, so the entry describes only what is\nleft: the paired, order-alternating harness three prototypes have now\nhand-rolled, and the recorded reason not to attempt in-process\ninterleaving blind.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* BENCH-1: narrow the item to the remaining harness\n\nThe register is a to-do list, not a history, so the entry carried\nshipped work it should not have: a \"Shipped\" bullet and prose framing\nthe second-estimator reporting as a change. Both are gone.\n\nWhat is left is one subject - a reusable, order-alternating harness for\ncomparing two candidate implementations of one stage - so the entry,\nits filename and its ranking row now name that instead of the\nbase/head comparison. FMT-1's cross-reference described the old\nsubject and is rewritten to the lasting fact.\n\nAlso records why a change to the comparison table cannot be seen on its\nown pull request: `benchmark-comment` is a `workflow_run` job and runs\nthe default branch's copy of the script.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* BENCH-1: pin the seam with the one-sided benchmark handling\n\nRebasing onto #566 put two changes in the same function: rows are now\nrestricted to the benchmarks both sides carry, while the corroborating\nestimator is reduced per side over everything that side holds. The\nconflict resolution is only correct because the second estimator is\nlooked up by name, so a head-only benchmark cannot pair one row's min\nagainst another row's median. A test now says so.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>",
-          "timestamp": "2026-08-31T14:16:57+02:00",
-          "tree_id": "5805d3d22d5e2f9c6004bef17e478c389aece0b9",
-          "url": "https://github.com/jannikmi/timezonefinder/commit/10c028d8cc42c147cc7f4310f2d78ccc09c4d128"
-        },
-        "date": 1788178663404,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "memory::TimezoneFinderL::init_heap",
-            "value": 1.007990837097168,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2379 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinderL::steady_heap",
-            "value": 1.008169174194336,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2379 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::init_heap",
-            "value": 1.6027774810791016,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2379 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[file_based]::steady_heap",
-            "value": 1.6114788055419922,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2379 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::init_heap",
-            "value": 62.613112449645996,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2379 GHz"
-          },
-          {
-            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
-            "value": 62.62181377410889,
-            "range": "± 0",
-            "unit": "MiB",
-            "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.2379 GHz"
-          }
-        ]
-      },
-      {
-        "commit": {
-          "author": {
-            "email": "github@michelfe.it",
-            "name": "Jannik Kissinger",
-            "username": "jannikmi"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": true,
           "id": "39578942487609d09a4b4b56a1f5fd4a9fb9bd41",
           "message": "DATA-BINARIES: obtain the packaged boundary data with `make bootstrap` (#571)\n\n* DATA-BINARIES: obtain the packaged boundary data with `make bootstrap`\n\nThe consuming half of not committing the ~62 MB dataset. `scripts/bootstrap_data.py`\nfetches the `timezonefinder-data` release the workspace declares, verifies its SHA-256\nagainst the digest PyPI publishes for it, and unpacks only `timezonefinder_data/data/`.\n\nTwo properties a \"the directory exists\" check cannot express, and which the entry-point\nguards depend on: a second run does nothing, and a checkout that has moved to a commit\ndeclaring a different data version is reported as *stale* rather than accepted - which\nis what stops one release's data being tested against another release's code with\nnothing to signal it. The stamp recording which version was unpacked sits beside the\ndata directory, not in it: everything inside it is package data and would be published\nwith the next data wheel.\n\n`make test`/`testint`/`testall`/`reports` depend on the check, and\n`tests/auxiliaries.py` asks it before it builds its PolygonArray - the suite's single\nchoke point on the dataset, and early enough to matter, since `tests/conftest.py`\nimports that module and a `pytest_configure` hook would run after the\nFileNotFoundError it exists to replace.\n\nThe dataset stays committed; the release-side artifact hand-off and the git-ignore are\nthe two steps still ahead of it.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* DATA-BINARIES: rewrite the register entry to the remaining two steps\n\nThe `timezonefinder-data` 2.x publication it was blocked on happened (2.2026.3,\n2026-08-30), and the bootstrap half has shipped. What is left is the release-side\nartifact hand-off and then the git-ignore, in that order - additive before subtractive,\nbecause the subtractive step is what breaks every checkout if the hand-off does not\nalready exist. Both were already decided; no new question.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* DATA-BINARIES: address the review on the bootstrap\n\nTwo findings from the review of #571, both confirmed by reproduction before\nfixing.\n\nRefuse a wheel member that would unpack outside the staging directory. A zip\nentry carries its own path, so `timezonefinder_data/data/../../Makefile` - or a\nsuffix starting with `/`, which `Path.__truediv__` resolves to the absolute path\nrather than below the staging root - wrote wherever the developer running\n`make bootstrap` could write. Reproduced against the previous code: a crafted\nwheel replaced a file outside the data directory. The index digest checked\nbefore the unpack does not cover this; it certifies that these are the bytes\nPyPI published, not that they are benign.\n\nLet the regeneration path restate what the data directory holds. `update_data.sh`\nregenerates the binaries and *then* bumps the declared data version, which left\nthe stamp describing a version the directory no longer held. Everything behind\n`check-data` - `make test`, `make testall`, `make reports` - then refused the\nnewest data in the repository, and `make bootstrap` could not repair it: the\nversion it would fetch is the one the update is still preparing, so PyPI does\nnot have it. That is a deadlock in exactly the pipeline this item exists to\nserve, and it arrives for good once `data/` is git-ignored in step (3). The new\n`--mark-current` states the invariant the guard actually checks - which version\nthe directory holds - and the regeneration is what makes it true.\n\nSix tests: three escaping member names, a hostile wheel that must write nothing\nand leave no partial dataset, the bump-then-stale sequence, and one asserting\n`update_data.sh` restates the stamp after the bump rather than before it.\n\n* DATA-BINARIES: GH-501 landed, so the next step builds on it\n\nPR #569 merged, so the note telling the next step to rebase onto it rather\nthan race it describes work that is already on master. Point it at PR #572,\nwhich is that step in flight.\n\n---------\n\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>",
           "timestamp": "2026-08-31T14:41:17+02:00",
@@ -37496,6 +37430,72 @@ window.BENCHMARK_DATA = {
             "range": "± 0",
             "unit": "MiB",
             "extra": "min of 3 run(s) on AMD EPYC 7763 64-Core Processor @ 3.1855 GHz"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "github@michelfe.it",
+            "name": "Jannik Kissinger",
+            "username": "jannikmi"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0e95ed8c03b35c598c3c5e17359f90ff3cdbf109",
+          "message": "Make ruff the only Python linter and sort imports with it (#844)",
+          "timestamp": "2027-01-01T02:16:16Z",
+          "tree_id": "83b1269bca6fc6bd9a7b496eaa702daaef092d77",
+          "url": "https://github.com/jannikmi/timezonefinder/commit/0e95ed8c03b35c598c3c5e17359f90ff3cdbf109"
+        },
+        "date": 1798769928409,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "memory::TimezoneFinderL::init_heap",
+            "value": 0.6947727203369141,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8847 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinderL::steady_heap",
+            "value": 0.694951057434082,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8847 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::init_heap",
+            "value": 1.9614181518554688,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8847 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[file_based]::steady_heap",
+            "value": 1.9621429443359375,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8847 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::init_heap",
+            "value": 32.69747829437256,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8847 GHz"
+          },
+          {
+            "name": "memory::TimezoneFinder[in_memory]::steady_heap",
+            "value": 32.69828701019287,
+            "range": "± 0",
+            "unit": "MiB",
+            "extra": "min of 3 run(s) on Intel(R) Xeon(R) 6975P-C @ 3.8847 GHz"
           }
         ]
       }
